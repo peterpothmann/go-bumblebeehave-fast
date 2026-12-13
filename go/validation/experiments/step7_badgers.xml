@@ -10,7 +10,7 @@
   N_Badgers is read from the parameter file in Setup, so the experiment uses its own parameter file,
   step7_badgers_Parameters.csv: netlogo/_SYSTEM_Example_Farm_Parameters.csv with N_Badgers = 2 instead of 0, all
   other values unchanged. The path is relative to the folder of the .nlogo. ProjectsOwnParameterFile? = false, so
-  that NetLogo uses MyParametersFile [INIT-02]. gobees sets N_Badgers = 2 on the example farm parameters.
+  that NetLogo uses MyParametersFile [INIT-02]. go-Bumble-BEEHAVE sets N_Badgers = 2 on the example farm parameters.
   Setup sets StopExtinct? to false, as in step7.xml.
   Kept outside the .nlogo, so that the model file stays unchanged. Metric names in scripts/aggregate_netlogo.py
   (step7_badgers).

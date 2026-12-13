@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"gobees/input"
-	"gobees/params"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/params"
 )
 
 // The files in the output folder of a run file (-o DIR: DIR/<name>/), next to the copies of its landscape files.

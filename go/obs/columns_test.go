@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/comp"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark/ecs"
 )

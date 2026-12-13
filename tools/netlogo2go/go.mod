@@ -1,10 +1,10 @@
-module netlogo2gobees
+module netlogo2go
 
 go 1.26.5
 
 require (
 	github.com/alecthomas/kong v1.14.0
-	gobees v0.0.0
+	go-bumblebeehave-fast v0.0.0
 )
 
 require (
@@ -24,4 +24,4 @@ require (
 	gonum.org/v1/plot v0.16.0 // indirect
 )
 
-replace gobees => ../../go
+replace go-bumblebeehave-fast => ../../go

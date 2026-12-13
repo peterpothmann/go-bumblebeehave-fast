@@ -1,6 +1,6 @@
 package globals
 
-import "gobees/day"
+import "go-bumblebeehave-fast/day"
 
 // Ticks mirrors NetLogo's ticks counter.
 //

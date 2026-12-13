@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/examplefiles"
-	"gobees/params"
+	"go-bumblebeehave-fast/examplefiles"
+	"go-bumblebeehave-fast/params"
 )
 
 // wantCSOList are the stewardship option names in _SYSTEM_Habitats.csv, in file order [CSO].
@@ -179,7 +179,7 @@ func TestParseCSOListExample(t *testing.T) {
 }
 
 func TestAllCSOListMissingFile(t *testing.T) {
-	// NetLogo shows a message and continues with an empty list. gobees stops with an error.
+	// NetLogo shows a message and continues with an empty list. go-Bumble-BEEHAVE-fast stops with an error.
 	if _, err := AllCSOlistREP(filepath.Join(t.TempDir(), "missing.csv")); err == nil {
 		t.Error("expected an error for a missing HabitatsFile")
 	}

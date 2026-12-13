@@ -5,11 +5,11 @@ import (
 	"math/rand/v2"
 	"slices"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

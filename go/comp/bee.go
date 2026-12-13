@@ -1,10 +1,10 @@
 package comp
 
 import (
-	"gobees/day"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
+	"go-bumblebeehave-fast/day"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
 
 	"github.com/mlange-42/ark/ecs"
 )

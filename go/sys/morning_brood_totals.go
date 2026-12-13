@@ -1,8 +1,8 @@
 package sys
 
 import (
-	"gobees/comp"
-	"gobees/globals"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/globals"
 
 	"github.com/mlange-42/ark/ecs"
 )

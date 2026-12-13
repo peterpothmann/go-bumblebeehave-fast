@@ -1,10 +1,10 @@
 package sys
 
 import (
-	"gobees/comp"
-	"gobees/day"
-	"gobees/globals"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/day"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

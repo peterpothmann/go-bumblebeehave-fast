@@ -4,9 +4,9 @@ import (
 	"slices"
 	"testing"
 
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
 
 	"github.com/mlange-42/ark/ecs"
 )

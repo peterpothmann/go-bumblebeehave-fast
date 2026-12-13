@@ -5,10 +5,10 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark/ecs"
 )

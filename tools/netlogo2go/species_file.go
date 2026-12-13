@@ -7,11 +7,11 @@ import (
 	"reflect"
 	"strings"
 
-	"gobees/input"
+	"go-bumblebeehave-fast/input"
 )
 
 // parseSpeciesFile reads all rows of the BeespeciesFile, in FILE order [SPEC-01], [SPEC-03]. The columns are found
-// by the keys of input.Species, which are the NetLogo column names. gobees-fast selects the species of the initial
+// by the keys of input.Species, which are the NetLogo column names. go-Bumble-BEEHAVE-fast selects the species of the initial
 // queens [SPEC-02] and derives the other values [SPEC-05], [SPEC-07] when it reads the run file.
 // nestHabitatsList is as in the file, not yet expanded [SPEC-04].
 //
@@ -73,7 +73,7 @@ func parseSpeciesFile(r io.Reader) ([]input.Species, error) {
 			return nil, err
 		}
 		if species != s.Name {
-			return nil, fmt.Errorf("species %q has the name %q: gobees-fast needs both equal", species, s.Name)
+			return nil, fmt.Errorf("species %q has the name %q: go-Bumble-BEEHAVE-fast needs both equal", species, s.Name)
 		}
 		s.Parasitic = s.Name == "Psithyrus"
 		result = append(result, s)

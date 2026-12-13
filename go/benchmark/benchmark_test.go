@@ -17,7 +17,7 @@ const (
 	threadsEnv = "BENCHMARK_THREADS"         // runs at the same time, as given to run_netlogo.sh
 	reportEnv  = "BENCHMARK_REPORT"          // path of the Markdown report
 	javaEnv    = "BENCHMARK_JAVA"            // Java version that ran NetLogo, for the report
-	// the command line programs of the base commit (gobees) and of the current code (gobees-fast), and the base
+	// the command line programs of the base commit (go-Bumble-BEEHAVE) and of the current code (go-Bumble-BEEHAVE-fast), and the base
 	// commit for the report
 	baseBinEnv    = "BENCHMARK_BASE_BIN"
 	currentBinEnv = "BENCHMARK_CURRENT_BIN"
@@ -36,9 +36,9 @@ const (
 	runURLEnv    = "BENCHMARK_RUN_URL"
 )
 
-// TestCompareWithNetLogo runs gobees and then gobees-fast as programs with the seeds and days of the NetLogo
+// TestCompareWithNetLogo runs go-Bumble-BEEHAVE and then go-Bumble-BEEHAVE-fast as programs with the seeds and days of the NetLogo
 // experiment, and writes the report. With the program of the branch below (belowBinEnv), it then runs that program
-// and gobees-fast alternately (RunAlternating) for the section "Against the branch below". Skipped unless the CI (or a user) sets the environment above, so that
+// and go-Bumble-BEEHAVE-fast alternately (RunAlternating) for the section "Against the branch below". Skipped unless the CI (or a user) sets the environment above, so that
 // `go test ./...` does not time anything.
 func TestCompareWithNetLogo(t *testing.T) {
 	tablePath, consolePath, reportPath := os.Getenv(tableEnv), os.Getenv(consoleEnv), os.Getenv(reportEnv)
@@ -109,7 +109,7 @@ func TestCompareWithNetLogo(t *testing.T) {
 	t.Log("\n" + r.Markdown())
 }
 
-// runBelow runs the program of the branch below and gobees-fast alternately with the seeds 1 to belowSeedsEnv, if
+// runBelow runs the program of the branch below and go-Bumble-BEEHAVE-fast alternately with the seeds 1 to belowSeedsEnv, if
 // belowBinEnv is set. Without it, the result is empty and the report has no section on the branch below. The seeds
 // are not those of NetLogo: a statistically equal step needs many seeds (go/benchmark/README.md).
 func runBelow(days int, currentBin string) (Below, error) {
@@ -138,11 +138,11 @@ func runBelow(days int, currentBin string) (Below, error) {
 // runs. The runs finish in any order.
 const (
 	exampleConsole = `openjdk version "21.0.12.1" 2026-08-18 LTS
-gobees-benchmark setup 1 3.167
-gobees-benchmark setup 2 3.17
+go-bumblebeehave-fast-benchmark setup 1 3.167
+go-bumblebeehave-fast-benchmark setup 2 3.17
 `
 	exampleTable = `"BehaviorSpace results (NetLogo 5.3.1)"
-"C:/Users/pothmann/01-projects/gobees/netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo"
+"C:/Users/pothmann/01-projects/go-bumblebeehave/netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo"
 "benchmark"
 "10/26/2026 07:21:24:068 +0100"
 "min-pxcor","max-pxcor","min-pycor","max-pycor"
@@ -176,7 +176,7 @@ func TestParseNetLogo(t *testing.T) {
 }
 
 func TestParseNetLogoMissingSetup(t *testing.T) {
-	console := "gobees-benchmark setup 2 3.17\n" // no line for run 1
+	console := "go-bumblebeehave-fast-benchmark setup 2 3.17\n" // no line for run 1
 	if _, err := ParseNetLogo(strings.NewReader(exampleTable), strings.NewReader(console)); err == nil {
 		t.Error("want an error for a run without setup time")
 	}
@@ -233,8 +233,8 @@ func TestMarkdown(t *testing.T) {
 	}
 	md := r.Markdown()
 	for _, want := range []string{
-		"gobees is the base commit 40dc301",
-		// NetLogo: setup and days, 21.2 s and 30.4 s, median 25.8 s (the mean of both); gobees 400 ms; gobees-fast
+		"go-Bumble-BEEHAVE is the base commit 40dc301",
+		// NetLogo: setup and days, 21.2 s and 30.4 s, median 25.8 s (the mean of both); go-Bumble-BEEHAVE 400 ms; go-Bumble-BEEHAVE-fast
 		// 100 ms
 		"| Whole run | 25.8 s (21.2 s-30.4 s) | 400 ms (300 ms-500 ms) | 100 ms (100 ms-100 ms) | 258 | 4.00 |",
 		"| 2 | 2 | 30.4 s | 132 | 500 ms | 145 | 100 ms | 145 |",
@@ -251,7 +251,7 @@ func TestMarkdown(t *testing.T) {
 		t.Errorf("no section on the branch below without its runs:\n%s", md)
 	}
 
-	// with the branch below: step-S4 200 and 300 ms (median 250 ms), gobees-fast 100 and 300 ms (median 200 ms)
+	// with the branch below: step-S4 200 and 300 ms (median 250 ms), go-Bumble-BEEHAVE-fast 100 and 300 ms (median 200 ms)
 	r.Below = Below{Branch: "step-S4", Commit: "45c6b6c", Rounds: 5,
 		Runs: []Run{
 			{Number: 1, Seed: 1, Program: 200 * time.Millisecond, ColoniesFounded: 140},
@@ -264,10 +264,10 @@ func TestMarkdown(t *testing.T) {
 	}
 	md = r.Markdown()
 	for _, want := range []string{
-		"## Against the branch below\n\ngobees-fast against the base branch of the pull request, step-S4 " +
+		"## Against the branch below\n\ngo-Bumble-BEEHAVE-fast against the base branch of the pull request, step-S4 " +
 			"(commit 45c6b6c): the seeds 1 to 2, 365 days each.",
 		"each seed 5 times per program",
-		"| | step-S4 | gobees-fast | Change |",
+		"| | step-S4 | go-Bumble-BEEHAVE-fast | Change |",
 		"| Whole run, median (min-max) | 250 ms (200 ms-300 ms) | 200 ms (100 ms-300 ms) | -20.0 % |",
 		// colonies (140 + 145) / 2 and (141 + 146) / 2; time per colony 500 / 285 and 400 / 287 ms
 		"| Colonies founded, mean | 142.5 | 143.5 | +0.7 % |",

@@ -8,12 +8,12 @@ import (
 	"reflect"
 	"strings"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 
 	"go.yaml.in/yaml/v3"
 )
 
-// Config is the content of a run file (YAML). The tool tools/netlogo2gobees converts the NetLogo input files
+// Config is the content of a run file (YAML). The tool tools/netlogo2go converts the NetLogo input files
 // into run files.
 //
 // All keys are lowerCamelCase, the NetLogo names are in docs/names.md and in the tag `netlogo` of the fields that

@@ -12,7 +12,7 @@ import (
 	"slices"
 	"strings"
 
-	"gobees/day"
+	"go-bumblebeehave-fast/day"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/text/v2"
@@ -28,8 +28,8 @@ func (g *Game) drawPanel(screen *ebiten.Image) {
 	w := float64(r.Dx() - 2*pad)
 	y := float64(r.Min.Y + pad)
 
-	drawText(screen, "gobees-fast", faceTitle, x, y, colText)
-	tw, _ := measureFace("gobees-fast", faceTitle)
+	drawText(screen, "go-Bumble-BEEHAVE-fast", faceTitle, x, y, colText)
+	tw, _ := measureFace("go-Bumble-BEEHAVE-fast", faceTitle)
 	// the run file, up to the explanation button (drawExplainButton)
 	room := w - tw - 12 - (measure("How the model works") + 24) - 8
 	drawText(screen, truncate(g.cfg.Title, room), faceSmall, x+tw+12, y+8, colMuted)

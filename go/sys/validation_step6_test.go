@@ -5,12 +5,12 @@ import (
 	"math"
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/internal/check"
-	"gobees/obs"
-	"gobees/validation"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
+	"go-bumblebeehave-fast/internal/check"
+	"go-bumblebeehave-fast/obs"
+	"go-bumblebeehave-fast/validation"
 
 	"github.com/mlange-42/ark/ecs"
 )
@@ -118,7 +118,7 @@ func TestValidationStep6AgainstNetLogo(t *testing.T) {
 	failures := []string{}
 	for _, metric := range step6MetricNames {
 		outside := []string{}
-		worst, worstStep, worstGobees := 0.0, 0, 0.0 // largest |median difference| / width of the NetLogo band
+		worst, worstStep, worstGoBumblebeehave := 0.0, 0, 0.0 // largest |median difference| / width of the NetLogo band
 		for step := 0; step <= steps; step++ {
 			q, ok := reference[validation.Key{Step: step, Metric: metric}]
 			if !ok {
@@ -128,21 +128,21 @@ func TestValidationStep6AgainstNetLogo(t *testing.T) {
 			tol := 1e-9 * math.Max(1, math.Abs(q.Q50))
 			median := validation.Median(values[metric][step])
 			if width := q.Q95 - q.Q05; width > tol && math.Abs(median-q.Q50)/width > worst {
-				worst, worstStep, worstGobees = math.Abs(median-q.Q50)/width, step, median
+				worst, worstStep, worstGoBumblebeehave = math.Abs(median-q.Q50)/width, step, median
 			}
 			if median < q.Q05-tol || median > q.Q95+tol {
-				outside = append(outside, fmt.Sprintf("step %d: gobees median %.6g, NetLogo 5-95 %% [%.6g, %.6g]", step, median, q.Q05, q.Q95))
+				outside = append(outside, fmt.Sprintf("step %d: go-Bumble-BEEHAVE-fast median %.6g, NetLogo 5-95 %% [%.6g, %.6g]", step, median, q.Q05, q.Q95))
 			}
 		}
 		t.Logf("%-17s %3d of %3d steps within the band", metric, steps+1-len(outside), steps+1)
 		mid := reference[validation.Key{Step: shownStep, Metric: metric}]
-		t.Logf("%-17s day %d: gobees median %.5g, NetLogo median %.5g [%.5g, %.5g]",
+		t.Logf("%-17s day %d: go-Bumble-BEEHAVE-fast median %.5g, NetLogo median %.5g [%.5g, %.5g]",
 			metric, shownStep, validation.Median(values[metric][shownStep]), mid.Q50, mid.Q05, mid.Q95)
 		w := reference[validation.Key{Step: worstStep, Metric: metric}]
-		t.Logf("%-17s largest deviation on day %3d: gobees median %.5g, NetLogo median %.5g [%.5g, %.5g] (%.2f of the band width)",
-			metric, worstStep, worstGobees, w.Q50, w.Q05, w.Q95, worst)
+		t.Logf("%-17s largest deviation on day %3d: go-Bumble-BEEHAVE-fast median %.5g, NetLogo median %.5g [%.5g, %.5g] (%.2f of the band width)",
+			metric, worstStep, worstGoBumblebeehave, w.Q50, w.Q05, w.Q95, worst)
 		if len(outside) > 0 {
-			failures = append(failures, fmt.Sprintf("%s: gobees median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
+			failures = append(failures, fmt.Sprintf("%s: go-Bumble-BEEHAVE-fast median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
 				metric, len(outside), steps+1, outside[0]))
 		}
 	}

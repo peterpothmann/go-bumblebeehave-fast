@@ -55,7 +55,7 @@ func (t *csvTable) number(row []string, name string) (float64, error) {
 	return x, nil
 }
 
-// wholeNumber returns the value of column name in row as a whole number. gobees-fast holds counts and days as
+// wholeNumber returns the value of column name in row as a whole number. go-Bumble-BEEHAVE-fast holds counts and days as
 // whole numbers, so a fraction is an error.
 func (t *csvTable) wholeNumber(row []string, name string) (int, error) {
 	x, err := t.number(row, name)

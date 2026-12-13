@@ -3,10 +3,10 @@ package sys
 import (
 	"testing"
 
-	"gobees/comp"
-	"gobees/day"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/day"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
 )
 
 func TestEgglaying(t *testing.T) {

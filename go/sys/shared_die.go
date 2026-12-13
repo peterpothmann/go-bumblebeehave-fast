@@ -3,7 +3,7 @@ package sys
 import (
 	"log"
 
-	"gobees/globals"
+	"go-bumblebeehave-fast/globals"
 
 	"github.com/mlange-42/ark/ecs"
 )

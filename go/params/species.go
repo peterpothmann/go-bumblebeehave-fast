@@ -1,7 +1,7 @@
 package params
 
 import (
-	"gobees/day"
+	"go-bumblebeehave-fast/day"
 )
 
 // SpeciesFile are the values of one bee species in a run file (section species, package input), before the

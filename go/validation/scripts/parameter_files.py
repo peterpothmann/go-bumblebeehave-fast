@@ -5,7 +5,7 @@ Usage (from the repository root):
 
 Reads netlogo/_SYSTEM_Example_Farm_Parameters.csv and writes go/validation/experiments/<experiment>_Parameters.csv
 for every experiment in VARIANTS. Only the listed values change, everything else (format, quoting, line endings)
-stays as in the original. NetLogo reads the file through MyParametersFile (set in the experiment), the gobees
+stays as in the original. NetLogo reads the file through MyParametersFile (set in the experiment), the go-Bumble-BEEHAVE
 comparison test parses the same file (go/validation/reference.go embeds it).
 """
 import csv

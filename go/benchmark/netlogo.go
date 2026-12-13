@@ -18,8 +18,8 @@ type NetLogo struct {
 }
 
 // setupPrefix starts the line that the setup commands of netlogo.xml print for each run, followed by the run
-// number and the setup time in seconds, e.g. "gobees-benchmark setup 2 1.058".
-const setupPrefix = "gobees-benchmark setup "
+// number and the setup time in seconds, e.g. "go-bumblebeehave-fast-benchmark setup 2 1.058".
+const setupPrefix = "go-bumblebeehave-fast-benchmark setup "
 
 // ParseNetLogo reads the BehaviorSpace table (--table) and the console output of the experiment netlogo.xml. The
 // table has one row per run with the metrics at the end of the run: the time of the days and the colonies founded.

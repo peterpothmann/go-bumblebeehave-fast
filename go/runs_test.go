@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/input"
-	"gobees/params"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/params"
 )
 
 // dropFields returns the lines of the table in file without the header and without the first n fields of each line.

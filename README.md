@@ -1,17 +1,17 @@
 <div align="center">
 
-<img alt="gobees-fast" src="docs/logo/gobees-fast-logo-dark.svg" width="720">
+<img alt="go-Bumble-BEEHAVE-fast" src="docs/logo/go-bumblebeehave-fast-logo-dark.svg" width="720">
 
-[![Tests](https://github.com/peterpothmann/gobees-fast/actions/workflows/tests.yml/badge.svg)](https://github.com/peterpothmann/gobees-fast/actions/workflows/tests.yml)
+[![Tests](https://github.com/peterpothmann/go-bumblebeehave-fast/actions/workflows/tests.yml/badge.svg)](https://github.com/peterpothmann/go-bumblebeehave-fast/actions/workflows/tests.yml)
 
 </div>
 
-`gobees-fast` is a fast version of the bumblebee model [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/) ([Twiston-Davies et al. 2021](#ref-twiston-davies2021)) in Go, built on the [Ark](https://github.com/mlange-42/ark) entity component system. It started as a copy of [gobees](https://github.com/peterpothmann/gobees), the faithful port of the NetLogo model, and was simplified and sped up in two phases:
+go-Bumble-BEEHAVE-fast is a fast version of the bumblebee model [Bumble-BEEHAVE](https://beehave-model.net/category/bumblebeehave/) ([Becher et al. 2018](#ref-becher2018)) in Go, in the version that ships with [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/) ([Twiston-Davies et al. 2021](#ref-twiston-davies2021)), built on the [Ark](https://github.com/mlange-42/ark) entity component system. It started as a copy of [go-Bumble-BEEHAVE](https://github.com/peterpothmann/go-bumblebeehave), the faithful port of the NetLogo model, and was simplified and sped up in two phases:
 
-1. changes that give the same output as gobees for the same seed, value by value
+1. changes that give the same output as go-Bumble-BEEHAVE for the same seed, value by value
 2. changes that alter the random numbers but not the distribution of the results, listed in [docs/changes.md](docs/changes.md)
 
-On the example farm (365 days, median of 6 seeds, including reading the input) gobees-fast takes 82 ms, gobees 267 ms and NetLogo 16.7 s: about 200 times faster than NetLogo and 3 times faster than gobees ([go/benchmark/benchmark-report.md](go/benchmark/benchmark-report.md), as with commit 9ca7cf1).
+On the example farm (365 days, median of 6 seeds, including reading the input) go-Bumble-BEEHAVE-fast takes 82 ms, go-Bumble-BEEHAVE 267 ms and NetLogo 16.7 s: about 200 times faster than NetLogo and 3 times faster than go-Bumble-BEEHAVE ([go/benchmark/benchmark-report.md](go/benchmark/benchmark-report.md), as with commit 9ca7cf1).
 
 ## Quick start
 
@@ -61,10 +61,10 @@ Flags override the section `run` of the run file.
 A run file (YAML) holds all inputs of a run and names its landscape files. Convert NetLogo input files into a run file with the converter:
 
 ```shell
-cd tools/netlogo2gobees
+cd tools/netlogo2go
 go run . convert -d ../../netlogo -p ../../netlogo/_SYSTEM_Sussex1_Parameters.csv -m _SYSTEM_Sussex1.png -o sussex -n sussex
 cd ../../go
-go run . -c ../tools/netlogo2gobees/sussex/run.yaml
+go run . -c ../tools/netlogo2go/sussex/run.yaml
 ```
 
 With `-o DIR`, each run file writes into `DIR/<name>` (key `name` of the run file) its daily output `daily.csv` and `provenance.yaml`, and with `output.visits: true` the visits per foodsource and day `visits.csv`. Running `provenance.yaml` with `-c` repeats the run byte for byte.
@@ -91,20 +91,20 @@ go run . --ui
 go run . --ui -c compare/scenarios/step8_species.yaml -o output
 ```
 
-On Linux the window is built only with the tag `ui` (`go run -tags ui . --ui`), because Ebitengine needs cgo and the X11 and OpenGL headers there. Without the tag, gobees-fast stays pure Go, e.g. on a cluster. On macOS cgo must be on (Xcode command line tools).
+On Linux the window is built only with the tag `ui` (`go run -tags ui . --ui`), because Ebitengine needs cgo and the X11 and OpenGL headers there. Without the tag, go-Bumble-BEEHAVE-fast stays pure Go, e.g. on a cluster. On macOS cgo must be on (Xcode command line tools).
 
 ![the window of --ui](docs/ui-screenshot.png)
 
 Details: [go/ui/README.md](go/ui/README.md).
 
-## gobees and gobees-fast
+## go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast
 
 | Version | For whom |
 | --- | --- |
-| **[gobees](https://github.com/peterpothmann/gobees)** | users who know BEE-STEWARD in NetLogo and need to trace every result back to the NetLogo code. Same behaviour, names and structure as NetLogo, including the findings in its code. |
-| **gobees-fast** (this repository) | users who learn BEE-STEWARD from scratch or need speed. Dead code removed, data model simplified, names cleaned up, landscape in metres as YAML and CSV, many landscapes in one experiment. |
+| **[go-Bumble-BEEHAVE](https://github.com/peterpothmann/go-bumblebeehave)** | users who know BEE-STEWARD in NetLogo and need to trace every result back to the NetLogo code. Same behaviour, names and structure as NetLogo, including the findings in its code. |
+| **go-Bumble-BEEHAVE-fast** (this repository) | users who learn BEE-STEWARD from scratch or need speed. Dead code removed, data model simplified, names cleaned up, landscape in metres as YAML and CSV, many landscapes in one experiment. |
 
-gobees-fast gives the same results as NetLogo in distribution, not run by run: the same seed gives other numbers than in NetLogo and gobees. The findings in the NetLogo code that act in the default run ([trans/netlogo-findings.md](trans/netlogo-findings.md)) are kept, so the model is still BEE-STEWARD. Only edge cases that change no result of the scenarios are fixed. [docs/changes.md](docs/changes.md) lists every difference to NetLogo and how it was checked. `git diff upstream/main` shows every change against gobees (remote `upstream` = [gobees](https://github.com/peterpothmann/gobees)).
+go-Bumble-BEEHAVE-fast gives the same results as NetLogo in distribution, not run by run: the same seed gives other numbers than in NetLogo and go-Bumble-BEEHAVE. The findings in the NetLogo code that act in the default run ([trans/netlogo-findings.md](trans/netlogo-findings.md)) are kept, so the model is still BEE-STEWARD. Only edge cases that change no result of the scenarios are fixed. [docs/changes.md](docs/changes.md) lists every difference to NetLogo and how it was checked. `git diff upstream/main` shows every change against go-Bumble-BEEHAVE (remote `upstream` = [go-Bumble-BEEHAVE](https://github.com/peterpothmann/go-bumblebeehave)).
 
 ## Tests and checks
 
@@ -119,11 +119,11 @@ The CI checks every pull request. It runs each scenario 100 times and compares t
 
 | Compared with | How |
 | --- | --- |
-| previous step of gobees-fast | value by value, or by distributions if the step changes random draws |
-| gobees | by distributions |
-| NetLogo | median of gobees-fast within the 5–95 % band of 100 NetLogo runs |
+| previous step of go-Bumble-BEEHAVE-fast | value by value, or by distributions if the step changes random draws |
+| go-Bumble-BEEHAVE | by distributions |
+| NetLogo | median of go-Bumble-BEEHAVE-fast within the 5–95 % band of 100 NetLogo runs |
 
-One comment in the pull request shows the results. Details: [go/compare/README.md](go/compare/README.md), [go/validation/README.md](go/validation/README.md). In pull requests with the label `benchmark`, the CI also times NetLogo, gobees and gobees-fast ([go/benchmark/README.md](go/benchmark/README.md)).
+One comment in the pull request shows the results. Details: [go/compare/README.md](go/compare/README.md), [go/validation/README.md](go/validation/README.md). In pull requests with the label `benchmark`, the CI also times NetLogo, go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast ([go/benchmark/README.md](go/benchmark/README.md)).
 
 ### Profile-guided optimisation
 
@@ -131,7 +131,7 @@ One comment in the pull request shows the results. Details: [go/compare/README.m
 
 ```shell
 cd go
-GOBEES_PGO=$PWD/default.pgo go test -run '^TestWritePGOProfile$' -count=1 .
+GO_BUMBLEBEEHAVE_FAST_PGO=$PWD/default.pgo go test -run '^TestWritePGOProfile$' -count=1 .
 ```
 
 ## Repository layout
@@ -147,14 +147,14 @@ GOBEES_PGO=$PWD/default.pgo go test -run '^TestWritePGOProfile$' -count=1 .
 | `go/obs` | observers of the model output |
 | `go/compare` | check of each step |
 | `go/validation` | comparison with NetLogo |
-| `go/benchmark` | run time of NetLogo, gobees and gobees-fast |
+| `go/benchmark` | run time of NetLogo, go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast |
 | `go/enum` | castes, stages and activities |
 | `go/day` | types for days: day of the run and day of the year |
 | `go/event` | custom Ark events for the observers of the output |
 | `go/examplefiles` | NetLogo example input files, copied verbatim for the import tests |
 | `go/internal/check` | checks of the model state that the tests run every day |
 | `go/ui` | window of `--ui` |
-| `tools/netlogo2gobees` | converter of NetLogo input files into run files |
+| `tools/netlogo2go` | converter of NetLogo input files into run files |
 | `netlogo` | the annotated NetLogo model and its input files |
 | `trans` | findings on the NetLogo code |
 
@@ -176,4 +176,4 @@ All credit for the scientific model belongs to the authors of BEE-STEWARD and it
 ## Related projects
 
 - [BEE-STEWARD](https://beehave-model.net/bee-steward-is-published/): the original NetLogo model.
-- [beecs](https://github.com/mlange-42/beecs): the honeybee model [BEEHAVE](https://beehave-model.net/) ([Becher et al. 2014](#ref-becher2014)) in Go with Ark. gobees took its layout and several ideas from it.
+- [beecs](https://github.com/mlange-42/beecs): the honeybee model [BEEHAVE](https://beehave-model.net/) ([Becher et al. 2014](#ref-becher2014)) in Go with Ark. go-Bumble-BEEHAVE took its layout and several ideas from it.

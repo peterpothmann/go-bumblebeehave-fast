@@ -1,10 +1,10 @@
 package sys
 
 import (
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/event"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/event"
 
 	"github.com/mlange-42/ark/ecs"
 )

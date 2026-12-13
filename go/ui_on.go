@@ -3,8 +3,8 @@
 package main
 
 import (
-	"gobees/obs"
-	"gobees/ui"
+	"go-bumblebeehave-fast/obs"
+	"go-bumblebeehave-fast/ui"
 
 	"github.com/mlange-42/ark-tools/app"
 )

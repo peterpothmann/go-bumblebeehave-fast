@@ -3,7 +3,7 @@ package params
 // Parameters contains the model parameters of a run file (section "parameters", see package input).
 //
 // The keys (tag `yaml`) are the Go names in lowerCamelCase. The tag `netlogo` holds the column of the NetLogo
-// parameter file, so that the converter tools/netlogo2gobees can map the columns by name.
+// parameter file, so that the converter tools/netlogo2go can map the columns by name.
 type Parameters struct {
 	AbundanceBoost          float64 `yaml:"abundanceBoost" netlogo:"AbundanceBoost"`                          // Factor on the flower abundance of all foodsources.
 	FoodsourceLimit         float64 `yaml:"foodsourceLimit" netlogo:"FoodSourceLimit"`                        // Minimum size of a foodsource in queen trips (LimitFoodsources).
@@ -28,7 +28,7 @@ type Output struct {
 	// the last 1 January. NetLogo: the parameter KeepDeadColonies?, which keeps the dead colonies as agents.
 	KeepDeadColonies bool `yaml:"keepDeadColonies"`
 
-	// Columns are the columns of the daily output, in this order (names: gobees --list-columns, obs.AllColumns). The
+	// Columns are the columns of the daily output, in this order (names: go-bumblebeehave-fast --list-columns, obs.AllColumns). The
 	// column ticks is always the first. No key: all columns. The flag --columns overrides it. The column t, which
 	// the CSV reporter writes in front, is not listed.
 	Columns []string `yaml:"columns,omitempty,flow"`

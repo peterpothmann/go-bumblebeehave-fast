@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 )
 
 // Landscape is a landscape as the model reads it: the flower patches, each with its own flower list (NetLogo:

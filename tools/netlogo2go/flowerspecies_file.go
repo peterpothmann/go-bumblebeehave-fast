@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"io"
 
-	"gobees/day"
-	"gobees/params"
+	"go-bumblebeehave-fast/day"
+	"go-bumblebeehave-fast/params"
 )
 
 // parseFlowerspeciesFile reads the FlowerspeciesFile [LAYR-02].

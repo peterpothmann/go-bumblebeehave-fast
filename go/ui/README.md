@@ -1,8 +1,8 @@
-# Window of `gobees --ui`
+# Window of `go-bumblebeehave-fast --ui`
 
-`gobees --ui` shows one run in a window while it runs. Built with [Ebitengine](https://ebitengine.org), like
+`go-bumblebeehave-fast --ui` shows one run in a window while it runs. Built with [Ebitengine](https://ebitengine.org), like
 [beecs-ui](https://github.com/mlange-42/beecs-ui). It started as a copy of
-[gobees-ui](https://github.com/peterpothmann/gobees-ui), the interface of gobees.
+[go-Bumble-BEEHAVE-fast-ui](https://github.com/peterpothmann/go-bumblebeehave-ui), the interface of go-Bumble-BEEHAVE.
 
 ```shell
 cd go
@@ -23,7 +23,7 @@ the same.
   output then holds the days up to then, the provenance was written before the run.
 - Platforms: on Windows the window is always built in. On macOS it needs cgo (the Xcode command line tools). On
   Linux it is built only with the tag `ui` (`go run -tags ui . --ui`), because Ebitengine needs cgo and the X11
-  and OpenGL headers there. Without the tag, gobees on Linux stays pure Go (CI, benchmark, cluster) and `--ui`
+  and OpenGL headers there. Without the tag, go-Bumble-BEEHAVE-fast on Linux stays pure Go (CI, benchmark, cluster) and `--ui`
   fails with a message.
 
 ## What it shows
@@ -78,7 +78,7 @@ the same.
   How it works: the model runs in a goroutine of its own and stops at the hooks `sys.Hooks.AfterPart` and
   `AfterTurn` (a resource that only the window adds; without it, the model calls nothing). The window reads the
   world only while the model waits.
-* **How the model works:** the button opens a second window (`gobees --ui-explain`) with a schematic animation of
+* **How the model works:** the button opens a second window (`go-bumblebeehave-fast --ui-explain`) with a schematic animation of
   the processes in BEE-STEWARD, "A year" and "A day". It does not run the model and names the NetLogo procedures.
 
 | Key | Action |

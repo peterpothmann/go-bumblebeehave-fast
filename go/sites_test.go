@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/input"
+	"go-bumblebeehave-fast/input"
 )
 
 // writeSites writes into dir two sites and three run files: sites.yaml (the example farm with the variation sites

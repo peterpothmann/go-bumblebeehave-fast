@@ -4,7 +4,7 @@ import (
 	"math/rand/v2"
 	"testing"
 
-	"gobees/comp"
+	"go-bumblebeehave-fast/comp"
 
 	"github.com/mlange-42/ark/ecs"
 )

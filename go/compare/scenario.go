@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"strings"
 
-	"gobees/examplefiles"
-	"gobees/validation"
+	"go-bumblebeehave-fast/examplefiles"
+	"go-bumblebeehave-fast/validation"
 )
 
 // Scenario is a setting of the full model that every version runs: the example farm with the parameters of a
-// NetLogo experiment in go/validation/experiments. Each scenario is compared with the reference commit, with gobees
+// NetLogo experiment in go/validation/experiments. Each scenario is compared with the reference commit, with go-Bumble-BEEHAVE
 // and with the NetLogo runs of its experiment.
 type Scenario struct {
 	Name        string // name of the NetLogo experiment, e.g. "step7_badgers"
@@ -37,7 +37,7 @@ var Scenarios = []Scenario{
 		},
 		Description: "As the example farm, with a crop rotation of two maps: on day 365 the landscape is replaced, " +
 			"year 2 runs on `Example_Farm_PlotTest_Foodsources.txt` (36 flower patches), year 3 on the example farm " +
-			"again. NetLogo sets CropRotationList after Setup, gobees-fast reads CropRotationListAsString, which gives " +
+			"again. NetLogo sets CropRotationList after Setup, go-Bumble-BEEHAVE-fast reads CropRotationListAsString, which gives " +
 			"the same list [PAR-07]."},
 	{Name: "step8_genetics", Title: "Genetics", Days: 730, Parameters: "experiments/step8_genetics_Parameters.csv",
 		Description: "SexLocus? = true (diploid males), UnlimitedMales? = false (a queen without a male dies)."},
@@ -56,7 +56,7 @@ var Scenarios = []Scenario{
 const scenariosDir = "scenarios"
 
 // ScenarioFiles are the run files of the scenarios and their landscape files, converted from the parameter files
-// (ParameterFile) with tools/netlogo2gobees (go run . generate). The tool's tests check that they are up to date.
+// (ParameterFile) with tools/netlogo2go (go run . generate). The tool's tests check that they are up to date.
 //
 //go:embed all:scenarios
 var ScenarioFiles embed.FS

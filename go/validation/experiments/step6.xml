@@ -6,13 +6,13 @@
   production, and the nectar and pollen left in the landscape after foraging.
 
   The go commands are NetLogo's Go with UpdateMorning_Proc inlined, line by line as in the model (comments
-  removed, generated from the .nlogo), WITHOUT two procedures of step 7 that gobees does not have yet:
+  removed, generated from the .nlogo), WITHOUT two procedures of step 7 that go-Bumble-BEEHAVE does not have yet:
   QueensLeavingNestProc [GO-12] (young queens leave the nest, mate and hibernate) and UpdateSeasonalEventsProc
   [MORN-06] (end of the season on day seasonStop, death of the males, limit of hibernating queens on 1 January).
-  With them, NetLogo and gobees would drift apart from the first young queen on for reasons outside steps 4b to 6.
+  With them, NetLogo and go-Bumble-BEEHAVE would drift apart from the first young queen on for reasons outside steps 4b to 6.
   OutputDailyProc only sets output values, which in year 1 only UpdateSeasonalEventsProc reads, so it stays.
   364 days: on day 364 CheckNumbersProc asserts that all colonies produced have died ([CHK-04]), which needs the end
-  of the season. Without it the assertion stops the run before day 365 (the same reason why gobees switches the
+  of the season. Without it the assertion stops the run before day 365 (the same reason why go-Bumble-BEEHAVE switches the
   colony check off until step 7, model/default.go). Young queens do not hibernate in this schedule anyway.
   Kept outside the .nlogo, so that the model file stays unchanged. Metric names in scripts/aggregate_netlogo.py (step6).
 -->

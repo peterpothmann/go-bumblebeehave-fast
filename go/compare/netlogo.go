@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"slices"
 
-	"gobees/validation"
+	"go-bumblebeehave-fast/validation"
 )
 
 // NetLogoMetric is the comparison of one metric of a scenario with the NetLogo runs of its experiment.
@@ -14,7 +14,7 @@ type NetLogoMetric struct {
 	Medians []float64              // median of the current runs, days 1 to Days
 	Bands   []validation.Quantiles // NetLogo quantiles, days 1 to Days
 	Tests   []SummaryTest          // Kolmogorov-Smirnov tests of the yearly summaries, smallest p first
-	// BaseMedians is the median of the gobees runs, days 1 to Days, nil if gobees does not write the metric. Only
+	// BaseMedians is the median of the go-Bumble-BEEHAVE runs, days 1 to Days, nil if go-Bumble-BEEHAVE does not write the metric. Only
 	// plotted: the drift is compared on all columns (StatisticalCell).
 	BaseMedians []float64
 }
@@ -42,7 +42,7 @@ func (r NetLogoResult) Passed() bool {
 }
 
 // CompareNetLogo compares the runs of the current code in a scenario with the NetLogo runs of its experiment, on all
-// metrics of the NetLogo reference. Each must be a column of the runs. base are the runs of gobees, nil if none:
+// metrics of the NetLogo reference. Each must be a column of the runs. base are the runs of go-Bumble-BEEHAVE, nil if none:
 // their medians are only kept for the plots.
 func CompareNetLogo(s Scenario, runs, base []Run) (NetLogoResult, error) {
 	quantilesText, runsText, err := validation.NetLogoReference(s.Name)

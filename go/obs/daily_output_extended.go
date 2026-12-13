@@ -3,12 +3,12 @@ package obs
 import (
 	"slices"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/globals"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark/ecs"
 )
@@ -29,12 +29,12 @@ var NetLogoMetrics = []string{
 var netLogoSpecies = []string{"B_terrestris", "B_pascuorum", "B_lapidarius", "B_hortorum", "B_pratorum", "B_hypnorum"}
 
 // DailyOutputExtended observes the columns of DailyOutput, the NetLogo metrics and further daily values of
-// gobees-fast. It is the output of the comparisons (go/compare) and of the command line (-o).
+// go-Bumble-BEEHAVE-fast. It is the output of the comparisons (go/compare) and of the command line (-o).
 //
 // The comparison matches the columns by name. A column is removed only together with its model branch, and is
 // then listed in REMOVED_COLUMNS of go/compare/commits.env (e.g. TotalIBMColonies and ibm_colonies).
 // The first 14 columns (ticks and 13 totals) are those of DailyOutput, so that a version without the further
-// columns (e.g. gobees) can be compared on them. Then follow the columns of NetLogoMetrics, then, all at the end of
+// columns (e.g. go-Bumble-BEEHAVE) can be compared on them. Then follow the columns of NetLogoMetrics, then, all at the end of
 // the day:
 //
 //   - ForagerDeathsToday: bees that died on a foraging trip today

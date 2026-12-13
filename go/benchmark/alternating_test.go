@@ -12,7 +12,7 @@ import (
 
 // fakeEnv makes the test binary act as the command line program (TestMain): it appends its file name and its
 // arguments to the file named by fakeEnv, prints a summary for 365 days and exits.
-const fakeEnv = "GOBEES_BENCHMARK_FAKE_LOG"
+const fakeEnv = "GO_BUMBLEBEEHAVE_FAST_BENCHMARK_FAKE_LOG"
 
 func TestMain(m *testing.M) {
 	if log := os.Getenv(fakeEnv); log != "" {

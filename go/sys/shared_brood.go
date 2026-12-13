@@ -1,7 +1,7 @@
 package sys
 
 import (
-	"gobees/comp"
+	"go-bumblebeehave-fast/comp"
 
 	"github.com/mlange-42/ark/ecs"
 )

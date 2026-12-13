@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"gobees/examplefiles"
+	"go-bumblebeehave-fast/examplefiles"
 )
 
 // Table is the daily output of one run: one row per day, the columns of Header.
@@ -27,13 +27,13 @@ type Table struct {
 // RoundedColumns are rounded to whole numbers when a table is read (ReadTable), in the output of every version, so
 // every comparison sees the rounded values.
 //
-// foraging_period_s: NetLogo, gobees and older commits of gobees-fast compute the foraging period as
+// foraging_period_s: NetLogo, go-Bumble-BEEHAVE and older commits of go-Bumble-BEEHAVE-fast compute the foraging period as
 // hours * 3600, which misses whole seconds in the last bit on 15 of the 365 days of the example weather year
-// (e.g. 2.2 * 3600 = 7920.000000000001). gobees-fast reads whole seconds from the weather file (Weather =
+// (e.g. 2.2 * 3600 = 7920.000000000001). go-Bumble-BEEHAVE-fast reads whole seconds from the weather file (Weather =
 // "foragingHoursExample", scenario step8_weather). The model gives the same results, only this column differs.
 var RoundedColumns = []string{"foraging_period_s"}
 
-// ReadTable reads a tab-separated table with a header line, as the daily output of gobees and gobees-fast. The values of
+// ReadTable reads a tab-separated table with a header line, as the daily output of go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast. The values of
 // RoundedColumns are rounded to whole numbers.
 func ReadTable(r io.Reader) (Table, error) {
 	t := Table{}
@@ -128,7 +128,7 @@ type Run struct {
 type Input string
 
 const (
-	// NetLogoInput: the NetLogo input files, with -d and -p (gobees, and older commits of gobees-fast). The program
+	// NetLogoInput: the NetLogo input files, with -d and -p (go-Bumble-BEEHAVE, and older commits of go-Bumble-BEEHAVE-fast). The program
 	// writes the daily output into the file of -f.
 	NetLogoInput Input = "netlogo"
 	// YAMLInput: a run file of the current format, with --config. The program writes its output into a folder of the
@@ -187,16 +187,16 @@ func (in Input) dailyOutput(dir string) (string, error) {
 	return files[0], nil
 }
 
-// RunProgram runs the gobees program bin once with the input arguments args of the input format in (Input.Args).
+// RunProgram runs the program bin once with the input arguments args of the input format in (Input.Args).
 // With output, it returns the daily output in Run.Table, otherwise the program writes none (for timing).
 func RunProgram(bin string, in Input, args []string, seed int64, days int, output bool) (Run, error) {
 	args = append(slices.Clone(args), "-s", strconv.FormatInt(seed, 10), "--days", strconv.Itoa(days))
 	dir := ""
 	if output {
-		// a folder of its own: gobees-fast writes the provenance and the copies of the landscape files next to the
+		// a folder of its own: go-Bumble-BEEHAVE-fast writes the provenance and the copies of the landscape files next to the
 		// daily output
 		var err error
-		if dir, err = os.MkdirTemp("", "gobees-compare-*"); err != nil {
+		if dir, err = os.MkdirTemp("", "go-bumblebeehave-fast-compare-*"); err != nil {
 			return Run{}, err
 		}
 		defer os.RemoveAll(dir)

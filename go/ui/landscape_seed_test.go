@@ -6,16 +6,16 @@ import (
 	"reflect"
 	"testing"
 
-	"gobees/input"
-	"gobees/obs"
-	"gobees/params"
-	"gobees/schedule"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/obs"
+	"go-bumblebeehave-fast/params"
+	"go-bumblebeehave-fast/schedule"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark/ecs"
 )
 
-// exampleFarm returns the run of the example farm with seed and initial queens, set up like gobees does it: the
+// exampleFarm returns the run of the example farm with seed and initial queens, set up like go-Bumble-BEEHAVE-fast does it: the
 // model systems, then obs.Counters. queens nil keeps those of the run file.
 func exampleFarm(t *testing.T, seed int64, queens []params.SpeciesQueens) (*app.App, *obs.Counters) {
 	t.Helper()

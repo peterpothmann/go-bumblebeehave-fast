@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 )
 
 // mapOpener opens the files of files by name, for ReadLandscape.

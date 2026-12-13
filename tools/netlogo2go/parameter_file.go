@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 )
 
 // netLogoParameters are the parameters of a NetLogo parameter file: the model parameters of a run file and the
@@ -49,7 +49,7 @@ var shadowedParameters = map[string]shadowedParameter{
 		func(c *params.Constants) float64 { return c.Foraging.MaxForagingRange }},
 }
 
-// removedParameters are parameters of the NetLogo parameter files whose model branch gobees-fast does not have, with
+// removedParameters are parameters of the NetLogo parameter files whose model branch go-Bumble-BEEHAVE-fast does not have, with
 // the only value it accepts (lower-case names). The NetLogo files keep these columns, so they are read and checked,
 // but not stored.
 var removedParameters = map[string]string{
@@ -66,7 +66,7 @@ var noEffectParameters = map[string]string{
 }
 
 // ignoredParameters are the columns of the NetLogo parameter files that only the NetLogo GUI reads (lower-case
-// names). They are read, but neither stored nor checked. The run files of gobees-fast do not have them.
+// names). They are read, but neither stored nor checked. The run files of go-Bumble-BEEHAVE-fast do not have them.
 var ignoredParameters = map[string]bool{
 	"backgroundcolour":       true,
 	"backgroundimage":        true,
@@ -146,11 +146,11 @@ func ParseParameterFile(r io.Reader) (netLogoParameters, error) {
 		}
 		if allowed, removed := removedParameters[key]; removed {
 			if strings.TrimSpace(literal) != allowed {
-				return p, fmt.Errorf("parameter %q = %s is not supported by gobees-fast, only %s", name, literal,
+				return p, fmt.Errorf("parameter %q = %s is not supported by go-Bumble-BEEHAVE-fast, only %s", name, literal,
 					allowed)
 			}
 			p.Skipped = append(p.Skipped, skippedColumn{Name: name, Value: literal,
-				Reason: "its model branch is not in gobees-fast, " + allowed + " is the only value accepted"})
+				Reason: "its model branch is not in go-Bumble-BEEHAVE-fast, " + allowed + " is the only value accepted"})
 			continue
 		}
 		field, ok := fields[key]

@@ -5,7 +5,7 @@ import (
 	"math"
 	"slices"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 )
 
 // daysPerYear is the number of foraging periods of one year in a run file.

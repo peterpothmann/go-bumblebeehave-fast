@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/input"
+	"go-bumblebeehave-fast/input"
 )
 
 func TestParts(t *testing.T) {
