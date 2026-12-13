@@ -1,7 +1,7 @@
 package comp
 
 import (
-	"gobees/day"
+	"go-bumblebeehave-fast/day"
 
 	"github.com/mlange-42/ark/ecs"
 )

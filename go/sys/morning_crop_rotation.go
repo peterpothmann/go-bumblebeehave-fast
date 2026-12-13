@@ -4,9 +4,9 @@ import (
 	"log"
 	"math"
 
-	"gobees/comp"
-	"gobees/globals"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark/ecs"
 )

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/examplefiles"
-	"gobees/params"
+	"go-bumblebeehave-fast/examplefiles"
+	"go-bumblebeehave-fast/params"
 )
 
 // Tests of the readers for the step-2 input files, with the complete example files (examplefiles).
@@ -184,7 +184,7 @@ func TestParseFlowerspeciesFileExample(t *testing.T) {
 }
 
 func TestParseSpeciesFileExample(t *testing.T) {
-	// All rows in file order. gobees-fast selects the species and derives the other values (package input).
+	// All rows in file order. go-Bumble-BEEHAVE-fast selects the species and derives the other values (package input).
 	for _, lineEnd := range []string{"\n", "\r\n"} { // the original file has CRLF
 		species, err := parseSpeciesFile(strings.NewReader(strings.ReplaceAll(examplefiles.BumbleSpecies, "\n", lineEnd)))
 		if err != nil {
@@ -219,7 +219,7 @@ func TestParseSpeciesFileExample(t *testing.T) {
 				t.Errorf("%s: parasitic = %v", s.Name, s.Parasitic)
 			}
 		}
-		// finding 20 (see trans/netlogo-findings.md#finding-20): emergingDay_sd as in the file, gobees-fast rounds it
+		// finding 20 (see trans/netlogo-findings.md#finding-20): emergingDay_sd as in the file, go-Bumble-BEEHAVE-fast rounds it
 		if species[1].EmergenceDaySD != 14.5 {
 			t.Errorf("B_pascuorum: emergingDay_sd = %v, want 14.5 as in the file", species[1].EmergenceDaySD)
 		}

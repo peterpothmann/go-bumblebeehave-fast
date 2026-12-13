@@ -5,7 +5,7 @@ import (
 	"io"
 	"strings"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 )
 
 // netLogoPatch is one data line of a NetLogo foodsources file, with all columns. patchColour, perimeter_m and info

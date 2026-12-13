@@ -11,8 +11,8 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/input"
-	"gobees/obs"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/obs"
 )
 
 // outputOf returns the daily output and the provenance of the run file with the key name in the output folder out.

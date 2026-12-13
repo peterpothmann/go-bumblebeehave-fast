@@ -7,11 +7,11 @@ import (
 	"runtime/pprof"
 	"testing"
 
-	"gobees/input"
+	"go-bumblebeehave-fast/input"
 )
 
 // pgoEnv names the file for the CPU profile of TestWritePGOProfile.
-const pgoEnv = "GOBEES_PGO"
+const pgoEnv = "GO_BUMBLEBEEHAVE_FAST_PGO"
 
 // TestWritePGOProfile writes the CPU profile for the profile-guided optimisation (default.pgo, README): the example
 // farm, 20 runs of 730 days, one thread. Skipped unless pgoEnv is set, so that `go test ./...` writes nothing.

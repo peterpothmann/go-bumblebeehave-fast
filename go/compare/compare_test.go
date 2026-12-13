@@ -6,9 +6,9 @@ import (
 	"testing"
 )
 
-// gobeesOutput is the beginning of the output of gobees (fork point 40dc301) with -s 7: the 15 columns of
+// goBumblebeehaveOutput is the beginning of the output of go-Bumble-BEEHAVE (fork point 40dc301) with -s 7: the 15 columns of
 // DailyOutput after the column t of reporter.CSV.
-const gobeesOutput = "t\tticks\tTotalIBMColonies\tTotalQueens\tTotalMatedQueens\tTotalUnmatedQueens\t" +
+const goBumblebeehaveOutput = "t\tticks\tTotalIBMColonies\tTotalQueens\tTotalMatedQueens\tTotalUnmatedQueens\t" +
 	"TotalHibernatingQueens\tTotalColonies\tTotalBeeAgents\tTotalMales\tTotalActiveBees\tMeanWorkerWeight_mg\t" +
 	"MeanQueenWeight_mg\tMeanAdultWeight_mg\tTotalMapArea_km2\tColonyDensity_km2\n" +
 	"198\t199\t0\t283\t223\t60\t216\t11\t81\t216\t19\t171.69201312015804\t780.5708633722423\t456.7383321970625\t" +
@@ -16,7 +16,7 @@ const gobeesOutput = "t\tticks\tTotalIBMColonies\tTotalQueens\tTotalMatedQueens\
 	"398\t399\t0\t300\t300\t0\t300\t0\t25\t0\t0\t0\t781.5547737416106\t781.5547737416106\t1.9978001665033709\t0\n"
 
 func TestReadTable(t *testing.T) {
-	table, err := ReadTable(strings.NewReader(gobeesOutput))
+	table, err := ReadTable(strings.NewReader(goBumblebeehaveOutput))
 	if err != nil {
 		t.Fatal(err)
 	}

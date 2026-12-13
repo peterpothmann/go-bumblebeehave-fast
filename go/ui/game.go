@@ -1,6 +1,6 @@
 //go:build ui || windows || (darwin && cgo)
 
-// Package ui is the window of gobees --ui: it shows one run while it runs (map, daily plots, colony and patch
+// Package ui is the window of go-bumblebeehave-fast --ui: it shows one run while it runs (map, daily plots, colony and patch
 // info, going back in time). Built on Windows always, on macOS with cgo, on Linux only with the build tag ui
 // (go run -tags ui . --ui), because there Ebitengine needs cgo and the X11 and OpenGL headers, which a cluster
 // often lacks.
@@ -18,9 +18,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"gobees/globals"
-	"gobees/obs"
-	"gobees/params"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/obs"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
@@ -40,8 +40,8 @@ type Config struct {
 	ScreenshotTurns int
 }
 
-// ExplainFlag is the flag of gobees that opens only the explanation window. The button "How the model works"
-// starts gobees again with it, because Ebitengine has one window per process.
+// ExplainFlag is the flag of go-Bumble-BEEHAVE-fast that opens only the explanation window. The button "How the model works"
+// starts go-Bumble-BEEHAVE-fast again with it, because Ebitengine has one window per process.
 const ExplainFlag = "--ui-explain"
 
 // doubleClick is the maximum time between the two clicks of a double click.
@@ -131,7 +131,7 @@ func Watch(a *app.App, counters *obs.Counters, cfg Config) error {
 		}
 	}
 
-	ebiten.SetWindowTitle("gobees-fast · " + cfg.Title)
+	ebiten.SetWindowTitle("go-Bumble-BEEHAVE-fast · " + cfg.Title)
 	ebiten.SetWindowSize(1440, 860)
 	ebiten.SetWindowResizingMode(ebiten.WindowResizingModeEnabled)
 	err := ebiten.RunGame(g)

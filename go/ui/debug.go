@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"gobees/comp"
-	"gobees/globals"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/globals"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/vector"

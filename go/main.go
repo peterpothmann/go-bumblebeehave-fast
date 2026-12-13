@@ -11,15 +11,15 @@ import (
 	"strconv"
 	"time"
 
-	"gobees/obs"
-	"gobees/params"
+	"go-bumblebeehave-fast/obs"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/alecthomas/kong"
 )
 
 // cli holds the command-line flags.
 type cli struct {
-	Config      []string `short:"c" type:"path" sep:"none" placeholder:"PATH" help:"Run file (YAML, see package input). Its landscape files are relative to its folder. Repeat -c for several run files: their runs share the threads, each writes its own output. Default: the example farm, which is built in. tools/netlogo2gobees converts NetLogo input files into run files."`
+	Config      []string `short:"c" type:"path" sep:"none" placeholder:"PATH" help:"Run file (YAML, see package input). Its landscape files are relative to its folder. Repeat -c for several run files: their runs share the threads, each writes its own output. Default: the example farm, which is built in. tools/netlogo2go converts NetLogo input files into run files."`
 	Seed        *int64   `short:"s" placeholder:"SEED" help:"Random seed of the first repetition, 1 or more. Default: run.seed of the run file."`
 	Days        *int     `placeholder:"DAYS" help:"Number of days (ticks) to run. 0 means no limit: the run only ends with stopExtinct when the population is extinct. Default: run.days of the run file, else ${default_days}."`
 	Output      string   `short:"o" type:"path" placeholder:"DIR" help:"Write the output into the folder DIR, created if missing: for each run file the folder DIR/NAME (NAME: the key name of the run file) with ${daily_output} (the daily output: the daily totals and further values, see obs.DailyOutputExtended, one row per day and run, tab separated, with the columns run (from 1 over all combinations), seed, the varied keys and t in front), ${provenance} (the provenance: a run file that repeats the run), with output.visits of the run file visits.csv (the visits per foodsource and day) and the copies of the landscape files. Default: no output."`
@@ -52,7 +52,7 @@ func listColumns(w io.Writer) {
 func newParser(c *cli) (*kong.Kong, error) {
 	defaults := params.Default()
 	return kong.New(c,
-		kong.Name("gobees"),
+		kong.Name("go-bumblebeehave-fast"),
 		kong.Description("Go port of the NetLogo model BEE-STEWARD. Without flags, it runs the example farm."),
 		kong.UsageOnError(),
 		kong.Vars{

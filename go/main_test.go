@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/input"
-	"gobees/obs"
-	"gobees/params"
-	"gobees/schedule"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/obs"
+	"go-bumblebeehave-fast/params"
+	"go-bumblebeehave-fast/schedule"
 
 	"github.com/mlange-42/ark/ecs"
 )

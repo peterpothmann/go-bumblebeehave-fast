@@ -3,11 +3,11 @@ package check
 import (
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/globals"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
+	"go-bumblebeehave-fast/globals"
 
 	"github.com/mlange-42/ark/ecs"
 )

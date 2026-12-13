@@ -12,10 +12,10 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"gobees/globals"
-	"gobees/obs"
-	"gobees/params"
-	"gobees/schedule"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/obs"
+	"go-bumblebeehave-fast/params"
+	"go-bumblebeehave-fast/schedule"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark-tools/observer"

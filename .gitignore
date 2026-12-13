@@ -13,7 +13,7 @@ go/output/
 # local benchmark runs (go/benchmark/README.md; the table is covered by *_netlogo.csv)
 benchmark_netlogo_console.txt
 benchmark-report-local.md
-# plan of gobees-fast, kept local
+# plan of go-Bumble-BEEHAVE-fast, kept local
 docs/plan.md
 docs/inventory.md
 docs/model-scope.md
@@ -22,10 +22,10 @@ validation-results/
 # pull request comment of go/compare/run_compare.sh
 compare-comment.md
 
-# program of go build in tools/netlogo2gobees
-tools/netlogo2gobees/netlogo2gobees
-tools/netlogo2gobees/netlogo2gobees.exe
+# program of go build in tools/netlogo2go
+tools/netlogo2go/netlogo2go
+tools/netlogo2go/netlogo2go.exe
 
 # program of go build in go/
-go/gobees
-go/gobees.exe
+go/go-bumblebeehave-fast
+go/go-bumblebeehave.exe

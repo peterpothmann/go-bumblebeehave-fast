@@ -82,7 +82,7 @@ func RunExplain(view int, warm float64, shot string) error {
 	for range int(warm * 60) {
 		g.scenes[g.current].update(1.0 / 60)
 	}
-	ebiten.SetWindowTitle("gobees: how the model works")
+	ebiten.SetWindowTitle("go-Bumble-BEEHAVE-fast: how the model works")
 	ebiten.SetWindowSize(1320, 820)
 	ebiten.SetWindowResizingMode(ebiten.WindowResizingModeEnabled)
 	if err := ebiten.RunGame(g); err != nil && !errors.Is(err, errScreenshotDone) {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/examplefiles"
+	"go-bumblebeehave-fast/examplefiles"
 )
 
 // netLogoForagingHoursExample returns the list foragingHoursExample of Foraging_periodREP [FPER-02] from the NetLogo

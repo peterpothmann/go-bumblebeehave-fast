@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 )
 
 // QueensInitialProc parses BeeSpeciesInitialQueensListAsString, e.g. "B_hortorum 100 B_terrestris 500" [QINI].

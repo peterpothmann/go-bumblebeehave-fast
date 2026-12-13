@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/examplefiles"
-	"gobees/params"
+	"go-bumblebeehave-fast/examplefiles"
+	"go-bumblebeehave-fast/params"
 )
 
 // wantExampleFarmParameters holds every value of _SYSTEM_Example_Farm_Parameters.csv that the model reads [RPAR].

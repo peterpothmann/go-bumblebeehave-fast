@@ -18,7 +18,7 @@ type Cell struct {
 type ScenarioResult struct {
 	Scenario Scenario
 	Changed  Cell // against the reference commit: exact (phase 1) or statistical (phases 2 and 3)
-	Drift    Cell // against the base commit (gobees), statistical
+	Drift    Cell // against the base commit (go-Bumble-BEEHAVE), statistical
 	NetLogo  Cell
 	// ReferenceColumns and BaseColumns are the compared columns without the time columns, NotInReference and
 	// NotInBase the columns of the current code that the other version does not write.

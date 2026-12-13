@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/input"
-	"gobees/params"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/params"
 
 	"go.yaml.in/yaml/v3"
 )

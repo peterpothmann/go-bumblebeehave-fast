@@ -3,9 +3,9 @@ package sys
 import (
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
 
 	"github.com/mlange-42/ark/ecs"
 )

@@ -3,8 +3,8 @@ package sys
 import (
 	"testing"
 
-	"gobees/day"
-	"gobees/globals"
+	"go-bumblebeehave-fast/day"
+	"go-bumblebeehave-fast/globals"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark/ecs"

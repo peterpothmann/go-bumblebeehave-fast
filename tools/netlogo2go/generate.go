@@ -5,27 +5,27 @@ import (
 	"path"
 	"path/filepath"
 
-	"gobees/compare"
-	"gobees/examplefiles"
+	"go-bumblebeehave-fast/compare"
+	"go-bumblebeehave-fast/examplefiles"
 )
 
 // Folders of the generated files in the repository, relative to its root.
 const (
-	exampleFarmFolder = "go/input/examplefarm" // embedded in gobees-fast, the run without a run file
+	exampleFarmFolder = "go/input/examplefarm" // embedded in go-Bumble-BEEHAVE-fast, the run without a run file
 	scenariosFolder   = "go/compare/scenarios" // the scenarios of go/compare
 )
 
 // exampleFarmName is the key name of the run file of the example farm. The scenarios are named by compare.Scenario.Name.
 const exampleFarmName = "example_farm"
 
-// Generate converts the NetLogo files that gobees-fast needs as run files: the example farm and the scenarios of
+// Generate converts the NetLogo files that go-Bumble-BEEHAVE-fast needs as run files: the example farm and the scenarios of
 // go/compare (compare.Scenarios). It returns the files by their path relative to the root of the repository and the
 // report of the converter for each run file.
 //
-// The NetLogo files are the copies in gobees/examplefiles and the experiment files in go/validation/experiments, so
+// The NetLogo files are the copies in go-bumblebeehave-fast/examplefiles and the experiment files in go/validation/experiments, so
 // that the result does not depend on the files in netlogo/.
 func Generate() (map[string][]byte, []string, error) {
-	dir, err := os.MkdirTemp("", "netlogo2gobees")
+	dir, err := os.MkdirTemp("", "netlogo2go")
 	if err != nil {
 		return nil, nil, err
 	}

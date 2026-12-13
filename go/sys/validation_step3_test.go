@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/globals"
-	"gobees/params"
-	"gobees/validation"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/params"
+	"go-bumblebeehave-fast/validation"
 
 	"github.com/mlange-42/ark/ecs"
 )
@@ -71,7 +71,7 @@ func TestValidationStep3AgainstNetLogo(t *testing.T) {
 	}
 	const runs, steps = 100, 250
 
-	// gobees: values[metric][step][run]
+	// go-Bumble-BEEHAVE-fast: values[metric][step][run]
 	values := map[string][][]float64{}
 	record := func(step int, m map[string]float64) {
 		for _, name := range []string{"foodsources", "masterpatches", "nestsites", "nestsite_area", "colonies_founded",
@@ -115,15 +115,15 @@ func TestValidationStep3AgainstNetLogo(t *testing.T) {
 			}
 			median := validation.Median(values[c.metric][step])
 			if median < q.Q05 || median > q.Q95 {
-				outside = append(outside, fmt.Sprintf("step %d: gobees median %.4g, NetLogo 5-95 %% [%.4g, %.4g]", step, median, q.Q05, q.Q95))
+				outside = append(outside, fmt.Sprintf("step %d: go-Bumble-BEEHAVE-fast median %.4g, NetLogo 5-95 %% [%.4g, %.4g]", step, median, q.Q05, q.Q95))
 			}
 		}
 		final := reference[validation.Key{Step: last, Metric: c.metric}]
-		gobees := validation.Median(values[c.metric][last])
-		t.Logf("%-20s step %3d: gobees median %10.4g | NetLogo median %10.4g [%.4g, %.4g]",
-			c.metric, last, gobees, final.Q50, final.Q05, final.Q95)
+		goBumblebeehaveFast := validation.Median(values[c.metric][last])
+		t.Logf("%-20s step %3d: go-Bumble-BEEHAVE-fast median %10.4g | NetLogo median %10.4g [%.4g, %.4g]",
+			c.metric, last, goBumblebeehaveFast, final.Q50, final.Q05, final.Q95)
 		if len(outside) > 0 {
-			failures = append(failures, fmt.Sprintf("%s: gobees median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
+			failures = append(failures, fmt.Sprintf("%s: go-Bumble-BEEHAVE-fast median outside the NetLogo 5-95 %% band at %d of %d steps, e.g. %s",
 				c.metric, len(outside), last+1, outside[0]))
 		}
 	}

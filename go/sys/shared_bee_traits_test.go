@@ -4,9 +4,9 @@ import (
 	"math"
 	"testing"
 
-	"gobees/comp"
-	"gobees/input"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/params"
 )
 
 // terrestris returns B_terrestris as read from the example species file.

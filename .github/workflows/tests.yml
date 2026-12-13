@@ -1,10 +1,10 @@
 # Runs on every pull request and every push to main. Two jobs:
 #
-#   - test: formatting, go vet and all Go tests of gobees-fast, incl. the comparisons of parts of the model with
-#     NetLogo (go/sys/validation_step*_test.go), and the same for the converter tools/netlogo2gobees, whose tests check
+#   - test: formatting, go vet and all Go tests of go-Bumble-BEEHAVE-fast, incl. the comparisons of parts of the model with
+#     NetLogo (go/sys/validation_step*_test.go), and the same for the converter tools/netlogo2go, whose tests check
 #     that the run files in the repository are up to date, and vet and tests of the window (build tag ui).
 #   - compare: at the same time, the check of the step (go/compare/run_compare.sh): every scenario of the full model
-#     against the previous step (reference commit), gobees and NetLogo, and the speed against gobees. It writes one
+#     against the previous step (reference commit), go-Bumble-BEEHAVE and NetLogo, and the speed against go-Bumble-BEEHAVE. It writes one
 #     comment with the results, in the pull request (updated on every run) and in the summary of the run, and the
 #     NetLogo report go/validation/validation-report.md with one plot per scenario, uploaded as artifact
 #     "validation". Only on main it commits report and plots, after a merge, if all comparisons passed. It never
@@ -61,9 +61,9 @@ jobs:
       - name: Test
         run: gotestsum --format testname --junitfile ${{ github.workspace }}/test-results.xml -- -count=1 -timeout 30m ./...
 
-      # The converter is its own module (tools/netlogo2gobees/go.mod), go vet and go test of go/ do not reach it.
-      - name: Converter (tools/netlogo2gobees)
-        working-directory: tools/netlogo2gobees
+      # The converter is its own module (tools/netlogo2go/go.mod), go vet and go test of go/ do not reach it.
+      - name: Converter (tools/netlogo2go)
+        working-directory: tools/netlogo2go
         run: |
           unformatted=$(gofmt -l .)
           if [ -n "$unformatted" ]; then
@@ -74,7 +74,7 @@ jobs:
           go vet ./...
           go test -count=1 ./...
 
-      # The window of gobees --ui (go/ui and go/ui_on.go) is built on Linux only with the tag ui, which the steps
+      # The window of go-bumblebeehave-fast --ui (go/ui and go/ui_on.go) is built on Linux only with the tag ui, which the steps
       # above leave out. Ebitengine needs the X11 and OpenGL headers to build on Linux and a display for its tests, here a
       # virtual one (xvfb-run).
       - name: Window (-tags ui)

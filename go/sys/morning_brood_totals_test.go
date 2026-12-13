@@ -3,12 +3,12 @@ package sys
 import (
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/globals"
-	"gobees/internal/check"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/internal/check"
 
 	"github.com/mlange-42/ark/ecs"
 )

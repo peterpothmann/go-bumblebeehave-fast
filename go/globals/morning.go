@@ -1,7 +1,7 @@
 package globals
 
 import (
-	"gobees/day"
+	"go-bumblebeehave-fast/day"
 )
 
 // Calendar holds the day of the year and today's foraging period.

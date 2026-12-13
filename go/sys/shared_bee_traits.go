@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"math"
 
-	"gobees/comp"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/params"
 )
 
 // Situations of thresholds, as the NetLogo strings.

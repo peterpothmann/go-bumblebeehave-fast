@@ -1,9 +1,9 @@
-# Names in gobees-fast, gobees and NetLogo
+# Names in go-Bumble-BEEHAVE-fast, go-Bumble-BEEHAVE and NetLogo
 
-gobees-fast renames the types, functions and fields that gobees named after BEE-STEWARD (NetLogo), so that the code
-reads without the NetLogo code at hand. This table is the link between the three: the name in gobees (and, with the
+go-Bumble-BEEHAVE-fast renames the types, functions and fields that go-Bumble-BEEHAVE named after BEE-STEWARD (NetLogo), so that the code
+reads without the NetLogo code at hand. This table is the link between the three: the name in go-Bumble-BEEHAVE (and, with the
 suffixes `Proc` and `REP`, mostly in NetLogo), the code of the annotation in the NetLogo model
-(`netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo`) and the name in gobees-fast.
+(`netlogo/__BEE-STEWARD_RC_ColourVersionMB.nlogo`) and the name in go-Bumble-BEEHAVE-fast.
 
 Rules:
 
@@ -21,7 +21,7 @@ Rules:
 The parts are the Ark systems that the groups `Setup`, `Morning`, `Day` and `Evening` (`go/sys/schedule.go`) call in
 order. A type and a function cannot share a name in one package, so the parts are nouns and the functions verbs.
 
-| gobees | NetLogo code | gobees-fast | File (gobees-fast) |
+| go-Bumble-BEEHAVE | NetLogo code | go-Bumble-BEEHAVE-fast | File (go-Bumble-BEEHAVE-fast) |
 | --- | --- | --- | --- |
 | `CreateFoodsources` | [INIT-06] | `landscapeSetup` | `setup_landscape.go` |
 | `CreateSpecies` | [INIT-07] | `nestSitesSetup` | `setup_nest_sites.go` |
@@ -49,7 +49,7 @@ order. A type and a function cannot share a name in one package, so the parts ar
 
 ### Functions and methods
 
-| gobees (NetLogo) | NetLogo code | gobees-fast |
+| go-Bumble-BEEHAVE (NetLogo) | NetLogo code | go-Bumble-BEEHAVE-fast |
 | --- | --- | --- |
 | `CreateFoodsourcesProc` | [FSRC] | `createFoodsources` |
 | `CreateLayersProc` | [LAYR] | `createLayers` |
@@ -72,7 +72,7 @@ order. A type and a function cannot share a name in one package, so the parts ar
 | `ForagingProc` | [FOR] | `forager.forage` |
 | `Foraging_searchingProc` | [SRCH] | `forager.search` |
 | `Foraging_collectNectarPollenProc` | [COLL] | `forager.collect` |
-| `Foraging_costs&choiceProc` (gobees: `Foraging_costsAndChoiceProc`) | [COST] | `forager.tripCosts` |
+| `Foraging_costs&choiceProc` (go-Bumble-BEEHAVE: `Foraging_costsAndChoiceProc`) | [COST] | `forager.tripCosts` |
 | `Foraging_PatchChoiceProc` | [PCH] | `forager.choosePatch` |
 | `Foraging_SortKnownPatchesListREP` | [SORT] | `forager.sortKnownPatches` |
 | `Foraging_bestLayerREP` | [BLYR] | `forager.bestLayer` |
@@ -108,7 +108,7 @@ Unchanged: `Bee.Number`, `Stage`, `Caste`, `Activity`, `Mated`, `AdultAge`, `Bro
 
 ### Bee (`go/comp/bee.go`)
 
-| Type | gobees | NetLogo | gobees-fast | Unit |
+| Type | go-Bumble-BEEHAVE | NetLogo | go-Bumble-BEEHAVE-fast | Unit |
 | --- | --- | --- | --- | --- |
 | `Bee` | `ColonyID` | `colonyID` | `Colony` |  |
 | `Bee` | `SpeciesID` | `speciesID` | `Species` |  |
@@ -137,7 +137,7 @@ Unchanged: `Bee.Number`, `Stage`, `Caste`, `Activity`, `Mated`, `AdultAge`, `Bro
 
 ### Colony (`go/comp/colony.go`)
 
-| Type | gobees | NetLogo | gobees-fast | Unit |
+| Type | go-Bumble-BEEHAVE | NetLogo | go-Bumble-BEEHAVE-fast | Unit |
 | --- | --- | --- | --- | --- |
 | `Colony` | `SpeciesIDcolony` | `speciesIDcolony` | `Species` |  |
 | `ColonyStores` | `EnergyStore_kJ` | `energyStore_kJ` | `Energy` | [kJ] |
@@ -162,12 +162,12 @@ Unchanged: `Bee.Number`, `Stage`, `Caste`, `Activity`, `Mated`, `AdultAge`, `Bro
 
 ### Flower patches (`go/comp/comp.go`)
 
-gobees has one entity per layer (component `Foodsource`, `FoodsourceState`, `Layer`), as NetLogo has one foodsource
-turtle per layer. gobees-fast has one entity per flower patch (component `FlowerPatch`), its layers are a slice of
+go-Bumble-BEEHAVE has one entity per layer (component `Foodsource`, `FoodsourceState`, `Layer`), as NetLogo has one foodsource
+turtle per layer. go-Bumble-BEEHAVE-fast has one entity per flower patch (component `FlowerPatch`), its layers are a slice of
 plain structs (`Layer`), and a layer is named by `Source` (flower patch entity and index in `FlowerPatch.Layers`):
 `Forager.CurrentFoodsource`, `NectarSource`, `PollenSource`.
 
-| Type | gobees | NetLogo | gobees-fast | Unit |
+| Type | go-Bumble-BEEHAVE | NetLogo | go-Bumble-BEEHAVE-fast | Unit |
 | --- | --- | --- | --- | --- |
 | `Foodsource` | `Id_Beescout` | `id_Beescout` | `FlowerPatch.ID` |  |
 | `Foodsource` | `PatchType` | `patchType` | `FlowerPatch.PatchType` |  |
@@ -190,7 +190,7 @@ plain structs (`Layer`), and a layer is named by `Source` (flower patch entity a
 
 ### Globals (`go/globals`)
 
-| Type | gobees | NetLogo | gobees-fast | Unit |
+| Type | go-Bumble-BEEHAVE | NetLogo | go-Bumble-BEEHAVE-fast | Unit |
 | --- | --- | --- | --- | --- |
 | `Daytime` | `Daytime_s` | `Daytime_s` | `Time` | [s] |
 | `Landscape` | `Scaling_NLpatches_per_m` | `Scaling_NLpatches/m` | none: coordinates in metres |  |
@@ -210,7 +210,7 @@ Types: `globals.FoodsourcesToday` → `globals.Flowering`, `globals.Totals` → 
 
 `String` still returns the NetLogo strings.
 
-| gobees | NetLogo | gobees-fast |
+| go-Bumble-BEEHAVE | NetLogo | go-Bumble-BEEHAVE-fast |
 | --- | --- | --- |
 | `ReturningUnhappyN` | "returningUnhappyN" | `ReturningUnhappyNectar` |
 | `ReturningUnhappyP` | "returningUnhappyP" | `ReturningUnhappyPollen` |
@@ -219,7 +219,7 @@ Types: `globals.FoodsourcesToday` → `globals.Flowering`, `globals.Totals` → 
 
 ### Observers (`go/obs`)
 
-| gobees | NetLogo code | gobees-fast |
+| go-Bumble-BEEHAVE | NetLogo code | go-Bumble-BEEHAVE-fast |
 | --- | --- | --- |
 | `(DailyOutput).TotalMapAreaREP` | [AREA] | `totalMapArea` |
 
@@ -229,7 +229,7 @@ The fields of `obs.DailyTotals` keep the names of the output columns.
 
 All keys of the run file and the landscape file are the Go names in lowerCamelCase, without unit and `?`. The
 Go types `params.Parameters` and `params.SpeciesFile` carry the NetLogo column in the tag `netlogo` where it
-differs from the key: the converter `tools/netlogo2gobees` finds the columns by it. The tables are also the
+differs from the key: the converter `tools/netlogo2go` finds the columns by it. The tables are also the
 reference of the keys: the unit of a value stands only here and in the doc comment of the Go field.
 
 Types: `params.ParameterFile` → `params.Parameters` (field `Params.File` → `Params.Parameters`, the fields `file`
@@ -238,7 +238,7 @@ field `Years_s` → `Years`, `Input.Weather` → `Input.ForagingPeriod`).
 
 ### Sections of the run file
 
-| gobees Go | NetLogo | gobees-fast Go (`input.Config`) | Key | Unit | Content |
+| go-Bumble-BEEHAVE Go | NetLogo | go-Bumble-BEEHAVE-fast Go (`input.Config`) | Key | Unit | Content |
 | --- | --- | --- | --- | --- | --- |
 |  |  | `Name` | `name` |  | needed: name of the run file, the folder of its output (`-o DIR`: `DIR/<name>`), letters, digits, `-` and `_`, written by the converter (flag `--name`) |
 | `Seed` (flag `-s`) | `RAND_SEED` | `Run` (`input.Run`) | `run` |  | needed: `seed` (of the first repetition), `repetitions` (runs of each combination), `threads`, each 1 or more, optional `days` [d] and `part` (`I/N`, flag `--part`), written by the converter (1, 365, 1, 1), in a provenance also the record of the run (docs/usage.md, "Provenance") |
@@ -255,7 +255,7 @@ field `Years_s` → `Years`, `Input.Weather` → `Input.ForagingPeriod`).
 
 ### Section `parameters` (`params.Parameters`)
 
-| gobees Go | NetLogo | gobees-fast Go | Key | Unit | Meaning |
+| go-Bumble-BEEHAVE Go | NetLogo | go-Bumble-BEEHAVE-fast Go | Key | Unit | Meaning |
 | --- | --- | --- | --- | --- | --- |
 | `AbundanceBoost` | `AbundanceBoost` | `AbundanceBoost` | `abundanceBoost` |  | factor on the flower abundance of all foodsources |
 | `FoodSourceLimit` | `FoodSourceLimit` | `FoodsourceLimit` | `foodsourceLimit` | [queen trips] | minimum size of a foodsource |
@@ -275,14 +275,14 @@ field `Years_s` → `Years`, `Input.Weather` → `Input.ForagingPeriod`).
 
 ### Section `output` (`params.Output`)
 
-| gobees Go | NetLogo | gobees-fast Go | Key | Unit | Meaning |
+| go-Bumble-BEEHAVE Go | NetLogo | go-Bumble-BEEHAVE-fast Go | Key | Unit | Meaning |
 | --- | --- | --- | --- | --- | --- |
 | `KeepDeadColonies` | `KeepDeadColonies?` | `KeepDeadColonies` | `keepDeadColonies` |  | count the dead colonies of all years |
 |  | `BBCT_WriteNPvisitsProc` | `Visits` | `visits` |  | write the visits per foodsource and day (`visits.csv`) |
 
 ### Section `species` (`params.SpeciesFile`)
 
-| gobees Go | NetLogo | gobees-fast Go | Key | Unit | Meaning |
+| go-Bumble-BEEHAVE Go | NetLogo | go-Bumble-BEEHAVE-fast Go | Key | Unit | Meaning |
 | --- | --- | --- | --- | --- | --- |
 | `Name` | `name` | `Name` | `name` |  | name in initialQueens |
 | `Parasitic` | `(by the name Psithyrus)` | `Parasitic` | `parasitic` |  | cuckoo bumblebee |
@@ -317,7 +317,7 @@ field `Years_s` → `Years`, `Input.Weather` → `Input.ForagingPeriod`).
 
 ### Section `flowers` (`params.FlowerSpecies`)
 
-| gobees Go | NetLogo | gobees-fast Go | Key | Unit | Meaning |
+| go-Bumble-BEEHAVE Go | NetLogo | go-Bumble-BEEHAVE-fast Go | Key | Unit | Meaning |
 | --- | --- | --- | --- | --- | --- |
 | `Name` | `Flowerspecies` | `Name` | `name` |  |  |
 | `Pollen_g_per_flower` | `pollen_g/flower` | `PollenPerFlower` | `pollenPerFlower` | [g] |  |
@@ -336,7 +336,7 @@ patch are gone. Before the renaming the keys were `metres_per_patch`, `xcor`, `y
 `flowerSpeciesList`. `params.FlowerPatch` (`Id_Beescout` → `ID`, `Area_sqm` → `Area`, `FlowerSpeciesList` →
 `Flowers`) and `sys.flowerPatch` (`Radius_m` → `Radius`) follow. All positions (`comp.Position`) are in metres.
 
-| gobees Go | NetLogo | gobees-fast Go | Key or column | Unit | Meaning |
+| go-Bumble-BEEHAVE Go | NetLogo | go-Bumble-BEEHAVE-fast Go | Key or column | Unit | Meaning |
 | --- | --- | --- | --- | --- | --- |
 | `MetresPerPatch` | `line 1` | none | none | [m] | metres per NetLogo patch, the converter multiplies the coordinates by it |
 | `Patches` | `lines 2 to n` | `Patches` | `patches` (table) |  | the flower patches |
@@ -349,7 +349,7 @@ patch are gone. Before the renaming the keys were `metres_per_patch`, `xcor`, `y
 
 ### Derived values (`params.Derived`, `params.Species`, Go only)
 
-| gobees Go | NetLogo | gobees-fast Go | Unit |
+| go-Bumble-BEEHAVE Go | NetLogo | go-Bumble-BEEHAVE-fast Go | Unit |
 | --- | --- | --- | --- |
 | `Derived.BeeSpeciesInitialQueensList` | `BeeSpeciesInitialQueensList` | `Derived.InitialQueens` |  |
 | `Derived.SpeciesList` | `SpeciesList` | `Derived.SpeciesNames` |  |
@@ -378,7 +378,7 @@ patch are gone. Before the renaming the keys were `metres_per_patch`, `xcor`, `y
 The section `constants` of the run file groups the constants and gives them keys (next section). The names below
 stay the Go names in their group, e.g. `Constants.Foraging.MaxForagingRange`.
 
-| gobees Go | NetLogo | gobees-fast Go | Unit |
+| go-Bumble-BEEHAVE Go | NetLogo | go-Bumble-BEEHAVE-fast Go | Unit |
 | --- | --- | --- | --- |
 | `CallItaDay_s` | `CallItaDay_s` | `CallItADay` | [s] |
 | `EnergyRequiredForPollenAssimilation_kJ_per_g` | `EnergyRequiredForPollenAssimilation_kJ_per_g` | `PollenAssimilationEnergy` | [kJ/g] |
@@ -404,7 +404,7 @@ file is in seconds. `nectarPerFlower` stays in ml: in µl, 16 of its 79 values w
 `params.Constants`, key `constants`. Every key is needed. The values are the NetLogo values (`params.DefaultConstants`).
 "Local" means a local value of the NetLogo procedure, before a literal in the Go code.
 
-| Group | Key | NetLogo | Unit | Before in gobees-fast |
+| Group | Key | NetLogo | Unit | Before in go-Bumble-BEEHAVE-fast |
 | --- | --- | --- | --- | --- |
 | `activities` | `getUpTime` | `GetUpTime_s` | [s] | `Constants.GetUpTime` |
 | `activities` | `getUpSpread` | local `randomTimeToGetUp_s` | [s] | literal in `wakeUp` |

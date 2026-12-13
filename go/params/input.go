@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"slices"
 
-	"gobees/day"
+	"go-bumblebeehave-fast/day"
 )
 
 // Input holds the content of the run file and its landscape files, and the values derived from them. Package input

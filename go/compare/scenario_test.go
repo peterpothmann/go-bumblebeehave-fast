@@ -5,12 +5,12 @@ import (
 	"slices"
 	"testing"
 
-	"gobees/input"
-	"gobees/params"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/params"
 )
 
 func TestScenarioRunFiles(t *testing.T) {
-	// The run files of ScenarioFiles, as gobees-fast reads them. tools/netlogo2gobees checks that they are the
+	// The run files of ScenarioFiles, as go-Bumble-BEEHAVE-fast reads them. tools/netlogo2go checks that they are the
 	// conversion of the parameter files (ParameterFile).
 	dir := t.TempDir()
 	if err := WriteInputFiles(dir); err != nil {

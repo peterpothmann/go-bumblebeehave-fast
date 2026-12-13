@@ -4,8 +4,8 @@ import (
 	"math/rand/v2"
 	"slices"
 
-	"gobees/comp"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark-tools/resource"
 	"github.com/mlange-42/ark/ecs"

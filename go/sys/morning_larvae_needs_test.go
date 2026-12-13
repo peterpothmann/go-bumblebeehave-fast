@@ -4,9 +4,9 @@ import (
 	"math"
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
 )
 
 func TestMaxWeightGainToday(t *testing.T) {

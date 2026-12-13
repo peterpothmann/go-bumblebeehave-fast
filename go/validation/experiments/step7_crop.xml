@@ -8,7 +8,7 @@
   again, used in year 3).
 
   CropRotationList is read only on Day 365, so Setup sets it directly after the parameters were read (the default
-  CropRotationListAsString is empty). gobees sets CropRotationListAsString to the same two files, which gives the
+  CropRotationListAsString is empty). go-Bumble-BEEHAVE sets CropRotationListAsString to the same two files, which gives the
   same list [PAR-07]. All species have seasonStop 305, so no colony is alive on Day 365, and the stale range lists of
   [CROP-02] are never read.
   Setup sets StopExtinct? to false, as in step7.xml.

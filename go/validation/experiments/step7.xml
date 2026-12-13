@@ -7,7 +7,7 @@
   queens, stores, foraging trips, and the nectar and pollen left in the landscape after foraging.
 
   The go command is NetLogo's Go, unchanged. Setup sets StopExtinct? to false after reading the parameter file, and
-  gobees does the same [GO-20]: a run that stops early would leave out its days from the quantiles. An extinct run
+  go-Bumble-BEEHAVE does the same [GO-20]: a run that stops early would leave out its days from the quantiles. An extinct run
   then simply records zeros, in both models.
   Badgers (N_Badgers = 0) and the crop rotation (CropRotationListAsString empty) do not run with the example farm.
   Kept outside the .nlogo, so that the model file stays unchanged. Metric names in scripts/aggregate_netlogo.py (step7).

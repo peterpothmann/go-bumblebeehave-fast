@@ -11,11 +11,11 @@ import (
 	"path"
 	"path/filepath"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 )
 
 // exampleFarm holds the example farm as run file and landscape file, converted from the NetLogo files with
-// tools/netlogo2gobees (the tool's tests check that the files are up to date).
+// tools/netlogo2go (the tool's tests check that the files are up to date).
 //
 //go:embed all:examplefarm
 var exampleFarm embed.FS

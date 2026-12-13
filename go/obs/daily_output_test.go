@@ -6,12 +6,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"gobees/comp"
-	"gobees/enum/activity"
-	"gobees/enum/caste"
-	"gobees/enum/stage"
-	"gobees/globals"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/enum/activity"
+	"go-bumblebeehave-fast/enum/caste"
+	"go-bumblebeehave-fast/enum/stage"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark-tools/reporter"
 	"github.com/mlange-42/ark/ecs"

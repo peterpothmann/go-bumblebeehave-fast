@@ -1,8 +1,8 @@
 package sys
 
 import (
-	"gobees/comp"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/params"
 )
 
 // The stimuli of a colony, computed by activities.act. All stimuli are 0 or 1.

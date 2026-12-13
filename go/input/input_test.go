@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"gobees/params"
+	"go-bumblebeehave-fast/params"
 )
 
 // exampleSpecies returns the species of the example farm's run file by name (all rows of the BeespeciesFile).

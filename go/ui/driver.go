@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"gobees/sys"
+	"go-bumblebeehave-fast/sys"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark/ecs"

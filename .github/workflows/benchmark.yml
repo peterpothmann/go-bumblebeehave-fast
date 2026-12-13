@@ -1,14 +1,14 @@
-# Run time of NetLogo, gobees and gobees-fast on the example farm (go/benchmark/README.md). Runs on every push to
+# Run time of NetLogo, go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast on the example farm (go/benchmark/README.md). Runs on every push to
 # main, and in pull requests with the label "benchmark": when the label is added, on every push to the pull request
 # while it has the label, and when its base branch changes (e.g. retargeted to main after the step below was merged).
 #
-# NetLogo 5.3.1, gobees-fast and gobees (the base commit of go/compare/commits.env) run one after the other on the
-# same runner, with the same seeds, days and number of runs at the same time. Then gobees-fast runs alternately with
+# NetLogo 5.3.1, go-Bumble-BEEHAVE-fast and go-Bumble-BEEHAVE (the base commit of go/compare/commits.env) run one after the other on the
+# same runner, with the same seeds, days and number of runs at the same time. Then go-Bumble-BEEHAVE-fast runs alternately with
 # the program of the branch below the pull request (its base branch, e.g. main or the previous step of a stack), one
 # run at a time, BENCHMARK_BELOW_SEEDS seeds BENCHMARK_ROUNDS times each (go/benchmark/README.md), only in a pull
 # request. The workflow adds the report go/benchmark/benchmark-report.md to the summary of the run and uploads it as
 # artifact "benchmark". In a pull request it comments the main tables. Only on main it commits the report (without
-# the branch below: NetLogo, gobees and gobees-fast of main). It never commits to the branch of a pull request: a
+# the branch below: NetLogo, go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast of main). It never commits to the branch of a pull request: a
 # commit there moves the tip of the branch, so the author would have to pull or rebase after every run, and every
 # branch above it in a stack too.
 name: Benchmark
@@ -90,18 +90,18 @@ jobs:
           mkdir -p ~/netlogo
           tar xzf "$RUNNER_TEMP/netlogo.tgz" -C ~/netlogo
 
-      # Compiled before NetLogo runs, so that nothing else runs on the runner while NetLogo is timed. gobees is the
-      # command line program of the base commit, gobees-fast the one of the current code, below (only in a pull
+      # Compiled before NetLogo runs, so that nothing else runs on the runner while NetLogo is timed. go-Bumble-BEEHAVE is the
+      # command line program of the base commit, go-Bumble-BEEHAVE-fast the one of the current code, below (only in a pull
       # request) the one of the newest commit of the base branch of the pull request. Without below, the report has
       # no section on the branch below and no comment is written.
-      - name: Build gobees-fast, gobees and the branch below
+      - name: Build go-Bumble-BEEHAVE-fast, go-Bumble-BEEHAVE and the branch below
         env:
           BELOW_SHA: ${{ github.event.pull_request.base.sha }}
           BELOW_BRANCH: ${{ github.event.pull_request.base.ref }}
         run: |
           source go/compare/commits.env
           git worktree add --detach --quiet "$RUNNER_TEMP/base" "$BASE_COMMIT"
-          go -C "$RUNNER_TEMP/base/go" build -o "$RUNNER_TEMP/gobees" .
+          go -C "$RUNNER_TEMP/base/go" build -o "$RUNNER_TEMP/go-bumblebeehave" .
           git worktree remove --force "$RUNNER_TEMP/base"
           if [ -n "$BELOW_SHA" ]; then
             git worktree add --detach --quiet "$RUNNER_TEMP/below" "$BELOW_SHA"
@@ -112,7 +112,7 @@ jobs:
             echo "BENCHMARK_BELOW_BRANCH=$BELOW_BRANCH" >> "$GITHUB_ENV"
             echo "BENCHMARK_COMMENT=$RUNNER_TEMP/benchmark-comment.md" >> "$GITHUB_ENV"
           fi
-          go -C go build -o "$RUNNER_TEMP/gobees-fast" .
+          go -C go build -o "$RUNNER_TEMP/go-bumblebeehave-fast" .
           go -C go test -c -o "$RUNNER_TEMP/benchmark.test" ./benchmark
           echo "BENCHMARK_BASE_COMMIT=$(git rev-parse --short "$BASE_COMMIT^{commit}")" >> "$GITHUB_ENV"
 
@@ -122,13 +122,13 @@ jobs:
       - name: Run NetLogo
         run: bash go/benchmark/run_netlogo.sh ~/netlogo/netlogo-5.3.1-64 "$BENCHMARK_THREADS" "$RUNNER_TEMP/netlogo_table.csv" "$RUNNER_TEMP/netlogo_console.txt"
 
-      - name: Run gobees-fast and gobees and write the report
+      - name: Run go-Bumble-BEEHAVE-fast and go-Bumble-BEEHAVE and write the report
         working-directory: go/benchmark
         env:
           BENCHMARK_NETLOGO_TABLE: ${{ runner.temp }}/netlogo_table.csv
           BENCHMARK_NETLOGO_CONSOLE: ${{ runner.temp }}/netlogo_console.txt
-          BENCHMARK_BASE_BIN: ${{ runner.temp }}/gobees
-          BENCHMARK_CURRENT_BIN: ${{ runner.temp }}/gobees-fast
+          BENCHMARK_BASE_BIN: ${{ runner.temp }}/go-bumblebeehave
+          BENCHMARK_CURRENT_BIN: ${{ runner.temp }}/go-bumblebeehave-fast
           # BENCHMARK_BELOW_BIN, BENCHMARK_BELOW_COMMIT, BENCHMARK_BELOW_BRANCH and BENCHMARK_COMMENT come from the
           # build step, only in a pull request. The link of the comment: the summary of this run, which holds the
           # whole report.

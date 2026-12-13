@@ -6,10 +6,10 @@ import (
 	"slices"
 	"testing"
 
-	"gobees/comp"
-	"gobees/globals"
-	"gobees/input"
-	"gobees/params"
+	"go-bumblebeehave-fast/comp"
+	"go-bumblebeehave-fast/globals"
+	"go-bumblebeehave-fast/input"
+	"go-bumblebeehave-fast/params"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark/ecs"

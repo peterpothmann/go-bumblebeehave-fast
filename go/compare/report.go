@@ -49,15 +49,15 @@ func Comment(results []ScenarioResult, speed *Speed, info CommentInfo) string {
 	}
 
 	var b strings.Builder
-	b.WriteString(CommentMarker + "\n## Check of this step\n\ngobees-fast in this pull request, compared with:\n\n")
-	fmt.Fprintf(&b, "| Scenario | its previous step (`%s`), %s | gobees (`%s`), statistical | NetLogo |\n"+
+	b.WriteString(CommentMarker + "\n## Check of this step\n\ngo-Bumble-BEEHAVE-fast in this pull request, compared with:\n\n")
+	fmt.Fprintf(&b, "| Scenario | its previous step (`%s`), %s | go-Bumble-BEEHAVE (`%s`), statistical | NetLogo |\n"+
 		"| --- | --- | --- | --- |\n", info.Reference, changedKind, info.Base)
 	for _, r := range ordered {
 		fmt.Fprintf(&b, "| %s | %s | %s | %s |\n", r.Scenario.Title, cellText(r.Changed), cellText(r.Drift),
 			cellText(r.NetLogo))
 	}
 	if speed != nil {
-		fmt.Fprintf(&b, "\n**Speed:** %.2f× as fast as gobees `%s` (%v → %v per run of %d days on the example "+
+		fmt.Fprintf(&b, "\n**Speed:** %.2f× as fast as go-Bumble-BEEHAVE `%s` (%v → %v per run of %d days on the example "+
 			"farm, without output)\n", float64(speed.Base)/float64(speed.Current), info.Base,
 			speed.Base.Round(time.Millisecond), speed.Current.Round(time.Millisecond), speed.Days)
 	} else {
@@ -69,12 +69,12 @@ func Comment(results []ScenarioResult, speed *Speed, info CommentInfo) string {
 		"from day 1 on. NetLogo: 100 runs of the experiment of the same name in `go/validation/experiments`.\n\n",
 		info.Seeds)
 	b.WriteString("- **Exact:** every value of every compared column is equal, in every run.\n" +
-		"- **Statistical:** on every day, the median of gobees-fast lies within the 5 to 95 % band of the other " +
+		"- **Statistical:** on every day, the median of go-Bumble-BEEHAVE-fast lies within the 5 to 95 % band of the other " +
 		"version, and no yearly maximum or mean of a column differs in a Kolmogorov-Smirnov test at 0.05 divided " +
 		"by the number of tests.\n" +
 		"- **NetLogo:** on every day, the median of each NetLogo metric lies within the 5 to 95 % band of the " +
 		"NetLogo runs.\n\n")
-	b.WriteString("| Scenario | Days | Columns compared with the previous step | with gobees | NetLogo metrics |\n" +
+	b.WriteString("| Scenario | Days | Columns compared with the previous step | with go-Bumble-BEEHAVE | NetLogo metrics |\n" +
 		"| --- | ---: | ---: | ---: | ---: |\n")
 	for _, r := range ordered {
 		fmt.Fprintf(&b, "| %s | %d | %s | %s | %s |\n", r.Scenario.Title, r.Scenario.Days,
@@ -89,7 +89,7 @@ func Comment(results []ScenarioResult, speed *Speed, info CommentInfo) string {
 		for _, c := range []struct {
 			name string
 			cell Cell
-		}{{"its previous step", r.Changed}, {"gobees", r.Drift}, {"NetLogo", r.NetLogo}} {
+		}{{"its previous step", r.Changed}, {"go-Bumble-BEEHAVE", r.Drift}, {"NetLogo", r.NetLogo}} {
 			if c.cell.Ran && !c.cell.Passed && c.cell.Details != "" {
 				details += fmt.Sprintf("**Against %s:** %s\n\n%s\n", c.name, c.cell.Text, c.cell.Details)
 			}
@@ -153,11 +153,11 @@ func notCompared(b *strings.Builder, results []ScenarioResult) {
 			strings.Join(removed, ", "))
 	}
 	if slices.Equal(reference, base) {
-		line("the previous step and gobees", reference)
+		line("the previous step and go-Bumble-BEEHAVE", reference)
 		return
 	}
 	line("the previous step", reference)
-	line("gobees", base)
+	line("go-Bumble-BEEHAVE", base)
 }
 
 // WriteReport writes the NetLogo report validation-report.md and its plots (plots/<scenario>.png) into dir. It
@@ -188,11 +188,11 @@ func WriteReport(dir string, results []ScenarioResult) error {
 // report, if plots holds the scenario.
 func Report(results []ScenarioResult, plots map[string]bool) string {
 	var b strings.Builder
-	b.WriteString("# Validation of gobees-fast against NetLogo\n\n" +
+	b.WriteString("# Validation of go-Bumble-BEEHAVE-fast against NetLogo\n\n" +
 		"Written by go/compare for every pull request (go/compare/README.md). Each scenario runs 100 times in " +
-		"gobees-fast and in NetLogo (the experiment of the same name in go/validation/experiments) and is compared " +
+		"go-Bumble-BEEHAVE-fast and in NetLogo (the experiment of the same name in go/validation/experiments) and is compared " +
 		"from day 1 on:\n\n" +
-		"- Band (enforced): on every day, the median of the gobees-fast runs lies within the 5-95 % band of the " +
+		"- Band (enforced): on every day, the median of the go-Bumble-BEEHAVE-fast runs lies within the 5-95 % band of the " +
 		"NetLogo runs.\n" +
 		"- KS (reported only): two-sample Kolmogorov-Smirnov test of the yearly maximum and mean of each metric, " +
 		"Bonferroni-corrected per scenario (family alpha 0.05).\n\n" +
