@@ -16,7 +16,7 @@ import (
 const (
 	referenceEnv       = "COMPARE_REFERENCE_BIN"    // program of the reference commit
 	currentEnv         = "COMPARE_CURRENT_BIN"      // program of the current code
-	baseEnv            = "COMPARE_BASE_BIN"         // program of the base commit (go-Bumble-BEEHAVE)
+	baseEnv            = "COMPARE_BASE_BIN"         // program of the base commit (GO-BumbleBEEHAVE)
 	referenceCommitEnv = "COMPARE_REFERENCE_COMMIT" // REFERENCE_COMMIT of commits.env, shown in the comment
 	baseCommitEnv      = "COMPARE_BASE_COMMIT"      // BASE_COMMIT of commits.env, shown in the comment
 	phaseEnv           = "COMPARE_PHASE"            // PHASE of commits.env, default 1
@@ -97,12 +97,12 @@ func TestScenarios(t *testing.T) {
 			results.Lock()
 			results.scenarios = append(results.scenarios, r)
 			results.Unlock()
-			t.Logf("previous step: %s | go-Bumble-BEEHAVE: %s | NetLogo: %s", cellText(r.Changed), cellText(r.Drift),
+			t.Logf("previous step: %s | GO-BumbleBEEHAVE: %s | NetLogo: %s", cellText(r.Changed), cellText(r.Drift),
 				cellText(r.NetLogo))
 			for _, c := range []struct {
 				against string
 				cell    Cell
-			}{{"the previous step", r.Changed}, {"go-Bumble-BEEHAVE", r.Drift}, {"NetLogo", r.NetLogo}} {
+			}{{"the previous step", r.Changed}, {"GO-BumbleBEEHAVE", r.Drift}, {"NetLogo", r.NetLogo}} {
 				if !c.cell.Passed {
 					t.Errorf("against %s: %s\n%s", c.against, c.cell.Text, c.cell.Details)
 				}
@@ -121,7 +121,7 @@ func runScenario(t *testing.T, s Scenario, dir, cur, ref, base string, phase int
 		}
 		return runs
 	}
-	// go-Bumble-BEEHAVE (base) reads the NetLogo files, the current code its run files, the reference its REFERENCE_INPUT: the
+	// GO-BumbleBEEHAVE (base) reads the NetLogo files, the current code its run files, the reference its REFERENCE_INPUT: the
 	// NetLogo files, or the run files of its own commit (COMPARE_REFERENCE_DIR), whose landscape files may have
 	// another format than the current ones.
 	refIn, refDir := referenceInput(t), dir

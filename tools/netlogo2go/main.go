@@ -18,7 +18,7 @@ type convertCmd struct {
 	Dir        string `short:"d" type:"path" default:"../../netlogo" placeholder:"PATH" help:"Folder of the input files, the folder of the .nlogo in NetLogo. The file names in the parameter file are relative to it."`
 	Map        string `short:"m" default:"${default_map}" placeholder:"NAME" help:"Map (MyMap). Only the name is used: the foodsources are read from <NAME without .png>_Foodsources.txt in --dir [PAR-05]."`
 	Out        string `short:"o" type:"path" required:"" placeholder:"PATH" help:"Folder of the run file and its landscape files, created if missing."`
-	Name       string `short:"n" required:"" placeholder:"NAME" help:"Key name of the run file: go-Bumble-BEEHAVE-fast writes its output into a folder of this name. Letters, digits, - and _."`
+	Name       string `short:"n" required:"" placeholder:"NAME" help:"Key name of the run file: GO-BumbleBEEHAVE-fast writes its output into a folder of this name. Letters, digits, - and _."`
 	RunFile    string `name:"run" default:"run.yaml" help:"Name of the run file in --out."`
 }
 
@@ -45,7 +45,7 @@ func (c *convertCmd) Run() error {
 }
 
 type generateCmd struct {
-	Root string `type:"path" default:"../.." placeholder:"PATH" help:"Root of the go-Bumble-BEEHAVE-fast repository."`
+	Root string `type:"path" default:"../.." placeholder:"PATH" help:"Root of the GO-BumbleBEEHAVE-fast repository."`
 }
 
 func (c *generateCmd) Run() error {
@@ -71,7 +71,7 @@ func (c *generateCmd) Run() error {
 
 func main() {
 	ctx := kong.Parse(&cli{}, kong.Name("netlogo2go"),
-		kong.Description("Converts NetLogo input files of BEE-STEWARD into run files of go-Bumble-BEEHAVE-fast."),
+		kong.Description("Converts NetLogo input files of BEE-STEWARD into run files of GO-BumbleBEEHAVE-fast."),
 		kong.UsageOnError(), kong.Vars{"default_map": DefaultMap})
 	ctx.FatalIfErrorf(ctx.Run())
 }

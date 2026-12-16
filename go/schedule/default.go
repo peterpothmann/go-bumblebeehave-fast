@@ -9,7 +9,7 @@ import (
 	"github.com/mlange-42/ark/ecs"
 )
 
-// Default sets up the default go-Bumble-BEEHAVE-fast model: the parameters and the global state as resources, then the four systems
+// Default sets up the default GO-BumbleBEEHAVE-fast model: the parameters and the global state as resources, then the four systems
 // sys.Setup, sys.Morning, sys.Day and sys.Evening. Setup runs in the systems' Initialize, the other three each day.
 // The run file must already be read into p (input.Load).
 //

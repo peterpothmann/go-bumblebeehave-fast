@@ -96,9 +96,9 @@ func runAll(seeds []float64, threads int, run func(seed float64) (Run, error)) (
 // writes no daily output. It cannot turn StopExtinct? off: a run that ends before the last day is an error, so that
 // all programs simulate the same days.
 //
-// The same command line in go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast makes the two comparable: both are timed the same way, also
+// The same command line in GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast makes the two comparable: both are timed the same way, also
 // though the code of the base commit cannot time its setup and days separately. netLogoInput: the program reads the
-// NetLogo input files of the example farm (-d, go-Bumble-BEEHAVE). Otherwise it runs its built-in example farm (go-Bumble-BEEHAVE-fast,
+// NetLogo input files of the example farm (-d, GO-BumbleBEEHAVE). Otherwise it runs its built-in example farm (GO-BumbleBEEHAVE-fast,
 // which reads run files). Both include reading the input in the time.
 //
 // Before the timed runs, the program runs once with the first seed, untimed. Without it, the first runs of a newly

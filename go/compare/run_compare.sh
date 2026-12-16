@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the reference commit, the base commit and the current code as command line programs and runs the
-# comparisons of go/compare: every scenario against the reference, go-Bumble-BEEHAVE and NetLogo, and the speed. The commits
+# comparisons of go/compare: every scenario against the reference, GO-BumbleBEEHAVE and NetLogo, and the speed. The commits
 # and the phase are in go/compare/commits.env.
 #
 # Usage (anywhere in the repository, Linux or Git Bash):

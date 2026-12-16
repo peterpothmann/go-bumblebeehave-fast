@@ -1243,7 +1243,7 @@ to CreateFoodsourcesProc
           ; [FSRC-08] MapAreaIncluded: remove flower patches outside the chosen part of the map
           ;           (max-pxcor / 2 = 150, max-pycor / 2 = 105). Default "complete" removes nothing.
           ;           NOTE: the foodsource was already created and has used up a who number before it dies,
-          ;           so who numbers have gaps. The Who counter in go-Bumble-BEEHAVE must count these too.
+          ;           so who numbers have gaps. The Who counter in GO-BumbleBEEHAVE must count these too.
           if MapAreaIncluded = "top left quarter" and (xcor > max-pxcor / 2 or ycor < max-pycor / 2)  [ die ]
           if MapAreaIncluded = "top right quarter" and (xcor <= max-pxcor / 2 or ycor < max-pycor / 2)  [ die ]
           if MapAreaIncluded = "bottom left quarter" and (xcor > max-pxcor / 2 or ycor >= max-pycor / 2)  [ die ]
@@ -4471,7 +4471,7 @@ to Foraging_searchingProc
 
     ; [SRCH-02] ONE random draw per candidate, in random order (shuffle), against its detection probability [DET].
     ;           The LAST detected candidate is chosen. Given the set of detected patches, every one of them is chosen
-    ;           with the same probability. ORDER: matters only through the random numbers, go-Bumble-BEEHAVE shuffles as well.
+    ;           with the same probability. ORDER: matters only through the random numbers, GO-BumbleBEEHAVE shuffles as well.
     foreach shuffle myMasterpatchesWithFoodList ; shuffled only once, not every time a new item is addressed!
     [
       if random-float 1 <  DetectionProbREP ? xcol ycol  ; all items in list are addressed, hence chosenMasterpatch may be set several times - only last patch detected is the patch chosen!

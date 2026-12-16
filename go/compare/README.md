@@ -1,15 +1,15 @@
 # Check of a step
 
-go-Bumble-BEEHAVE-fast starts as a copy of go-Bumble-BEEHAVE and is changed in small steps. This folder checks every step: it runs the
+GO-BumbleBEEHAVE-fast starts as a copy of GO-BumbleBEEHAVE and is changed in small steps. This folder checks every step: it runs the
 scenarios of the full model with the current code and compares it with three versions:
 
 | Compared with | Version | Why |
 | --- | --- | --- |
-| its previous step | the reference commit, an earlier commit of go-Bumble-BEEHAVE-fast; it moves with the steps | did this step change the results? |
-| go-Bumble-BEEHAVE | the base commit, go-Bumble-BEEHAVE with the output of the NetLogo metrics (see [Commits](#commits)); it stays fixed | differences too small to show in a single step but adding up over several |
+| its previous step | the reference commit, an earlier commit of GO-BumbleBEEHAVE-fast; it moves with the steps | did this step change the results? |
+| GO-BumbleBEEHAVE | the base commit, GO-BumbleBEEHAVE with the output of the NetLogo metrics (see [Commits](#commits)); it stays fixed | differences too small to show in a single step but adding up over several |
 | NetLogo | the 100 NetLogo runs of each scenario, embedded in [go/validation](../validation/README.md) | does it still match the original model? |
 
-It also times the current code against go-Bumble-BEEHAVE. The CI shows all results in one comment per pull request, a table
+It also times the current code against GO-BumbleBEEHAVE. The CI shows all results in one comment per pull request, a table
 with one row per scenario and one column per comparison (see [The comment](#the-comment)).
 
 ## Phases
@@ -22,9 +22,9 @@ The steps are grouped into three phases, ordered by how strictly a step can be c
 | 2. Statistically equal | Changes that alter the random draws or the order of agents, but should not change the dynamics, e.g. leaving out a shuffle, other Ark tables | Distributions over many seeds |
 | 3. Expected effect | Fixes of findings in the NetLogo code that are active in the default run | Effect measured and reported, then decided |
 
-go-Bumble-BEEHAVE is deterministic for a given seed, so a change of phase 1 must give exactly the output of the reference.
+GO-BumbleBEEHAVE is deterministic for a given seed, so a change of phase 1 must give exactly the output of the reference.
 Some changes without effect on the dynamics still change the random draws: a shuffle that is left out draws no
-random numbers, and go-Bumble-BEEHAVE shuffles before every `ask`, so a change of the order of the entities before a shuffle
+random numbers, and GO-BumbleBEEHAVE shuffles before every `ask`, so a change of the order of the entities before a shuffle
 (e.g. other Ark tables) changes its result. Such changes belong to phase 2.
 
 ## Scenarios
@@ -51,7 +51,7 @@ The experiments of parts of the model (`step3`, `step4a`, `step6`) cannot run as
 ## The comparisons
 
 Every version runs as a command line program (`go/main.go`) with `-s <seed> --days <days>`, the flag of its daily output (`-f <file>`, the current code `-o <folder>`) and its input:
-go-Bumble-BEEHAVE (`BASE_COMMIT`) the NetLogo files (`-d <folder> -p <parameter file>`), the current code the run file of the
+GO-BumbleBEEHAVE (`BASE_COMMIT`) the NetLogo files (`-d <folder> -p <parameter file>`), the current code the run file of the
 scenario (`--config`, converted with `tools/netlogo2go` into [scenarios](scenarios)), the reference the format of
 `REFERENCE_INPUT` in `commits.env`: with `yaml` the run files of its own commit (`COMPARE_REFERENCE_DIR`, set by
 `run_compare.sh` to `go/compare` of the reference worktree), so the landscape files may change their format. The programs run with seeds 1 to 100, and is compared on its daily output (`obs.DailyOutputExtended`) from day 1 on (the
@@ -59,14 +59,14 @@ programs write no row for the setup). The columns are matched by name. Columns o
 in the comment and not compared. A column of the other version that the current code no longer has is an error, unless
 it is listed in `REMOVED_COLUMNS`: a column is removed only together with its model branch.
 
-go-Bumble-BEEHAVE writes the same columns (its `obs.DailyOutput`) except `ForagerDeathsToday`, which it does not
-count. The drift is therefore compared on all other columns, and the plots of the NetLogo report show the go-Bumble-BEEHAVE
+GO-BumbleBEEHAVE writes the same columns (its `obs.DailyOutput`) except `ForagerDeathsToday`, which it does not
+count. The drift is therefore compared on all other columns, and the plots of the NetLogo report show the GO-BumbleBEEHAVE
 median. The fork point `40dc301` wrote only the 15 columns of `obs.DailyOutput` (`ticks` and 14 values).
 
 | Comparison | Passes if |
 | --- | --- |
 | Exact (previous step, phase 1) | every value of every common column is equal, in every run |
-| Statistical (previous step in phases 2 and 3, go-Bumble-BEEHAVE always) | (1) the daily median of the current code lies within the 5 to 95 % band of the other version, for every day and column, and (2) no yearly summary (maximum and mean of each column in each year) differs in a two-sample Kolmogorov-Smirnov test at the level 0.05 divided by the number of tests (Bonferroni) |
+| Statistical (previous step in phases 2 and 3, GO-BumbleBEEHAVE always) | (1) the daily median of the current code lies within the 5 to 95 % band of the other version, for every day and column, and (2) no yearly summary (maximum and mean of each column in each year) differs in a two-sample Kolmogorov-Smirnov test at the level 0.05 divided by the number of tests (Bonferroni) |
 | NetLogo | the daily median of each metric of the NetLogo experiment lies within the 5 to 95 % band of the NetLogo runs, for every day ([netlogo.go](netlogo.go)) |
 | Speed | always: 10 runs of 365 days on the example farm per version, one after the other and alternating between the versions, without output; reports the median wall time per run |
 
@@ -74,14 +74,14 @@ The program writes the metrics of the NetLogo experiments as columns under their
 (`obs.NetLogoMetrics`), so all three comparisons read the same output.
 
 **Rounded columns.** The columns in `RoundedColumns` ([compare.go](compare.go)) are rounded to whole numbers in the
-output of every version, before every comparison. At the moment this is only `foraging_period_s`. NetLogo, go-Bumble-BEEHAVE
-and older commits of go-Bumble-BEEHAVE-fast compute the foraging period as hours × 3600, so on 15 of the 365 days of the
+output of every version, before every comparison. At the moment this is only `foraging_period_s`. NetLogo, GO-BumbleBEEHAVE
+and older commits of GO-BumbleBEEHAVE-fast compute the foraging period as hours × 3600, so on 15 of the 365 days of the
 example weather year the value misses the whole second in the last bit (e.g. 2.2 × 3600 = 7920.000000000001).
-go-Bumble-BEEHAVE-fast reads whole seconds from the weather file (`step8_weather`). The model gives the same results, only this
+GO-BumbleBEEHAVE-fast reads whole seconds from the weather file (`step8_weather`). The model gives the same results, only this
 column differs. Without the rounding, `step8_weather` would fail exactly against the previous step and, with a band
-of width 0, against go-Bumble-BEEHAVE.
+of width 0, against GO-BumbleBEEHAVE.
 
-**Last digits of float sums.** The statistical comparisons (previous step, go-Bumble-BEEHAVE and NetLogo) allow a relative
+**Last digits of float sums.** The statistical comparisons (previous step, GO-BumbleBEEHAVE and NetLogo) allow a relative
 tolerance of 1e-9 at the band (`tolerance` in [stats.go](stats.go)), and round the yearly summaries to 9 significant
 digits before the Kolmogorov-Smirnov tests (`round9`). A sum of floats depends in its last digits (about 1e-15
 relative) on the order of its terms, and the steps change such orders on purpose. Example: the landscape in metres
@@ -100,7 +100,7 @@ code against itself with a higher foraging mortality (`ForagingMortalityFactor` 
 | 1.1 (10 % more forager deaths) | 0 of 26280 | 62 of 144 |
 | 1.25 | 672 of 26280 | 112 of 144 |
 
-Against NetLogo, the Kolmogorov-Smirnov tests are only reported (in the NetLogo report), not enforced: go-Bumble-BEEHAVE itself
+Against NetLogo, the Kolmogorov-Smirnov tests are only reported (in the NetLogo report), not enforced: GO-BumbleBEEHAVE itself
 differs from NetLogo in some of them.
 
 ## Commits
@@ -108,15 +108,15 @@ differs from NetLogo in some of them.
 [commits.env](commits.env) holds:
 
 - `REFERENCE_COMMIT`: the previous step. It moves at the end of each phase, and in phase 3 after each fix.
-- `BASE_COMMIT`: go-Bumble-BEEHAVE. Not the fork point `40dc301`, but `ff06b97`, the later commit of go-Bumble-BEEHAVE that writes the
-  NetLogo metrics (its `obs.DailyOutput`). Between the two, only the output and the validation tests of go-Bumble-BEEHAVE
-  changed, not the model. The commit is not in the history of go-Bumble-BEEHAVE-fast. It is in this repository as the tag
+- `BASE_COMMIT`: GO-BumbleBEEHAVE. Not the fork point `40dc301`, but `ff06b97`, the later commit of GO-BumbleBEEHAVE that writes the
+  NetLogo metrics (its `obs.DailyOutput`). Between the two, only the output and the validation tests of GO-BumbleBEEHAVE
+  changed, not the model. The commit is not in the history of GO-BumbleBEEHAVE-fast. It is in this repository as the tag
   `go-bumblebeehave-base`, which the CI gets with the full history (`fetch-depth: 0`). The tag is pushed once from the remote
-  `upstream` (go-Bumble-BEEHAVE): `git fetch upstream` and `git push origin ff06b97:refs/tags/go-bumblebeehave-base`. It stays fixed.
+  `upstream` (GO-BumbleBEEHAVE): `git fetch upstream` and `git push origin ff06b97:refs/tags/go-bumblebeehave-base`. It stays fixed.
 - `PHASE`: 1 compares exactly with the previous step, 2 and 3 statistically.
 - `REMOVED_COLUMNS`: columns of the other versions that the current code removes on purpose, e.g. `TotalIBMColonies`
   and `ibm_colonies` with the individual-based colonies. They are not compared and are listed in the
-  comment. go-Bumble-BEEHAVE keeps them, so the list only grows.
+  comment. GO-BumbleBEEHAVE keeps them, so the list only grows.
 
 ## Running the comparisons
 
@@ -147,15 +147,15 @@ pull request and every push to `main` and posts the comment in the pull request 
 summary of the run (`Comment` in [report.go](report.go)):
 
 ```markdown
-go-Bumble-BEEHAVE-fast in this pull request, compared with:
+GO-BumbleBEEHAVE-fast in this pull request, compared with:
 
-| Scenario | its previous step (`40dc301`), exact | go-Bumble-BEEHAVE (`40dc301`), statistical | NetLogo |
+| Scenario | its previous step (`40dc301`), exact | GO-BumbleBEEHAVE (`40dc301`), statistical | NetLogo |
 | --- | --- | --- | --- |
 | Example farm, 3 years | ✅ identical | ✅ equal | ✅ 15 of 15 metrics in band |
 | Badgers | ✅ identical | ✅ equal | ✅ 16 of 16 metrics in band |
 | … | | | |
 
-**Speed:** 1.02× as fast as go-Bumble-BEEHAVE `40dc301` (…)
+**Speed:** 1.02× as fast as GO-BumbleBEEHAVE `40dc301` (…)
 ```
 
 Below the table, the comment lists the runs and the compared columns and, collapsed, the details of every comparison

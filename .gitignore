@@ -13,7 +13,7 @@ go/output/
 # local benchmark runs (go/benchmark/README.md; the table is covered by *_netlogo.csv)
 benchmark_netlogo_console.txt
 benchmark-report-local.md
-# plan of go-Bumble-BEEHAVE-fast, kept local
+# plan of GO-BumbleBEEHAVE-fast, kept local
 docs/plan.md
 docs/inventory.md
 docs/model-scope.md

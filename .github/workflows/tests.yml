@@ -1,10 +1,10 @@
 # Runs on every pull request and every push to main. Two jobs:
 #
-#   - test: formatting, go vet and all Go tests of go-Bumble-BEEHAVE-fast, incl. the comparisons of parts of the model with
+#   - test: formatting, go vet and all Go tests of GO-BumbleBEEHAVE-fast, incl. the comparisons of parts of the model with
 #     NetLogo (go/sys/validation_step*_test.go), and the same for the converter tools/netlogo2go, whose tests check
 #     that the run files in the repository are up to date, and vet and tests of the window (build tag ui).
 #   - compare: at the same time, the check of the step (go/compare/run_compare.sh): every scenario of the full model
-#     against the previous step (reference commit), go-Bumble-BEEHAVE and NetLogo, and the speed against go-Bumble-BEEHAVE. It writes one
+#     against the previous step (reference commit), GO-BumbleBEEHAVE and NetLogo, and the speed against GO-BumbleBEEHAVE. It writes one
 #     comment with the results, in the pull request (updated on every run) and in the summary of the run, and the
 #     NetLogo report go/validation/validation-report.md with one plot per scenario, uploaded as artifact
 #     "validation". Only on main it commits report and plots, after a merge, if all comparisons passed. It never

@@ -1,6 +1,6 @@
-"""Draws the go-Bumble-BEEHAVE-fast logo as SVG, for dark backgrounds (go-bumblebeehave-fast-logo-dark.svg).
+"""Draws the GO-BumbleBEEHAVE-fast logo as SVG, for dark backgrounds (go-bumblebeehave-fast-logo-dark.svg).
 
-The logo is the word mark only: "go-Bumble-BEEHAVE" in Go Bold ("go-" in Go blue, the model name in honey),
+The logo is the word mark only: "GO-BumbleBEEHAVE" in Go Bold ("GO-" in Go blue, "BumbleBEEHAVE" in honey),
 followed by "fast". Two cues show speed:
 - "fast" is set in Go Bold slanted forward, in Go blue,
 - three speed lines in front of "fast", as in the Go brand logo.
@@ -86,7 +86,7 @@ def logo(font):
     ascent, descent = font["hhea"].ascent * s, -font["hhea"].descent * s
     baseline = MARGIN + ascent
     height = math.ceil(baseline + descent + MARGIN)
-    text, end = word_mark(font, "go-Bumble-BEEHAVE", MARGIN, baseline, SIZE, [GO_BLUE] * 3 + [HONEY] * 14)
+    text, end = word_mark(font, "GO-BumbleBEEHAVE", MARGIN, baseline, SIZE, [GO_BLUE] * 3 + [HONEY] * 13)
     # speed lines in the x-height band, then "fast"; the distances are those of the former logo (size 200), scaled
     k = SIZE / 200
     xh = 0.53 * SIZE  # x-height of Go Bold
@@ -96,7 +96,7 @@ def logo(font):
     fast, end = slanted(font, "fast", lines_left + 112 * k, baseline, SIZE, GO_BLUE)
     width = math.ceil(end + SIZE * math.tan(math.radians(SLANT)) * 0.75 + MARGIN)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">
-  <title>go-Bumble-BEEHAVE-fast</title>
+  <title>GO-BumbleBEEHAVE-fast</title>
   {text}
   {lines}
   {fast}

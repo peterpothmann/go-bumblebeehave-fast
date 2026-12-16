@@ -10,7 +10,7 @@ import (
 )
 
 // Scenario is a setting of the full model that every version runs: the example farm with the parameters of a
-// NetLogo experiment in go/validation/experiments. Each scenario is compared with the reference commit, with go-Bumble-BEEHAVE
+// NetLogo experiment in go/validation/experiments. Each scenario is compared with the reference commit, with GO-BumbleBEEHAVE
 // and with the NetLogo runs of its experiment.
 type Scenario struct {
 	Name        string // name of the NetLogo experiment, e.g. "step7_badgers"
@@ -37,7 +37,7 @@ var Scenarios = []Scenario{
 		},
 		Description: "As the example farm, with a crop rotation of two maps: on day 365 the landscape is replaced, " +
 			"year 2 runs on `Example_Farm_PlotTest_Foodsources.txt` (36 flower patches), year 3 on the example farm " +
-			"again. NetLogo sets CropRotationList after Setup, go-Bumble-BEEHAVE-fast reads CropRotationListAsString, which gives " +
+			"again. NetLogo sets CropRotationList after Setup, GO-BumbleBEEHAVE-fast reads CropRotationListAsString, which gives " +
 			"the same list [PAR-07]."},
 	{Name: "step8_genetics", Title: "Genetics", Days: 730, Parameters: "experiments/step8_genetics_Parameters.csv",
 		Description: "SexLocus? = true (diploid males), UnlimitedMales? = false (a queen without a male dies)."},

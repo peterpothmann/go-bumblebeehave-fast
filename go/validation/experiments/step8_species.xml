@@ -10,7 +10,7 @@
   These values are read from the parameter file in Setup, so the experiment uses its own parameter file,
   step8_species_Parameters.csv, written by scripts/parameter_files.py from netlogo/_SYSTEM_Example_Farm_Parameters.csv. The
   path is relative to the folder of the .nlogo. ProjectsOwnParameterFile? = false, so that NetLogo uses
-  MyParametersFile [INIT-02]. The go-Bumble-BEEHAVE test parses the same file.
+  MyParametersFile [INIT-02]. The GO-BumbleBEEHAVE test parses the same file.
   Setup sets StopExtinct? to false, as in step7.xml. The metrics are those of step7.xml plus the last ones.
   Kept outside the .nlogo, so that the model file stays unchanged. Metric names in scripts/aggregate_netlogo.py
   (step8_species).

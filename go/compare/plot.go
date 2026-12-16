@@ -18,9 +18,9 @@ import (
 var (
 	colourNetLogo     = color.NRGBA{R: 0x2a, G: 0x78, B: 0xd6, A: 0xff}
 	colourNetLogoBand = color.NRGBA{R: 0x2a, G: 0x78, B: 0xd6, A: 0x38} // the band as a light wash
-	// go-Bumble-BEEHAVE: thick and 50 % opaque, so that the NetLogo median below it stays visible
+	// GO-BumbleBEEHAVE: thick and 50 % opaque, so that the NetLogo median below it stays visible
 	colourGoBumblebeehave = color.NRGBA{R: 0xe3, G: 0x49, B: 0x48, A: 0x80}
-	// go-Bumble-BEEHAVE-fast: thin, dashed and 60 % opaque, so that go-Bumble-BEEHAVE below it stays visible in the gaps and at the edges
+	// GO-BumbleBEEHAVE-fast: thin, dashed and 60 % opaque, so that GO-BumbleBEEHAVE below it stays visible in the gaps and at the edges
 	colourGoBumblebeehaveFast = color.NRGBA{R: 0x52, G: 0x51, B: 0x4e, A: 0x99}
 	colourText                = color.NRGBA{R: 0x0b, G: 0x0b, B: 0x0b, A: 0xff}
 	colourMuted               = color.NRGBA{R: 0x52, G: 0x51, B: 0x4e, A: 0xff}
@@ -48,11 +48,11 @@ var (
 )
 
 // plotCaption explains the plots below the image in the report.
-const plotCaption = "Plots: blue, NetLogo median and 5-95 % band; red, go-Bumble-BEEHAVE median; grey dashed, go-Bumble-BEEHAVE-fast " +
+const plotCaption = "Plots: blue, NetLogo median and 5-95 % band; red, GO-BumbleBEEHAVE median; grey dashed, GO-BumbleBEEHAVE-fast " +
 	"median; x axis: day."
 
 // writePlot draws one panel per metric that has at least 2 days (Medians, Bands) into a PNG file: the NetLogo band,
-// the NetLogo median, the go-Bumble-BEEHAVE median (if the metric has BaseMedians) and the go-Bumble-BEEHAVE-fast median over the days.
+// the NetLogo median, the GO-BumbleBEEHAVE median (if the metric has BaseMedians) and the GO-BumbleBEEHAVE-fast median over the days.
 // The first tile holds the legend. It returns false and writes nothing if no row has 2 days.
 func writePlot(path string, rows []NetLogoMetric) (bool, error) {
 	plots := []*plot.Plot{legendPlot()}
@@ -172,7 +172,7 @@ func metricPlot(r NetLogoMetric) (*plot.Plot, error) {
 		return nil, fmt.Errorf("%s: %w", r.Metric, err)
 	}
 	gf.Color, gf.Width, gf.Dashes = colourGoBumblebeehaveFast, widthGoBumblebeehaveFast, dashesGoBumblebeehaveFast
-	p.Add(gf) // go-Bumble-BEEHAVE-fast on top: the version under test
+	p.Add(gf) // GO-BumbleBEEHAVE-fast on top: the version under test
 	p.X.Min, p.X.Max = 1, float64(n)
 	return p, nil
 }
@@ -190,8 +190,8 @@ func legendPlot() *plot.Plot {
 		Dashes: dashesGoBumblebeehaveFast}}
 	p.Legend.Add("NetLogo 5-95 % band (100 runs)", band)
 	p.Legend.Add("NetLogo median", nl)
-	p.Legend.Add("go-Bumble-BEEHAVE median (100 runs)", gb)
-	p.Legend.Add("go-Bumble-BEEHAVE-fast median (100 runs)", gf)
+	p.Legend.Add("GO-BumbleBEEHAVE median (100 runs)", gb)
+	p.Legend.Add("GO-BumbleBEEHAVE-fast median (100 runs)", gf)
 	p.Legend.Top, p.Legend.Left = true, true
 	p.Legend.TextStyle.Color = colourText
 	p.Legend.TextStyle.Font.Size = vg.Points(fontLegend)

@@ -40,8 +40,8 @@ type Config struct {
 	ScreenshotTurns int
 }
 
-// ExplainFlag is the flag of go-Bumble-BEEHAVE-fast that opens only the explanation window. The button "How the model works"
-// starts go-Bumble-BEEHAVE-fast again with it, because Ebitengine has one window per process.
+// ExplainFlag is the flag of GO-BumbleBEEHAVE-fast that opens only the explanation window. The button "How the model works"
+// starts GO-BumbleBEEHAVE-fast again with it, because Ebitengine has one window per process.
 const ExplainFlag = "--ui-explain"
 
 // doubleClick is the maximum time between the two clicks of a double click.
@@ -131,7 +131,7 @@ func Watch(a *app.App, counters *obs.Counters, cfg Config) error {
 		}
 	}
 
-	ebiten.SetWindowTitle("go-Bumble-BEEHAVE-fast · " + cfg.Title)
+	ebiten.SetWindowTitle("GO-BumbleBEEHAVE-fast · " + cfg.Title)
 	ebiten.SetWindowSize(1440, 860)
 	ebiten.SetWindowResizingMode(ebiten.WindowResizingModeEnabled)
 	err := ebiten.RunGame(g)

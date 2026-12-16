@@ -46,7 +46,7 @@ func Convert(dir, path, mapName, name string) (Converted, error) {
 
 func convert(dir string, file *netLogoParameters, mapName, name string) (Converted, error) {
 	// NetLogo's RAND_SEED is a setting of the interface, not of the parameter file: seed 1. days: the default of
-	// go-Bumble-BEEHAVE-fast, NetLogo runs until it is stopped. One repetition on one thread.
+	// GO-BumbleBEEHAVE-fast, NetLogo runs until it is stopped. One repetition on one thread.
 	days := params.Default().Termination.MaxTicks
 	c := input.Config{Name: name, Run: &input.Run{Seed: 1, Days: &days, Repetitions: 1, Threads: 1},
 		Parameters: file.Parameters}

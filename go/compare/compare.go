@@ -27,13 +27,13 @@ type Table struct {
 // RoundedColumns are rounded to whole numbers when a table is read (ReadTable), in the output of every version, so
 // every comparison sees the rounded values.
 //
-// foraging_period_s: NetLogo, go-Bumble-BEEHAVE and older commits of go-Bumble-BEEHAVE-fast compute the foraging period as
+// foraging_period_s: NetLogo, GO-BumbleBEEHAVE and older commits of GO-BumbleBEEHAVE-fast compute the foraging period as
 // hours * 3600, which misses whole seconds in the last bit on 15 of the 365 days of the example weather year
-// (e.g. 2.2 * 3600 = 7920.000000000001). go-Bumble-BEEHAVE-fast reads whole seconds from the weather file (Weather =
+// (e.g. 2.2 * 3600 = 7920.000000000001). GO-BumbleBEEHAVE-fast reads whole seconds from the weather file (Weather =
 // "foragingHoursExample", scenario step8_weather). The model gives the same results, only this column differs.
 var RoundedColumns = []string{"foraging_period_s"}
 
-// ReadTable reads a tab-separated table with a header line, as the daily output of go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast. The values of
+// ReadTable reads a tab-separated table with a header line, as the daily output of GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast. The values of
 // RoundedColumns are rounded to whole numbers.
 func ReadTable(r io.Reader) (Table, error) {
 	t := Table{}
@@ -128,7 +128,7 @@ type Run struct {
 type Input string
 
 const (
-	// NetLogoInput: the NetLogo input files, with -d and -p (go-Bumble-BEEHAVE, and older commits of go-Bumble-BEEHAVE-fast). The program
+	// NetLogoInput: the NetLogo input files, with -d and -p (GO-BumbleBEEHAVE, and older commits of GO-BumbleBEEHAVE-fast). The program
 	// writes the daily output into the file of -f.
 	NetLogoInput Input = "netlogo"
 	// YAMLInput: a run file of the current format, with --config. The program writes its output into a folder of the
@@ -193,7 +193,7 @@ func RunProgram(bin string, in Input, args []string, seed int64, days int, outpu
 	args = append(slices.Clone(args), "-s", strconv.FormatInt(seed, 10), "--days", strconv.Itoa(days))
 	dir := ""
 	if output {
-		// a folder of its own: go-Bumble-BEEHAVE-fast writes the provenance and the copies of the landscape files next to the
+		// a folder of its own: GO-BumbleBEEHAVE-fast writes the provenance and the copies of the landscape files next to the
 		// daily output
 		var err error
 		if dir, err = os.MkdirTemp("", "go-bumblebeehave-fast-compare-*"); err != nil {

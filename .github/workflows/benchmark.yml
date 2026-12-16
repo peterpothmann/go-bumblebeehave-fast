@@ -1,14 +1,14 @@
-# Run time of NetLogo, go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast on the example farm (go/benchmark/README.md). Runs on every push to
+# Run time of NetLogo, GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast on the example farm (go/benchmark/README.md). Runs on every push to
 # main, and in pull requests with the label "benchmark": when the label is added, on every push to the pull request
 # while it has the label, and when its base branch changes (e.g. retargeted to main after the step below was merged).
 #
-# NetLogo 5.3.1, go-Bumble-BEEHAVE-fast and go-Bumble-BEEHAVE (the base commit of go/compare/commits.env) run one after the other on the
-# same runner, with the same seeds, days and number of runs at the same time. Then go-Bumble-BEEHAVE-fast runs alternately with
+# NetLogo 5.3.1, GO-BumbleBEEHAVE-fast and GO-BumbleBEEHAVE (the base commit of go/compare/commits.env) run one after the other on the
+# same runner, with the same seeds, days and number of runs at the same time. Then GO-BumbleBEEHAVE-fast runs alternately with
 # the program of the branch below the pull request (its base branch, e.g. main or the previous step of a stack), one
 # run at a time, BENCHMARK_BELOW_SEEDS seeds BENCHMARK_ROUNDS times each (go/benchmark/README.md), only in a pull
 # request. The workflow adds the report go/benchmark/benchmark-report.md to the summary of the run and uploads it as
 # artifact "benchmark". In a pull request it comments the main tables. Only on main it commits the report (without
-# the branch below: NetLogo, go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast of main). It never commits to the branch of a pull request: a
+# the branch below: NetLogo, GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast of main). It never commits to the branch of a pull request: a
 # commit there moves the tip of the branch, so the author would have to pull or rebase after every run, and every
 # branch above it in a stack too.
 name: Benchmark
@@ -90,11 +90,11 @@ jobs:
           mkdir -p ~/netlogo
           tar xzf "$RUNNER_TEMP/netlogo.tgz" -C ~/netlogo
 
-      # Compiled before NetLogo runs, so that nothing else runs on the runner while NetLogo is timed. go-Bumble-BEEHAVE is the
-      # command line program of the base commit, go-Bumble-BEEHAVE-fast the one of the current code, below (only in a pull
+      # Compiled before NetLogo runs, so that nothing else runs on the runner while NetLogo is timed. GO-BumbleBEEHAVE is the
+      # command line program of the base commit, GO-BumbleBEEHAVE-fast the one of the current code, below (only in a pull
       # request) the one of the newest commit of the base branch of the pull request. Without below, the report has
       # no section on the branch below and no comment is written.
-      - name: Build go-Bumble-BEEHAVE-fast, go-Bumble-BEEHAVE and the branch below
+      - name: Build GO-BumbleBEEHAVE-fast, GO-BumbleBEEHAVE and the branch below
         env:
           BELOW_SHA: ${{ github.event.pull_request.base.sha }}
           BELOW_BRANCH: ${{ github.event.pull_request.base.ref }}
@@ -122,7 +122,7 @@ jobs:
       - name: Run NetLogo
         run: bash go/benchmark/run_netlogo.sh ~/netlogo/netlogo-5.3.1-64 "$BENCHMARK_THREADS" "$RUNNER_TEMP/netlogo_table.csv" "$RUNNER_TEMP/netlogo_console.txt"
 
-      - name: Run go-Bumble-BEEHAVE-fast and go-Bumble-BEEHAVE and write the report
+      - name: Run GO-BumbleBEEHAVE-fast and GO-BumbleBEEHAVE and write the report
         working-directory: go/benchmark
         env:
           BENCHMARK_NETLOGO_TABLE: ${{ runner.temp }}/netlogo_table.csv

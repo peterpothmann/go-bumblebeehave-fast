@@ -243,7 +243,7 @@ Psithyrus,Psithyrus,120,15,"[""Grassland"" ""Garden"" ""Hedgerow"" ""Scrub"" ""W
 `
 
 // WeatherForagingHoursExample is netlogo/_SYSTEM_Weather_foragingHoursExample.csv, complete (366 lines): the daily
-// foraging period [s] of NetLogo's Weather = "foragingHoursExample" [FPER-02] as a weather file of go-Bumble-BEEHAVE-fast: day
+// foraging period [s] of NetLogo's Weather = "foragingHoursExample" [FPER-02] as a weather file of GO-BumbleBEEHAVE-fast: day
 // 1 to 365 = item 0 to 364 of the NetLogo list times 3600 s, rounded to whole seconds (finding 1, see
 // trans/netlogo-findings.md#finding-1).
 const WeatherForagingHoursExample = `Day,ForagingPeriod_s

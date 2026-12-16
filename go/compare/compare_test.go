@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-// goBumblebeehaveOutput is the beginning of the output of go-Bumble-BEEHAVE (fork point 40dc301) with -s 7: the 15 columns of
+// goBumblebeehaveOutput is the beginning of the output of GO-BumbleBEEHAVE (fork point 40dc301) with -s 7: the 15 columns of
 // DailyOutput after the column t of reporter.CSV.
 const goBumblebeehaveOutput = "t\tticks\tTotalIBMColonies\tTotalQueens\tTotalMatedQueens\tTotalUnmatedQueens\t" +
 	"TotalHibernatingQueens\tTotalColonies\tTotalBeeAgents\tTotalMales\tTotalActiveBees\tMeanWorkerWeight_mg\t" +

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="us-ascii"?>
 <!DOCTYPE experiments SYSTEM "behaviorspace.dtd">
 <!--
-  Run time of NetLogo on the example farm, compared with go-Bumble-BEEHAVE (see go/benchmark/README.md).
+  Run time of NetLogo on the example farm, compared with GO-BumbleBEEHAVE (see go/benchmark/README.md).
   One run per seed, one year each. The setup commands time NetLogo's Setup and print the time with the run number;
   the table records the time of the days (timer, reset after the setup) and the colonies founded, once at the end of
   the run (runMetricsEveryStep false: no output during the run). StopExtinct? is false as in the validation, so that
   every run simulates all days.
   The GUI switches of the example farm are turned off after Setup (Setup reads them from the parameter file):
-  go-Bumble-BEEHAVE has no GUI. Among them ShowCohorts? ([GO-19] DrawCohortsProc) and ShowPlots? ([OUT-03]) run every day.
+  GO-BumbleBEEHAVE has no GUI. Among them ShowCohorts? ([GO-19] DrawCohortsProc) and ShowPlots? ([OUT-03]) run every day.
   Kept outside the .nlogo, so that the model file stays unchanged. Run with run_netlogo.sh.
 -->
 <experiments>

@@ -1,4 +1,4 @@
-# Usage of go-Bumble-BEEHAVE-fast in detail
+# Usage of GO-BumbleBEEHAVE-fast in detail
 
 The short version is in the [README](../README.md#quick-start). This file is the reference: look up a section when you need it.
 
@@ -7,7 +7,7 @@ The short version is in the [README](../README.md#quick-start). This file is the
 | ------------------------------------------------- | ----------------------------------------------------------- |
 | [Command-line arguments](#command-line-arguments) | start a run and choose seed, days, runs and output          |
 | [Run files](#run-files)                           | write or change a run file (parameters, species, landscape) |
-| [NetLogo input files](#netlogo-input-files)       | turn NetLogo input files into a go-Bumble-BEEHAVE-fast run file        |
+| [NetLogo input files](#netlogo-input-files)       | turn NetLogo input files into a GO-BumbleBEEHAVE-fast run file        |
 | [Daily output](#daily-output)                     | read the result file of a run                               |
 | [Several runs](#several-runs)                     | run the model many times, e.g. for statistics               |
 | [Experiments](#experiments)                       | vary parameters and run every combination                   |
@@ -75,7 +75,7 @@ The crop rotation changes the landscape in the morning of day 365 of each year (
 | from day 365 of year 2 | `c` |
 | from day 365 of year 3 | `a`, then again `b`, `c`, ... |
 
-With `landscape: x` and the same list, the run has `x, b, c, a, b, c, ...`: `x` never comes back. go-Bumble-BEEHAVE-fast does not check this.
+With `landscape: x` and the same list, the run has `x, b, c, a, b, c, ...`: `x` never comes back. GO-BumbleBEEHAVE-fast does not check this.
 
 A landscape file (YAML) holds the names of its tables (CSV), relative to the folder of the landscape file. All files are read at the start (package `input`), also the landscapes of a crop rotation. An unknown key or column is an error. A missing key keeps its zero value, except in `constants`. Unlike NetLogo, a missing file is an error at the start, also a landscape of the crop rotation (NetLogo: on its day 365).
 
@@ -102,12 +102,12 @@ The section `constants` holds the values that NetLogo sets in its code and that 
 
 ## NetLogo input files
 
-go-Bumble-BEEHAVE-fast does not read the NetLogo input files. To run NetLogo input files, convert them once into a run file with [tools/netlogo2go](../tools/netlogo2go). The converter is its own Go module, the model does not import it.
+GO-BumbleBEEHAVE-fast does not read the NetLogo input files. To run NetLogo input files, convert them once into a run file with [tools/netlogo2go](../tools/netlogo2go). The converter is its own Go module, the model does not import it.
 
 The converter has two commands:
 
 - `convert` turns NetLogo input files into a run file: the parameter file, the files it names, and the map (`MyMap`, a setting of the NetLogo interface), which gives the foodsources file of the start. This is the command for users.
-- `generate` is for developers of go-Bumble-BEEHAVE-fast. The repository contains run files made from NetLogo files: the built-in example farm (`go/input/examplefarm`) and the scenarios of the step check (`go/compare/scenarios`). `generate` writes them all again. Call it after a change of the NetLogo files, the scenarios or the run file format. A test fails if these run files are out of date.
+- `generate` is for developers of GO-BumbleBEEHAVE-fast. The repository contains run files made from NetLogo files: the built-in example farm (`go/input/examplefarm`) and the scenarios of the step check (`go/compare/scenarios`). `generate` writes them all again. Call it after a change of the NetLogo files, the scenarios or the run file format. A test fails if these run files are out of date.
 
 The flags of the converter (`tools/netlogo2go`, `go run . <command>`):
 
@@ -118,9 +118,9 @@ The flags of the converter (`tools/netlogo2go`, `go run . <command>`):
 | `convert`  | `--dir PATH`        | `-d`  | `../../netlogo`            | folder of the NetLogo input files (the folder of the`.nlogo`). The file names in the parameter file are relative to it.                |
 | `convert`  | `--map NAME`        | `-m`  | `_SYSTEM_Example_Farm.png` | map (`MyMap`). The foodsources are read from `<NAME without .png>_Foodsources.txt` in `--dir`.                                         |
 | `convert`  | `--out PATH`        | `-o`  | (required)                 | folder of the run file and its landscape files with their tables, created if missing.                                                  |
-| `convert`  | `--name NAME`       | `-n`  | (required)                 | key`name` of the run file, the folder of its output in go-Bumble-BEEHAVE-fast. Letters, digits, `-` and `_`.                                      |
+| `convert`  | `--name NAME`       | `-n`  | (required)                 | key`name` of the run file, the folder of its output in GO-BumbleBEEHAVE-fast. Letters, digits, `-` and `_`.                                      |
 | `convert`  | `--run NAME`        |       | `run.yaml`                 | name of the run file in`--out`.                                                                                                        |
-| `generate` | `--root PATH`       |       | `../..`                    | folder of the go-Bumble-BEEHAVE-fast repository, where`generate` writes its files. The default fits when you call it from `tools/netlogo2go`. |
+| `generate` | `--root PATH`       |       | `../..`                    | folder of the GO-BumbleBEEHAVE-fast repository, where`generate` writes its files. The default fits when you call it from `tools/netlogo2go`. |
 
 ```shell
 cd tools/netlogo2go
@@ -171,7 +171,7 @@ The daily output (`daily.csv` in the [output](#output) folder) is a tab-separate
 
 The visits output tells which foodsources the foragers use: the visits per foodsource and day. It replaces the visits file of NetLogo (`BBCT_WriteNPvisitsProc`).
 
-With the key `visits: true` in the section `output` of the run file, go-Bumble-BEEHAVE-fast writes `visits.csv` into the [output](#output) folder, next to the daily output. It is a tab-separated file with one row per run, day and foodsource with at least one visit. A foodsource without visits on a day has no row.
+With the key `visits: true` in the section `output` of the run file, GO-BumbleBEEHAVE-fast writes `visits.csv` into the [output](#output) folder, next to the daily output. It is a tab-separated file with one row per run, day and foodsource with at least one visit. A foodsource without visits on a day has no row.
 
 | Column          | Content                                                                                                   |
 | --------------- | --------------------------------------------------------------------------------------------------------- |
@@ -189,7 +189,7 @@ A foodsource is one flower species on one flower patch, so `landscape`, `id` and
 
 The model is stochastic: two seeds give two different results. To see the spread of the results, run the same run file with many seeds.
 
-With `--repetitions N` (or `run.repetitions`), go-Bumble-BEEHAVE-fast runs the model N times in one process, at most `--threads` runs at the same time (or `run.threads`). Repetition i has the seed `seed + i - 1`, so the same `seed` and `repetitions` always give the same runs. Seed, repetitions and threads have no special value: each must be 1 or more, nothing is drawn at random or taken from the machine. The output holds the runs one after the other, in the order of the runs, so the file does not depend on the number of threads. The runs share the input read at the start, the model does not change it.
+With `--repetitions N` (or `run.repetitions`), GO-BumbleBEEHAVE-fast runs the model N times in one process, at most `--threads` runs at the same time (or `run.threads`). Repetition i has the seed `seed + i - 1`, so the same `seed` and `repetitions` always give the same runs. Seed, repetitions and threads have no special value: each must be 1 or more, nothing is drawn at random or taken from the machine. The output holds the runs one after the other, in the order of the runs, so the file does not depend on the number of threads. The runs share the input read at the start, the model does not change it.
 
 ## Experiments
 
@@ -216,7 +216,7 @@ This gives 3 × 3 combinations × 10 repetitions = 90 runs. Rules:
 
 - `key` is the path of a key in the run file, its parts separated by dots. A number selects an item of a list, e.g. `initialQueens.0.queens` (the first species) or `species.6.name`. A value is written as in the run file: a number, a text, a list.
 - `values` lists every value. There are no ranges, so every value of an experiment is written out.
-- Every combination is the run file with these values, read and checked like a run file: an unknown key, a fraction in a whole number and so on are errors at the start, naming the combination. After the check, go-Bumble-BEEHAVE-fast keeps only the values of each combination. A combination is read again when its first run starts, and dropped when its last run ends. So the memory depends on `--threads`, not on the number of combinations.
+- Every combination is the run file with these values, read and checked like a run file: an unknown key, a fraction in a whole number and so on are errors at the start, naming the combination. After the check, GO-BumbleBEEHAVE-fast keeps only the values of each combination. A combination is read again when its first run starts, and dropped when its last run ends. So the memory depends on `--threads`, not on the number of combinations.
 - Every combination runs with the same seeds (`seed` to `seed + repetitions - 1`), so combinations differ only in the varied values, not in the random numbers.
 - `name`, the section `run` (seed, days, repetitions, threads), `output.columns` and `output.visits` cannot vary. `landscape` and `cropRotation` cannot vary as keys: a landscape and its crop rotation vary together, as [sites](#sites).
 - The daily output is one file: the columns `run`, `seed`, then one column per varied key (named by the key, holding the value), then `t` and the columns. `run` counts from 1 over all combinations, so each run has its own number: in the example above runs 1 to 10 are the first combination, 11 to 20 the second. The first variation changes slowest. The provenance holds the variations, so it repeats the whole experiment.
@@ -260,7 +260,7 @@ parameters:
 - The run file has no `landscape` and no `cropRotation` of its own. One `sites` per run file. It combines with the other variations like a key: the example above gives 2 sites × 2 values = 4 combinations, each run `run.repetitions` times.
 - All site files are read at the start, and every combination is checked with the landscape files of its site, so an error in a site stops the call before the first run. A combination reads its landscape files again when its first run starts. A landscape file that changed in between is an error.
 
-How the landscapes and crop rotations of the sites are made is up to you (a script, a GIS, the [converter](#netlogo-input-files) per map): go-Bumble-BEEHAVE-fast reads only the site files and the landscape files.
+How the landscapes and crop rotations of the sites are made is up to you (a script, a GIS, the [converter](#netlogo-input-files) per map): GO-BumbleBEEHAVE-fast reads only the site files and the landscape files.
 
 Several run files run together with `-c a.yaml -c b.yaml`: their runs share one pool of `--threads` threads (the run files must ask for the same `threads`, or the flag sets it). Each run file writes its own [output](#output) into the folder of its key `name`: with the names `farm` and `sussex`, `-o out` gives `out/farm/` and `out/sussex/`. Two run files with the same name are an error, also when only the case differs. The flags `-s`, `--days`, `--repetitions` and `--columns` apply to all run files.
 
@@ -295,7 +295,7 @@ for f in part_*/daily.csv; do tail -n +2 "$f" >> daily.csv; done
 
 ## Output
 
-With `-o DIR`, go-Bumble-BEEHAVE-fast writes the output of each run file into the folder `DIR/<name>`, where `name` is the key `name` of the run file (the example farm: `example_farm`). Missing folders are created, files of an earlier run of the same name are overwritten.
+With `-o DIR`, GO-BumbleBEEHAVE-fast writes the output of each run file into the folder `DIR/<name>`, where `name` is the key `name` of the run file (the example farm: `example_farm`). Missing folders are created, files of an earlier run of the same name are overwritten.
 
 | File               | Content                                                                                                     |
 | ------------------ | ----------------------------------------------------------------------------------------------------------- |
@@ -310,7 +310,7 @@ The folder holds everything needed to repeat the run and can be moved or archive
 
 The provenance records everything needed to repeat a run: the run file, the landscapes, the seed, the command and the program version. Keep it with the output, for example for a paper or to check a result later.
 
-With an output (`-o DIR`), go-Bumble-BEEHAVE-fast writes the provenance `provenance.yaml` into the output folder, before the run. The provenance is a run file that repeats the run: `go run . -c out/example_farm/provenance.yaml -o again` writes the same daily output into `again/example_farm/daily.csv`, byte for byte. It holds all sections of the run file as read (`name` and the constants included) and the section `run`:
+With an output (`-o DIR`), GO-BumbleBEEHAVE-fast writes the provenance `provenance.yaml` into the output folder, before the run. The provenance is a run file that repeats the run: `go run . -c out/example_farm/provenance.yaml -o again` writes the same daily output into `again/example_farm/daily.csv`, byte for byte. It holds all sections of the run file as read (`name` and the constants included) and the section `run`:
 
 
 | Key                      | Content                                                                                                                                                                                                   |

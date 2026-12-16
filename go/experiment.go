@@ -75,7 +75,7 @@ func (c *cli) newExperiment(config string) (*experiment, error) {
 		for name, raw := range combination.Files.Raw {
 			sum := sha256Hex(raw)
 			if old, ok := e.sums[name]; ok && old != sum {
-				return nil, fmt.Errorf("landscape file %s changed while go-Bumble-BEEHAVE-fast read the combinations", name)
+				return nil, fmt.Errorf("landscape file %s changed while GO-BumbleBEEHAVE-fast read the combinations", name)
 			}
 			e.sums[name] = sum
 		}

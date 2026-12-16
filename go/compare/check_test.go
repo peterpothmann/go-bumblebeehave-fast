@@ -44,7 +44,7 @@ func netLogoRuns(t *testing.T, value func(median float64) float64) []Run {
 
 func TestCompareNetLogo(t *testing.T) {
 	median := netLogoRuns(t, func(m float64) float64 { return m })
-	// go-Bumble-BEEHAVE one above the NetLogo median, without the column eggs
+	// GO-BumbleBEEHAVE one above the NetLogo median, without the column eggs
 	base := netLogoRuns(t, func(m float64) float64 { return m + 1 })
 	base[0].Table.Header = slices.Clone(base[0].Table.Header)
 	base[0].Table.Header[base[0].Table.Column("eggs")] = "no_eggs"
@@ -64,13 +64,13 @@ func TestCompareNetLogo(t *testing.T) {
 	for _, m := range r.Metrics {
 		switch {
 		case m.Metric == "eggs" && m.BaseMedians != nil:
-			t.Errorf("eggs: go-Bumble-BEEHAVE medians %v, want none", m.BaseMedians[:3])
+			t.Errorf("eggs: GO-BumbleBEEHAVE medians %v, want none", m.BaseMedians[:3])
 		case m.Metric != "eggs" && (len(m.BaseMedians) != 1095 || m.BaseMedians[0] != m.Medians[0]+1):
-			t.Errorf("%s: %d go-Bumble-BEEHAVE medians, want 1095 one above the medians", m.Metric, len(m.BaseMedians))
+			t.Errorf("%s: %d GO-BumbleBEEHAVE medians, want 1095 one above the medians", m.Metric, len(m.BaseMedians))
 		}
 	}
 
-	// far above the NetLogo runs on every day where they are not all 0, no go-Bumble-BEEHAVE runs
+	// far above the NetLogo runs on every day where they are not all 0, no GO-BumbleBEEHAVE runs
 	r, err = CompareNetLogo(Scenarios[0], netLogoRuns(t, func(m float64) float64 { return 2*m + 1e6 }), nil)
 	if err != nil {
 		t.Fatal(err)
@@ -80,7 +80,7 @@ func TestCompareNetLogo(t *testing.T) {
 		t.Errorf("cell: %+v", c)
 	}
 	if r.Metrics[0].BaseMedians != nil {
-		t.Errorf("go-Bumble-BEEHAVE medians without go-Bumble-BEEHAVE runs")
+		t.Errorf("GO-BumbleBEEHAVE medians without GO-BumbleBEEHAVE runs")
 	}
 }
 
@@ -111,14 +111,14 @@ func TestComment(t *testing.T) {
 	comment := Comment(results, &Speed{Base: 200 * time.Millisecond, Current: 100 * time.Millisecond, Days: 365}, info)
 	for _, want := range []string{
 		CommentMarker,
-		"| Scenario | its previous step (`ae372c6`), exact | go-Bumble-BEEHAVE (`40dc301`), statistical | NetLogo |",
+		"| Scenario | its previous step (`ae372c6`), exact | GO-BumbleBEEHAVE (`40dc301`), statistical | NetLogo |",
 		"| Example farm, 3 years | ✅ identical | ❌ differs (3 days outside the band, 0 Kolmogorov-Smirnov tests) | ✅ 15 of 15 metrics in band |",
 		"| Badgers | ❌ no result | ❌ no result | ❌ no result |",
-		"**Speed:** 2.00× as fast as go-Bumble-BEEHAVE `40dc301` (200ms → 100ms per run of 365 days",
+		"**Speed:** 2.00× as fast as GO-BumbleBEEHAVE `40dc301` (200ms → 100ms per run of 365 days",
 		"| Example farm, 3 years | 1095 | 2 | 2 | 0 |",
 		"| Badgers | 1095 | – | – | – |",
-		"Not compared with the previous step and go-Bumble-BEEHAVE: 1 columns it does not write (C).",
-		"<summary>Example farm, 3 years: differences</summary>\n\n**Against go-Bumble-BEEHAVE:** differs",
+		"Not compared with the previous step and GO-BumbleBEEHAVE: 1 columns it does not write (C).",
+		"<summary>Example farm, 3 years: differences</summary>\n\n**Against GO-BumbleBEEHAVE:** differs",
 		"Logs: [run](https://example.org/run)",
 	} {
 		if !strings.Contains(comment, want) {

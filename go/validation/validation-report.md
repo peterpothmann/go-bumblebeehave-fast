@@ -1,8 +1,8 @@
-# Validation of go-Bumble-BEEHAVE-fast against NetLogo
+# Validation of GO-BumbleBEEHAVE-fast against NetLogo
 
-Written by go/compare for every pull request (go/compare/README.md). Each scenario runs 100 times in go-Bumble-BEEHAVE-fast and in NetLogo (the experiment of the same name in go/validation/experiments) and is compared from day 1 on:
+Written by go/compare for every pull request (go/compare/README.md). Each scenario runs 100 times in GO-BumbleBEEHAVE-fast and in NetLogo (the experiment of the same name in go/validation/experiments) and is compared from day 1 on:
 
-- Band (enforced): on every day, the median of the go-Bumble-BEEHAVE-fast runs lies within the 5-95 % band of the NetLogo runs.
+- Band (enforced): on every day, the median of the GO-BumbleBEEHAVE-fast runs lies within the 5-95 % band of the NetLogo runs.
 - KS (reported only): two-sample Kolmogorov-Smirnov test of the yearly maximum and mean of each metric, Bonferroni-corrected per scenario (family alpha 0.05).
 
 The experiments of parts of the model (step3, step4a, step6) are tests in go/sys and not part of this report.
@@ -68,7 +68,7 @@ As the example farm, with 2 badgers (N_Badgers = 2). They live on the two Scrub 
 
 ## Crop rotation (`step7_crop`)
 
-As the example farm, with a crop rotation of two maps: on day 365 the landscape is replaced, year 2 runs on `Example_Farm_PlotTest_Foodsources.txt` (36 flower patches), year 3 on the example farm again. NetLogo sets CropRotationList after Setup, go-Bumble-BEEHAVE-fast reads CropRotationListAsString, which gives the same list [PAR-07]. 1095 days.
+As the example farm, with a crop rotation of two maps: on day 365 the landscape is replaced, year 2 runs on `Example_Farm_PlotTest_Foodsources.txt` (36 flower patches), year 3 on the example farm again. NetLogo sets CropRotationList after Setup, GO-BumbleBEEHAVE-fast reads CropRotationListAsString, which gives the same list [PAR-07]. 1095 days.
 
 | Metric | Band: days inside | KS |
 | --- | --- | --- |
@@ -198,4 +198,4 @@ WinterMortality?, MergeHedges?, MinSizeFoodSources?, RemoveEmptyFoodSources?, Ke
 
 ![step8_settings](plots/step8_settings.png)
 
-Plots: blue, NetLogo median and 5-95 % band; red, go-Bumble-BEEHAVE median; grey dashed, go-Bumble-BEEHAVE-fast median; x axis: day.
+Plots: blue, NetLogo median and 5-95 % band; red, GO-BumbleBEEHAVE median; grey dashed, GO-BumbleBEEHAVE-fast median; x axis: day.

@@ -2,7 +2,7 @@
 
 `go-bumblebeehave-fast --ui` shows one run in a window while it runs. Built with [Ebitengine](https://ebitengine.org), like
 [beecs-ui](https://github.com/mlange-42/beecs-ui). It started as a copy of
-[go-Bumble-BEEHAVE-fast-ui](https://github.com/peterpothmann/go-bumblebeehave-ui), the interface of go-Bumble-BEEHAVE.
+[GO-BumbleBEEHAVE-fast-ui](https://github.com/peterpothmann/go-bumblebeehave-ui), the interface of GO-BumbleBEEHAVE.
 
 ```shell
 cd go
@@ -23,7 +23,7 @@ the same.
   output then holds the days up to then, the provenance was written before the run.
 - Platforms: on Windows the window is always built in. On macOS it needs cgo (the Xcode command line tools). On
   Linux it is built only with the tag `ui` (`go run -tags ui . --ui`), because Ebitengine needs cgo and the X11
-  and OpenGL headers there. Without the tag, go-Bumble-BEEHAVE-fast on Linux stays pure Go (CI, benchmark, cluster) and `--ui`
+  and OpenGL headers there. Without the tag, GO-BumbleBEEHAVE-fast on Linux stays pure Go (CI, benchmark, cluster) and `--ui`
   fails with a message.
 
 ## What it shows

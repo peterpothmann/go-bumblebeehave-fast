@@ -19,7 +19,7 @@ type Machine struct {
 	Commit string
 }
 
-// Report is the comparison of the run times. Base (go-Bumble-BEEHAVE) and Current (go-Bumble-BEEHAVE-fast) have the same seeds and days as
+// Report is the comparison of the run times. Base (GO-BumbleBEEHAVE) and Current (GO-BumbleBEEHAVE-fast) have the same seeds and days as
 // NetLogo, in the same order.
 type Report struct {
 	NetLogo    NetLogo
@@ -34,7 +34,7 @@ type Report struct {
 	Below Below
 }
 
-// Below is the comparison of go-Bumble-BEEHAVE-fast with the base branch of its pull request (RunAlternating).
+// Below is the comparison of GO-BumbleBEEHAVE-fast with the base branch of its pull request (RunAlternating).
 type Below struct {
 	Branch  string // name of the base branch, e.g. main or step-S4
 	Commit  string // its commit
@@ -52,10 +52,10 @@ func WriteReport(path string, r Report) error {
 func (r Report) Markdown() string {
 	var b strings.Builder
 	n := r.NetLogo
-	fmt.Fprintf(&b, "# Run time of NetLogo, go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast\n\n"+
-		"The example farm with %d seeds, %d days each, %d runs at the same time in all models. go-Bumble-BEEHAVE is the base "+
-		"commit %s, go-Bumble-BEEHAVE-fast the current code. NetLogo 5.3.1 runs headless with BehaviorSpace and the GUI "+
-		"switches off, its time is its Setup and its days, without the start of Java. go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast run "+
+	fmt.Fprintf(&b, "# Run time of NetLogo, GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast\n\n"+
+		"The example farm with %d seeds, %d days each, %d runs at the same time in all models. GO-BumbleBEEHAVE is the base "+
+		"commit %s, GO-BumbleBEEHAVE-fast the current code. NetLogo 5.3.1 runs headless with BehaviorSpace and the GUI "+
+		"switches off, its time is its Setup and its days, without the start of Java. GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast run "+
 		"as command line programs without output, one version after the other, and are timed from the start of "+
 		"the program to its end, including reading the input files. Details: go/benchmark/README.md.\n\n",
 		len(n.Runs), n.Days, r.Threads, r.BaseCommit)
@@ -65,8 +65,8 @@ func (r Report) Markdown() string {
 	b.WriteString("\n## Runs\n\nThe runs of NetLogo and of the Go versions with the same seed are not the same " +
 		"run: NetLogo's random numbers cannot be reproduced in Go. The colonies founded show that all did a " +
 		"comparable amount of work.\n\n" +
-		"| Run | Seed | NetLogo | NetLogo colonies founded | go-Bumble-BEEHAVE | go-Bumble-BEEHAVE colonies founded | go-Bumble-BEEHAVE-fast | " +
-		"go-Bumble-BEEHAVE-fast colonies founded |\n| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
+		"| Run | Seed | NetLogo | NetLogo colonies founded | GO-BumbleBEEHAVE | GO-BumbleBEEHAVE colonies founded | GO-BumbleBEEHAVE-fast | " +
+		"GO-BumbleBEEHAVE-fast colonies founded |\n| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n")
 	for i, nl := range n.Runs {
 		base, cur := r.Base[i], r.Current[i]
 		fmt.Fprintf(&b, "| %d | %g | %s | %g | %s | %g | %s | %g |\n", nl.Number, nl.Seed, format(nl.Whole()),
@@ -129,23 +129,23 @@ func (r Report) Comment(reportURL, runURL string) string {
 	return b.String()
 }
 
-// writeMainTable writes the table of the whole runs of NetLogo, go-Bumble-BEEHAVE and go-Bumble-BEEHAVE-fast.
+// writeMainTable writes the table of the whole runs of NetLogo, GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast.
 func (r Report) writeMainTable(b *strings.Builder) {
 	whole := func(run Run) time.Duration { return run.Whole() }
 	nl, base, cur := durations(r.NetLogo.Runs, whole), durations(r.Base, whole), durations(r.Current, whole)
-	b.WriteString("| | NetLogo median (min-max) | go-Bumble-BEEHAVE median (min-max) | go-Bumble-BEEHAVE-fast median (min-max) | " +
-		"NetLogo / go-Bumble-BEEHAVE-fast | go-Bumble-BEEHAVE / go-Bumble-BEEHAVE-fast |\n| --- | ---: | ---: | ---: | ---: | ---: |\n")
+	b.WriteString("| | NetLogo median (min-max) | GO-BumbleBEEHAVE median (min-max) | GO-BumbleBEEHAVE-fast median (min-max) | " +
+		"NetLogo / GO-BumbleBEEHAVE-fast | GO-BumbleBEEHAVE / GO-BumbleBEEHAVE-fast |\n| --- | ---: | ---: | ---: | ---: | ---: |\n")
 	fmt.Fprintf(b, "| Whole run | %s | %s | %s | %.0f | %.2f |\n", spread(nl), spread(base), spread(cur),
 		float64(median(nl))/float64(median(cur)), float64(median(base))/float64(median(cur)))
 }
 
-// writeBelowTable writes the table of the branch below and go-Bumble-BEEHAVE-fast: the whole runs, the colonies founded and the
+// writeBelowTable writes the table of the branch below and GO-BumbleBEEHAVE-fast: the whole runs, the colonies founded and the
 // time per colony founded.
 func writeBelowTable(b *strings.Builder, below Below) {
 	whole := func(run Run) time.Duration { return run.Whole() }
 	old, cur := durations(below.Runs, whole), durations(below.Current, whole)
 	oldWork, curWork := work(below.Runs), work(below.Current)
-	fmt.Fprintf(b, "| | %s | go-Bumble-BEEHAVE-fast | Change |\n| --- | ---: | ---: | ---: |\n", below.Branch)
+	fmt.Fprintf(b, "| | %s | GO-BumbleBEEHAVE-fast | Change |\n| --- | ---: | ---: | ---: |\n", below.Branch)
 	fmt.Fprintf(b, "| Whole run, median (min-max) | %s | %s | %s |\n", spread(old), spread(cur),
 		change(median(old), median(cur)))
 	fmt.Fprintf(b, "| Colonies founded, mean | %.1f | %.1f | %s |\n", oldWork.colonies, curWork.colonies,
@@ -175,9 +175,9 @@ func work(runs []Run) workDone {
 // writeBelow writes the section of the comparison with the base branch of the pull request.
 func writeBelow(b *strings.Builder, below Below, days int) {
 	fmt.Fprintf(b, "\n## Against the branch below\n\n"+
-		"go-Bumble-BEEHAVE-fast against the base branch of the pull request, %s (commit %s): the seeds 1 to %d, %d days "+
+		"GO-BumbleBEEHAVE-fast against the base branch of the pull request, %s (commit %s): the seeds 1 to %d, %d days "+
 		"each. Both programs run one run at a time and alternately, each seed %d times per program, the order "+
-		"switches every round. The time of a seed is its fastest run. Change: go-Bumble-BEEHAVE-fast against %s, negative "+
+		"switches every round. The time of a seed is its fastest run. Change: GO-BumbleBEEHAVE-fast against %s, negative "+
 		"is less.\n\n"+
 		"After a statistically equal step, the same seed gives another run with more or less work, so the whole "+
 		"run alone does not show the gain of the step. The time per colony founded (the sum of the times over the "+
@@ -185,7 +185,7 @@ func writeBelow(b *strings.Builder, below Below, days int) {
 		"work and the colonies founded are equal.\n\n", below.Branch, below.Commit, len(below.Runs), days,
 		below.Rounds, below.Branch)
 	writeBelowTable(b, below)
-	fmt.Fprintf(b, "\n| Seed | %s | %s colonies founded | go-Bumble-BEEHAVE-fast | go-Bumble-BEEHAVE-fast colonies founded | Change |\n"+
+	fmt.Fprintf(b, "\n| Seed | %s | %s colonies founded | GO-BumbleBEEHAVE-fast | GO-BumbleBEEHAVE-fast colonies founded | Change |\n"+
 		"| ---: | ---: | ---: | ---: | ---: | ---: |\n", below.Branch, below.Branch)
 	for i, o := range below.Runs {
 		c := below.Current[i]

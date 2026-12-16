@@ -1,7 +1,7 @@
 package params
 
 // Constants are the values that NetLogo hard-codes: the values set in ParametersProc and the local values of the
-// procedures. NetLogo's parameter files cannot change them. In go-Bumble-BEEHAVE-fast they are the section constants of the run
+// procedures. NetLogo's parameter files cannot change them. In GO-BumbleBEEHAVE-fast they are the section constants of the run
 // file, which must hold every key (package input). DefaultConstants holds the NetLogo values, which the converter
 // writes into the run files.
 //
