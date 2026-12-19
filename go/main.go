@@ -14,6 +14,7 @@ import (
 	"go-bumblebeehave-fast/obs"
 	"go-bumblebeehave-fast/params"
 	"go-bumblebeehave-fast/ui"
+	"go-bumblebeehave-fast/ui/page"
 
 	"github.com/alecthomas/kong"
 	"github.com/mlange-42/ark-tools/app"
@@ -121,7 +122,7 @@ func (c *cli) run(w io.Writer) error {
 		}
 		open := c.openPage
 		if open == nil {
-			open = ui.OpenBrowser
+			open = page.OpenBrowser
 		}
 		watch = watcher(experiments[0].name, w, open)
 	}
@@ -199,7 +200,7 @@ func (c *cli) run(w io.Writer) error {
 // gets the address of the page, open opens it.
 func watcher(title string, log io.Writer, open func(url string) error) watchFunc {
 	return func(a *app.App, counters *obs.Counters) error {
-		return ui.Watch(a, counters, ui.Config{Title: title, Log: log, Open: open})
+		return ui.Watch(a, counters, title, page.Config{Log: log, Open: open})
 	}
 }
 

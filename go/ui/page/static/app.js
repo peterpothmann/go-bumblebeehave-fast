@@ -124,8 +124,9 @@ function show() {
 async function receive(next) {
   if (landscape === null || landscape.number !== next.landscape) {
     landscape = await run.landscape();
+    element("program").textContent = landscape.program;
     element("title").textContent = landscape.title;
-    document.title = `${landscape.title} · GO-BumbleBEEHAVE-fast`;
+    document.title = `${landscape.title} · ${landscape.program}`;
   }
   state = next;
   if (state.finished) {

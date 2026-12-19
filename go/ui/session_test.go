@@ -23,7 +23,7 @@ func TestSessionSameRun(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, days := range []int{1, 100, 7, 365} { // more days than the run has
-		s.step(days)
+		s.Step(days)
 	}
 	if err := s.close(); err != nil {
 		t.Fatal(err)
@@ -36,7 +36,7 @@ func TestSessionSameRun(t *testing.T) {
 		t.Errorf("bees died, colonies, adults, foragers died: %v, want %v", got, want)
 	}
 	want := int64(ecs.GetResource[globals.Ticks](a.World).Ticks)
-	if p := s.state(); !p.Finished || p.Tick != want {
+	if p := s.State(); !p.Finished || p.Tick != want {
 		t.Errorf("finished %v at tick %d, want true at tick %d", p.Finished, p.Tick, want)
 	}
 }
@@ -49,7 +49,7 @@ func TestSessionState(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer s.close()
-	for _, v := range []any{s.landscape(), s.state()} {
+	for _, v := range []any{s.Landscape(), s.State()} {
 		data, err := json.Marshal(v)
 		if err != nil {
 			t.Fatal(err)
@@ -58,12 +58,12 @@ func TestSessionState(t *testing.T) {
 			t.Errorf("null in %s", data)
 		}
 	}
-	if p := s.state(); p.Tick != 0 || p.Day != 0 || p.Year != 0 || len(p.Colonies) != 0 {
+	if p := s.State(); p.Tick != 0 || p.Day != 0 || p.Year != 0 || len(p.Colonies) != 0 {
 		t.Errorf("state before the first day: %+v", p)
 	}
 
-	s.step(150)
-	p, l := s.state(), s.landscape()
+	s.Step(150)
+	p, l := s.State(), s.Landscape()
 	if p.Tick != 150 || p.Day != 150 || p.Year != 1 || p.Landscape != l.Number {
 		t.Errorf("tick %d, day %d, year %d, landscape %d, want 150, 150, 1, %d", p.Tick, p.Day, p.Year, p.Landscape,
 			l.Number)

@@ -25,7 +25,7 @@ func newTestSession(t *testing.T, seed int64) *session {
 // 19, and after the last part the day ends.
 func TestStepParts(t *testing.T) {
 	s := newTestSession(t, 1)
-	s.step(100)
+	s.Step(100)
 	var parts []string
 	for range 30 {
 		at := s.drv.run(toPart)
@@ -51,7 +51,7 @@ func TestStepParts(t *testing.T) {
 // and debugReader reads the bee, her task and the stimuli of her colony.
 func TestStepTurns(t *testing.T) {
 	s := newTestSession(t, 1)
-	s.step(120) // spring: colonies with workers
+	s.Step(120) // spring: colonies with workers
 	reader := newDebugReader(s.app.World)
 	last := 0.0
 	for i := 1; i <= 50; i++ {
@@ -93,7 +93,7 @@ func TestSteppingSameRun(t *testing.T) {
 	var byDay, stepped history
 	s := newTestSession(t, 3)
 	for range days {
-		s.step(1)
+		s.Step(1)
 		record(s, &byDay)
 	}
 
@@ -128,7 +128,7 @@ func TestColonyNumbers(t *testing.T) {
 	s := newTestSession(t, 1)
 	histories := map[int64]*colonyHistory{}
 	for range 150 {
-		s.step(1)
+		s.Step(1)
 		recordColonies(histories, &s.snap, s.snap.Tick)
 	}
 	if len(s.snap.Colonies) == 0 {
