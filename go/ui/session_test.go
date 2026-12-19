@@ -2,17 +2,18 @@ package ui
 
 import (
 	"encoding/json"
+	"math"
 	"strings"
 	"testing"
 
 	"go-bumblebeehave-fast/globals"
 	"go-bumblebeehave-fast/obs"
+	"go-bumblebeehave-fast/ui/page"
 
 	"github.com/mlange-42/ark/ecs"
 )
 
-// TestSessionSameRun: the run of the page, stepped by different numbers of days, is the run of a.Run, and it stops at
-// its end.
+// TestSessionSameRun: the run of the page is the run of a.Run, and it stops at its end.
 func TestSessionSameRun(t *testing.T) {
 	a, counters := exampleFarm(t, 3, nil)
 	a.Run()
@@ -22,9 +23,7 @@ func TestSessionSameRun(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, days := range []int{1, 100, 7, 365} { // more days than the run has
-		s.Step(days)
-	}
+	stepDays(s, 400) // more days than the run has
 	if err := s.close(); err != nil {
 		t.Fatal(err)
 	}
@@ -35,21 +34,17 @@ func TestSessionSameRun(t *testing.T) {
 	if got, want := totals(stepped), totals(counters); got != want {
 		t.Errorf("bees died, colonies, adults, foragers died: %v, want %v", got, want)
 	}
-	want := int64(ecs.GetResource[globals.Ticks](a.World).Ticks)
-	if p := s.State(); !p.Finished || p.Tick != want {
+	want := int(ecs.GetResource[globals.Ticks](a.World).Ticks)
+	if p := s.Day(); !p.Finished || p.Tick != want {
 		t.Errorf("finished %v at tick %d, want true at tick %d", p.Finished, p.Tick, want)
 	}
 }
 
-// TestSessionState: the state holds one number per flower patch and all colonies, and lists are never null in JSON.
-func TestSessionState(t *testing.T) {
-	a, counters := exampleFarm(t, 1, nil)
-	s, err := newSession(a, counters, "example_farm")
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer s.close()
-	for _, v := range []any{s.Landscape(), s.State()} {
+// TestSessionDay: the day refers to the patches and flowers of the landscape and to the species of the run, and lists
+// are never null in JSON.
+func TestSessionDay(t *testing.T) {
+	s := newTestSession(t, 1)
+	for _, v := range []any{s.Info(), s.Landscape(), s.Day()} {
 		data, err := json.Marshal(v)
 		if err != nil {
 			t.Fatal(err)
@@ -58,33 +53,54 @@ func TestSessionState(t *testing.T) {
 			t.Errorf("null in %s", data)
 		}
 	}
-	if p := s.State(); p.Tick != 0 || p.Day != 0 || p.Year != 0 || len(p.Colonies) != 0 {
-		t.Errorf("state before the first day: %+v", p)
+	if d := s.Day(); d.Tick != 0 || len(d.Colonies) != 0 || d.Totals.Hibernating == 0 {
+		t.Errorf("before the first day: %+v", d)
 	}
 
-	s.Step(150)
-	p, l := s.State(), s.Landscape()
-	if p.Tick != 150 || p.Day != 150 || p.Year != 1 || p.Landscape != l.Number {
-		t.Errorf("tick %d, day %d, year %d, landscape %d, want 150, 150, 1, %d", p.Tick, p.Day, p.Year, p.Landscape,
-			l.Number)
+	stepDays(s, 150)
+	info, d, l := s.Info(), s.Day(), s.Landscape()
+	if d.Tick != 150 || d.Landscape != l.Number || info.Days != 365 {
+		t.Errorf("tick %d, landscape %d, %d days, want 150, %d, 365", d.Tick, d.Landscape, info.Days, l.Number)
 	}
-	if len(p.InFlower) != len(l.Patches) || len(l.Patches) == 0 {
-		t.Fatalf("%d patches in flower, %d patches", len(p.InFlower), len(l.Patches))
+	if len(d.Food) == 0 || len(d.Colonies) == 0 || d.Totals.Workers == 0 || d.Totals.Trips == 0 {
+		t.Fatalf("day 150: %d flowers, %d colonies, totals %+v", len(d.Food), len(d.Colonies), d.Totals)
 	}
-	flowering := 0
-	for i, n := range p.InFlower {
-		if n < 0 || n > l.Patches[i].Layers {
-			t.Errorf("patch %d: %d of %d flower species in flower", i, n, l.Patches[i].Layers)
+
+	var flowers []page.Flower
+	for _, p := range l.Patches {
+		flowers = append(flowers, p.Flowers...)
+		if p.Habitat < 0 || p.Habitat >= len(l.Habitats) || p.Radius <= 0 || p.Area <= 0 {
+			t.Errorf("patch %+v", p)
 		}
-		flowering += n
 	}
-	if flowering == 0 || len(p.Colonies) == 0 || p.Bees.Workers == 0 {
-		t.Errorf("day 150: %d flower species in flower, %d colonies, %v workers", flowering, len(p.Colonies),
-			p.Bees.Workers)
+	for _, f := range d.Food {
+		fl := flowers[int(f[0])]
+		if fl.Start > 150 || fl.Stop < 150 {
+			t.Errorf("%s is in flower from %d to %d, not on day 150", fl.Name, fl.Start, fl.Stop)
+		}
+		if f[1] > fl.NectarMax || f[2] > fl.PollenMax {
+			t.Errorf("%s: %v ml nectar, %v g pollen left of %v, %v", fl.Name, f[1], f[2], fl.NectarMax, fl.PollenMax)
+		}
 	}
-	for _, c := range p.Colonies {
-		if c.Species != l.Species[0].Name || c.Founded < 1 || c.Founded > 150 {
+
+	var sum page.Bees
+	known := 0
+	for _, c := range d.Colonies {
+		if c.Species != info.Species[0].Name || c.Founded < 1 || c.Founded > 150 {
 			t.Errorf("colony %+v", c)
 		}
+		sum.Workers += c.Workers
+		sum.Larvae += c.Larvae
+		for _, k := range c.Known {
+			known++
+			p := l.Patches[int(k[0])]
+			if dist := math.Hypot(p.X-c.X, p.Y-c.Y); dist > info.ForagingRange+0.01 || k[1]+k[2] == 0 {
+				t.Errorf("colony %d knows a patch at %v m by %v and %v bees", c.ID, dist, k[1], k[2])
+			}
+		}
+	}
+	if sum.Workers != d.Totals.Workers || sum.Larvae != d.Totals.Larvae || known == 0 {
+		t.Errorf("colonies: %v workers, %v larvae, %d known patches, totals %+v", sum.Workers, sum.Larvae, known,
+			d.Totals)
 	}
 }
