@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 	"time"
 )
 
@@ -32,6 +33,7 @@ func showPage(t *testing.T, wait time.Duration, page func(url string)) string {
 	done := make(chan error, 1)
 	go func() {
 		done <- Show(&testRun{end: 365}, Config{Log: &log, ClosedPageWait: wait,
+			Explain: fstest.MapFS{"index.html": {Data: []byte("explained")}, "a.js": {Data: []byte("a")}},
 			Open: func(url string) error {
 				go page(url)
 				return nil
@@ -76,7 +78,7 @@ func TestShowRequests(t *testing.T) {
 		for _, f := range []struct{ path, contentType string }{
 			{"", "text/html"}, {"style.css", "text/css"}, {"app.js", "text/javascript"},
 			{"format.js", "text/javascript"}, {"server.js", "text/javascript"},
-			{"fonts/oswald.woff2", "font/woff2"},
+			{"fonts/oswald.woff2", "font/woff2"}, {"explain/", "text/html"}, {"explain/a.js", "text/javascript"},
 		} {
 			answer, err := http.Get(url + f.path)
 			if err != nil {
@@ -102,6 +104,7 @@ func TestShowRequests(t *testing.T) {
 			want               int
 		}{
 			{"missing file", "GET", "missing.js", nil, 404},
+			{"missing file of the explanation", "GET", "explain/style.css", nil, 404},
 			{"no days", "POST", "api/step", nil, 400},
 			{"days 0", "POST", "api/step?days=0", nil, 400},
 			{"too many days", "POST", "api/step?days=366", nil, 400},
@@ -123,7 +126,7 @@ func TestShowRequests(t *testing.T) {
 		status, body = call("GET", url+"api/run", nil)
 		var all runAnswer
 		if err := json.Unmarshal([]byte(body), &all); status != 200 || err != nil || all.Info.Title != "test" ||
-			len(all.Days) != 31 { // the days 0 to 30: no refused request stepped the model
+			!all.Explained || len(all.Days) != 31 { // the days 0 to 30: no refused request stepped the model
 			t.Errorf("run: status %d, error %v, title %q, %d days, want test, 31", status, err, all.Info.Title,
 				len(all.Days))
 		}

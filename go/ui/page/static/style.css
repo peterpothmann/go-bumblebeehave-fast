@@ -77,7 +77,8 @@ h3 {
   line-height: 1.15;
 }
 
-button {
+button,
+.button {
   min-height: 36px;
   padding: 4px 12px;
   border: 1px solid var(--rule);
@@ -88,8 +89,14 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+button:hover,
+.button:hover {
   background: var(--tint);
+}
+
+.button {
+  line-height: 26px;
+  text-decoration: none;
 }
 
 button:disabled {
@@ -135,11 +142,13 @@ header p {
   margin: 0;
 }
 
-header button {
+header button,
+header .button {
   border-color: rgb(22 24 29 / 35%);
 }
 
-header button:hover {
+header button:hover,
+header .button:hover {
   background: rgb(255 255 255 / 40%);
 }
 

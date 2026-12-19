@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the model works · GO-BumbleBEEHAVE-fast</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="explain.css">
+  <script type="module" src="explain.js"></script>
+</head>
+<body>
+  <header>
+    <h1>How the model works</h1>
+    <div id="scenes">
+      <button type="button" data-scene="year">A year</button>
+      <button type="button" data-scene="day">A day</button>
+    </div>
+    <p>A made-up story with the rules of GO-BumbleBEEHAVE-fast, not a run of the model.</p>
+  </header>
+
+  <main id="stage">
+    <div id="picture">
+      <div id="legend"></div>
+      <canvas id="scene" role="img"></canvas>
+    </div>
+    <canvas id="plan" role="img"></canvas>
+  </main>
+
+  <aside aria-label="Explanation">
+    <div id="panel" tabindex="-1">
+      <div id="step"></div>
+      <div id="card"></div>
+      <dl id="facts"></dl>
+      <p id="procedure" class="soft"></p>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="controls">
+      <button id="previous" type="button" title="←">Back</button>
+      <button id="play" type="button" title="Space">Pause</button>
+      <button id="next" type="button" title="→">Next</button>
+      <button id="slower" type="button" aria-label="Slower" title="↓">−</button>
+      <span id="speed"></span>
+      <button id="faster" type="button" aria-label="Faster" title="↑">+</button>
+    </div>
+    <div class="time">
+      <p><strong id="when"></strong></p>
+      <svg id="timeline" role="slider" tabindex="0" aria-label="Steps"></svg>
+    </div>
+  </footer>
+</body>
+</html>
