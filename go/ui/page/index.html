@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GO-BumbleBEEHAVE-fast</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="map" aria-label="Map">
+      <canvas id="map" role="img" aria-label="Map of the flower patches and colonies"></canvas>
+      <details class="legend" open>
+        <summary>Legend</summary>
+        <ul id="legend"></ul>
+      </details>
+    </section>
+
+    <section class="panel" aria-label="Run">
+      <header>
+        <h1>GO-BumbleBEEHAVE-fast</h1>
+        <p id="title" class="muted"></p>
+      </header>
+      <p class="status">
+        <strong id="time"></strong>
+        <span id="run" class="muted"></span>
+      </p>
+      <p id="message" class="message" role="alert" hidden></p>
+      <div class="buttons">
+        <button id="play" type="button">Play</button>
+        <button id="step" type="button">Step</button>
+        <button id="slower" type="button">Slower</button>
+        <button id="faster" type="button">Faster</button>
+      </div>
+
+      <h2>End of the day</h2>
+      <table>
+        <tbody id="numbers"></tbody>
+      </table>
+
+      <footer>
+        <p class="muted">
+          <kbd>Space</kbd> play or pause · <kbd>→</kbd> one day, held down: run · <kbd>↑</kbd> <kbd>↓</kbd> speed.
+          The run pauses while this page is in the background.
+        </p>
+        <div id="ending">
+          <button id="end" type="button">End run</button>
+          <span class="muted">ends the run on this day and writes its output (<code>-o</code>). Closing the page does the same.</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

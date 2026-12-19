@@ -1,5 +1,3 @@
-//go:build ui || windows || (darwin && cgo)
-
 package ui
 
 import (
@@ -129,15 +127,6 @@ func newLandscape(w *ecs.World) *landscape {
 	return l
 }
 
-// patch returns the flower patch of the entity patch, or nil.
-func (l *landscape) patch(patch ecs.Entity) *flowerPatch {
-	i, ok := l.index[patch]
-	if !ok {
-		return nil
-	}
-	return &l.Patches[i]
-}
-
 // layersInFlower counts the layers of the patch that offer nectar or pollen on the day of the snapshot.
 func (p *flowerPatch) layersInFlower(s *snapshot) int {
 	n := 0
@@ -147,6 +136,11 @@ func (p *flowerPatch) layersInFlower(s *snapshot) int {
 		}
 	}
 	return n
+}
+
+// bounds is the part of the landscape the map shows [m].
+type bounds struct {
+	MinX, MaxX, MinY, MaxY float64
 }
 
 // bounds returns the rectangle around all flower patch circles, with a margin of 30 % of its larger side on every
@@ -163,28 +157,4 @@ func (l *landscape) bounds() bounds {
 	}
 	m := max(0.3*max(b.MaxX-b.MinX, b.MaxY-b.MinY), 1)
 	return bounds{b.MinX - m, b.MaxX + m, b.MinY - m, b.MaxY + m}
-}
-
-// reach describes how a colony at a nest position reaches a flower patch.
-type reach struct {
-	Centre   float64 // distance nest to patch centre [m]
-	Edge     float64 // distance nest to patch edge [m], 0 if the nest lies inside the patch
-	InRange  bool    // patch centre within the foraging range
-	FindProb float64 // probability that one search detects the patch
-}
-
-// reachFrom computes the reach of patch p from a nest at (x, y) [m].
-//
-// For display only, because the test nest is not part of the model. It mirrors the range condition of the
-// model (patch centre within maxForagingRange) and the detection probability (exp(detectionLambda × distance to
-// the patch edge)).
-func (l *landscape) reachFrom(p *flowerPatch, x, y float64) reach {
-	d := math.Hypot(p.X-x, p.Y-y)
-	r := reach{Centre: d}
-	r.InRange = d <= l.MaxForagingRange
-	r.Edge = max(r.Centre-p.Radius, 0)
-	if r.InRange && r.Edge <= l.MaxForagingRange {
-		r.FindProb = math.Exp(l.DetectionLambda * r.Edge)
-	}
-	return r
 }

@@ -1,5 +1,3 @@
-//go:build ui || windows || (darwin && cgo)
-
 package ui
 
 import (
@@ -41,22 +39,22 @@ type stop struct {
 	err          error      // a panic of the model: the run is over
 }
 
-// partTime is the time one part took on one day, without the time the model waited for the window.
+// partTime is the time one part took on one day, without the time the model waited for the UI.
 type partTime struct {
 	name string // system.part, e.g. "Morning.flowerRefill"
 	took time.Duration
 }
 
 // driver runs the model in a goroutine of its own, so that the run can stop in the middle of a day: after a part
-// (sys.Hooks.AfterPart) and after a bee turn (sys.Hooks.AfterTurn). The window sends a command and waits for the
-// stop. While the model waits for the next command, the window may read the world: every command and every stop
-// goes through an unbuffered channel, which orders the reads of the window after the writes of the model.
+// (sys.Hooks.AfterPart) and after a bee turn (sys.Hooks.AfterTurn). The UI sends a command and waits for the
+// stop. While the model waits for the next command, the UI may read the world: every command and every stop
+// goes through an unbuffered channel, which orders the reads of the UI after the writes of the model.
 type driver struct {
 	app   *app.App
 	cmds  chan command
 	stops chan stop
 
-	// the model goroutine only, read by the window after a stop
+	// the model goroutine only, read by the UI after a stop
 	target          command
 	partIndex, turn int
 	mark            time.Duration // the model works since mark (now)
@@ -67,7 +65,7 @@ type driver struct {
 	order           []string // the parts in schedule order, from the first day
 	fullDays        int      // days in total
 
-	inDay bool // the window only: the model stopped in the middle of a day
+	inDay bool // the UI only: the model stopped in the middle of a day
 }
 
 // newDriver adds the hooks to a, which must not be initialized yet.
@@ -82,7 +80,7 @@ func (d *driver) start() {
 	go d.loop()
 }
 
-// run sends a command and returns where the model stopped. Window only.
+// run sends a command and returns where the model stopped. UI only.
 func (d *driver) run(cmd command) stop {
 	d.cmds <- cmd
 	s := <-d.stops
