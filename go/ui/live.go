@@ -1,11 +1,8 @@
-//go:build ui || windows || (darwin && cgo)
-
 package ui
 
 import (
 	"image/color"
 	"slices"
-	"strings"
 
 	"go-bumblebeehave-fast/comp"
 	"go-bumblebeehave-fast/enum/activity"
@@ -306,22 +303,8 @@ func recordColonies(hs map[int64]*colonyHistory, s *snapshot, tick int64) {
 	}
 }
 
-// season is the yearly phenology of a bee species: when its hibernated queens emerge on average, and the day of
-// the year from which its colonies die (seasonStop).
-type season struct {
-	Name         string
-	Parasitic    bool    // a cuckoo bumblebee species (params.Species.Parasitic)
-	Emerge, Stop float64 // day of the year
-}
-
-func speciesSeasons(species []params.Species) []season {
-	out := []season{}
-	for _, s := range species {
-		out = append(out, season{s.Name, s.Parasitic, s.EmergenceDayMean, float64(s.SeasonStop)})
-	}
-	slices.SortFunc(out, func(a, b season) int { return strings.Compare(a.Name, b.Name) })
-	return out
-}
+// colNest is the colour of a colony.
+var colNest = color.RGBA{0xc8, 0x9b, 0x5a, 0xff}
 
 // speciesColours gives every bee species that founds colonies (not parasitic) its own colour, in the order of the
 // names. With one species, its colonies keep the nest colour.
@@ -340,4 +323,20 @@ func speciesColours(species []params.Species) map[string]color.RGBA {
 		out[n] = palette[i%len(palette)]
 	}
 	return out
+}
+
+// tickDay is NetLogo's Day of a tick: 1 to 365, 0 before the first day.
+func tickDay(t int64) int64 {
+	if t <= 0 {
+		return 0
+	}
+	return (t-1)%daysPerYear + 1
+}
+
+// tickYear is the year of a tick, 0 before the first day.
+func tickYear(t int64) int64 {
+	if t <= 0 {
+		return 0
+	}
+	return (t-1)/daysPerYear + 1
 }

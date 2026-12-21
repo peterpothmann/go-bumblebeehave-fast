@@ -8,8 +8,7 @@ import (
 )
 
 // Hooks lets a caller stop the run after each part of Morning, Day and Evening and after each bee turn of the
-// activity loop: the window of go-bumblebeehave-fast --ui uses it to step through a day. Add it as resource before the systems are
-// initialized. Without the resource (the normal run), nothing is called. A hook may read the world but must not
+// activity loop: package ui uses it to step through a day. Add it as resource before the systems are initialized. Without the resource (the normal run), nothing is called. A hook may read the world but must not
 // change it or draw random numbers, so that the run stays the same.
 type Hooks struct {
 	AfterPart func(system, part string) // after the Update of a part, e.g. ("Morning", "flowerRefill")

@@ -13,8 +13,10 @@ import (
 
 	"go-bumblebeehave-fast/obs"
 	"go-bumblebeehave-fast/params"
+	"go-bumblebeehave-fast/ui"
 
 	"github.com/alecthomas/kong"
+	"github.com/mlange-42/ark-tools/app"
 )
 
 // cli holds the command-line flags.
@@ -28,12 +30,9 @@ type cli struct {
 	Repetitions *int     `placeholder:"N" help:"Number of runs of each combination of the variations (of the run file without variations), 1 or more. Repetition i has the seed SEED + i - 1. Default: run.repetitions of the run file."`
 	Threads     *int     `placeholder:"T" help:"Number of runs at the same time, 1 or more (on a cluster: the CPUs of the job). It does not change the output. Default: run.threads of the run files, which must then be equal."`
 	Part        *string  `placeholder:"I/N" help:"Run only the part I of N of the runs, 1 <= I <= N (a job of an array on a cluster, e.g. --part $SLURM_ARRAY_TASK_ID/50): the runs of all combinations are split into N blocks of consecutive runs, each keeps its run number and seed. The output goes into DIR/NAME/part_I (I with leading zeros), the parts appended in order give the daily output of all runs. Default: run.part of the run file, else all runs."`
-	UI          bool     `name:"ui" help:"Show the run in a window while it runs: map, daily plots, colonies, flower patches. The run, its output and provenance are the same as without the window. One run only (one run file, repetitions 1, no variations). Closing the window ends the run on that day. On Linux only in a build with the tag ui: go run -tags ui . --ui"`
+	UI          bool     `name:"ui" help:"Show the run as a page in the web browser while it runs: map, colonies, numbers of bees. The run, its output and provenance are the same as without the page. One run only (one run file, repetitions 1, no variations). The run ends on the day it has reached when you end it in the page, close the page or press Ctrl+C. The page comes from this program and is reachable only from this computer."`
 
-	// for the window, not shown in --help
-	UIExplain    bool   `name:"ui-explain" hidden:"" help:"Open only the window that explains the model (started by the button of --ui)."`
-	UIScreenshot string `name:"ui-screenshot" type:"path" hidden:"" placeholder:"PATH" help:"With --ui: run to the end at once, save a screenshot of the window to PATH (PNG) and close it."`
-	UIShotTurns  int    `name:"ui-screenshot-turns" hidden:"" placeholder:"N" help:"With --ui-screenshot: stop after N bee turns of the last day and show the debug tab."`
+	openPage func(url string) error // opens the page of --ui, nil: in the web browser
 }
 
 // listColumns writes the columns of the daily output with their description to w.
@@ -92,14 +91,8 @@ func (c *cli) run(w io.Writer) error {
 		listColumns(w)
 		return nil
 	}
-	if c.UIExplain {
-		return explainWindow()
-	}
 	if len(c.Columns) > 0 && c.Output == "" {
 		return errors.New("--columns needs an output: add -o DIR")
-	}
-	if c.UIScreenshot != "" && !c.UI {
-		return errors.New("--ui-screenshot needs --ui")
 	}
 	started := time.Now()
 	configs := c.Config
@@ -126,9 +119,11 @@ func (c *cli) run(w io.Writer) error {
 		if err := checkWatch(experiments); err != nil {
 			return err
 		}
-		if watch, err = watcher(experiments[0].name, c.UIScreenshot, c.UIShotTurns); err != nil {
-			return err
+		open := c.openPage
+		if open == nil {
+			open = ui.OpenBrowser
 		}
+		watch = watcher(experiments[0].name, w, open)
 	}
 
 	rs := runSet{threads: threads, watch: watch}
@@ -200,7 +195,15 @@ func (c *cli) run(w io.Writer) error {
 	return nil
 }
 
-// checkWatch reports an error unless the experiments are one run: the window (--ui) shows one run.
+// watcher returns the function that runs a job as a page in the web browser (--ui), titled with the run file. log
+// gets the address of the page, open opens it.
+func watcher(title string, log io.Writer, open func(url string) error) watchFunc {
+	return func(a *app.App, counters *obs.Counters) error {
+		return ui.Watch(a, counters, ui.Config{Title: title, Log: log, Open: open})
+	}
+}
+
+// checkWatch reports an error unless the experiments are one run: the page (--ui) shows one run.
 func checkWatch(experiments []*experiment) error {
 	e := experiments[0]
 	if len(experiments) > 1 || e.combinations() > 1 || e.repetitions > 1 {

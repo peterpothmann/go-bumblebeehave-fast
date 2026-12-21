@@ -33,7 +33,7 @@ type activities struct {
 	calendar  *globals.Calendar
 	active    *globals.ActiveBees
 	daytime   *globals.Daytime
-	hooks     *Hooks // nil without the resource (the window of --ui)
+	hooks     *Hooks // nil without the resource (the page of --ui)
 	eggs      eggLayer
 	foraging  forager
 

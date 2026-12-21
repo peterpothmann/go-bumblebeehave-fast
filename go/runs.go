@@ -119,11 +119,10 @@ type job struct {
 type runSet struct {
 	jobs    []job
 	threads int
-	watch   watchFunc // runs each job in the window (--ui), nil: without window
+	watch   watchFunc // runs each job in the page (--ui), nil: without page
 }
 
-// watchFunc runs the app a (set up, not initialized) in the window instead of a.Run (ui.Watch). counters is a system
-// of a.
+// watchFunc runs the app a (set up, not initialized) in the page instead of a.Run (ui.Watch). counters is a system of a.
 type watchFunc func(a *app.App, counters *obs.Counters) error
 
 // errSkipped is the result of a run that did not start because another run failed.
@@ -187,7 +186,7 @@ func (rs runSet) one(i int) (res runResult) {
 // started are skipped, running ones finish.
 func (rs runSet) run(done func(i int, r runResult) error) error {
 	n := len(rs.jobs)
-	if rs.watch != nil { // the window needs the main goroutine: the runs one after the other in this one
+	if rs.watch != nil { // one page shows one run at a time
 		for i := range n {
 			r := rs.one(i)
 			err := r.err

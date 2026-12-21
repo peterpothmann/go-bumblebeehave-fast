@@ -51,7 +51,7 @@ output:
 | `--output DIR` | `-o` | write the output into the folder `DIR/<name>` (`name`: key of the run file) |
 | `--columns A,B,C` | | write only these columns |
 | `--list-columns` | | print the columns of the daily output and exit |
-| `--ui` | | show the run in a window while it runs (one run only; on Linux build with `-tags ui`) |
+| `--ui` | | show the run as a page in the web browser while it runs (one run only) |
 | `--help` | `-h` | show all flags |
 
 Flags override the section `run` of the run file.
@@ -83,7 +83,7 @@ Details on run files, the converter, experiments, the daily output and the prove
 
 ## Watching a run
 
-With `--ui` a run opens a window: map with flower patches and colonies, daily plots, colony and patch info, going back in time, and a debug tab that steps through a day part by part and bee turn by bee turn (time per part, entities, resources, the task choice of each bee). The run, its output and provenance are the same as without the window.
+With `--ui` a run opens as a page in the web browser: map with flower patches, colonies and badgers, and the numbers of bees, queens and colonies at the end of each day. It plays at a chosen speed or goes on day by day. The run, its output and provenance are the same as without the page. The page works on every platform without further packages.
 
 ```shell
 cd go
@@ -91,9 +91,9 @@ go run . --ui
 go run . --ui -c compare/scenarios/step8_species.yaml -o output
 ```
 
-On Linux the window is built only with the tag `ui` (`go run -tags ui . --ui`), because Ebitengine needs cgo and the X11 and OpenGL headers there. Without the tag, GO-BumbleBEEHAVE-fast stays pure Go, e.g. on a cluster. On macOS cgo must be on (Xcode command line tools).
+The run ends on the day it has reached when you press `End run`, close the page or press Ctrl+C in the terminal. The page is served by the program itself and is reachable only from this computer.
 
-![the window of --ui](docs/ui-screenshot.png)
+![the page of --ui](docs/ui-screenshot.png)
 
 Details: [go/ui/README.md](go/ui/README.md).
 
@@ -153,7 +153,7 @@ GO_BUMBLEBEEHAVE_FAST_PGO=$PWD/default.pgo go test -run '^TestWritePGOProfile$' 
 | `go/event` | custom Ark events for the observers of the output |
 | `go/examplefiles` | NetLogo example input files, copied verbatim for the import tests |
 | `go/internal/check` | checks of the model state that the tests run every day |
-| `go/ui` | window of `--ui` |
+| `go/ui` | page of `--ui` |
 | `tools/netlogo2go` | converter of NetLogo input files into run files |
 | `netlogo` | the annotated NetLogo model and its input files |
 | `trans` | findings on the NetLogo code |

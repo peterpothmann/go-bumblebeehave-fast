@@ -1,4 +1,4 @@
-//go:build (ui || (darwin && cgo)) && !windows
+//go:build !windows
 
 package ui
 
