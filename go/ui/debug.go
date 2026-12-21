@@ -33,7 +33,7 @@ type beeView struct {
 	alive                bool // false: she died in her turn (on a foraging trip)
 	number               int
 	caste, stage, task   string
-	colony               int64   // the number the UI gives her colony, 0 without colony
+	colony               int     // the number the UI gives her colony, 0 without colony
 	colonyX, colonyY     float64 // the nest
 	start, end           float64 // personal time before and after the turn [s]
 	thresholds, stimuli  comp.Thresholds
@@ -144,7 +144,7 @@ func (r *debugReader) readBee(e ecs.Entity, known map[ecs.Entity]colonyID) *beeV
 	}
 	if !b.Colony.IsZero() && r.world.Alive(b.Colony) {
 		pos, stim, stores := r.colonies.Get(b.Colony)
-		v.colony = known[b.Colony].Who
+		v.colony = known[b.Colony].ID
 		v.colonyX, v.colonyY = pos.X, pos.Y
 		v.stimuli = comp.Thresholds{Egglaying: stim.Egglaying, NectarForaging: stim.NectarForaging,
 			PollenForaging: stim.PollenForaging, Nursing: stim.Nursing}

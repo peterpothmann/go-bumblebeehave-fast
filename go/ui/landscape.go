@@ -2,8 +2,6 @@ package ui
 
 import (
 	"cmp"
-	"image/color"
-	"math"
 	"slices"
 
 	"go-bumblebeehave-fast/comp"
@@ -12,17 +10,13 @@ import (
 	"github.com/mlange-42/ark/ecs"
 )
 
-// daysPerYear is the length of the model year (package day).
-const daysPerYear = 365
-
 // flowerPatch is one flower patch of the map with all its layers.
 type flowerPatch struct {
 	Entity    ecs.Entity // the flower patch
 	X, Y      float64    // centre [m]
 	Radius    float64    // [m]
 	PatchType string
-	Area      float64    // [m2]
-	Colour    color.RGBA // habitat colour (habitatColour)
+	Area      float64 // [m2]
 	Layers    []flowerLayer
 }
 
@@ -39,7 +33,6 @@ type flowerLayer struct {
 // habitat is one entry of the map legend.
 type habitat struct {
 	Name    string
-	Colour  color.RGBA
 	Patches int
 }
 
@@ -49,19 +42,10 @@ type landscape struct {
 	index    map[ecs.Entity]int  // flower patch -> index in Patches
 	layers   map[comp.Source]int // layer -> flowerLayer.Index
 	Habitats []habitat
-
-	MaxForagingRange float64 // [m] (constants.foraging.maxForagingRange)
-	DetectionLambda  float64 // [1/m] (parameters.detectionLambda)
-	BadgerRange      float64 // [m] (constants.badgers.range)
 }
 
 func newLandscape(w *ecs.World) *landscape {
-	constants := ecs.GetResource[params.Constants](w)
-	l := &landscape{
-		MaxForagingRange: constants.Foraging.MaxForagingRange,
-		DetectionLambda:  ecs.GetResource[params.Parameters](w).DetectionLambda,
-		BadgerRange:      constants.Badgers.Range,
-	}
+	l := &landscape{}
 	var flowerNames []string
 	if f := ecs.GetResource[params.Input](w).Flowers; f != nil {
 		flowerNames = f.Names
@@ -98,17 +82,15 @@ func newLandscape(w *ecs.World) *landscape {
 	counts := map[string]int{}
 	for i := range l.Patches {
 		p := &l.Patches[i]
-		c := habitatColour(p.PatchType)
-		p.Colour = c
 		if counts[p.PatchType] == 0 {
-			l.Habitats = append(l.Habitats, habitat{Name: p.PatchType, Colour: c})
+			l.Habitats = append(l.Habitats, habitat{Name: p.PatchType})
 		}
 		counts[p.PatchType]++
 	}
 	for i := range l.Habitats {
 		l.Habitats[i].Patches = counts[l.Habitats[i].Name]
 	}
-	slices.SortFunc(l.Habitats, func(a, b habitat) int { return cmp.Compare(b.Patches, a.Patches) })
+	slices.SortStableFunc(l.Habitats, func(a, b habitat) int { return cmp.Compare(b.Patches, a.Patches) })
 	// Draw large patches first, so small ones stay visible and clickable on top.
 	slices.SortFunc(l.Patches, func(a, b flowerPatch) int { return cmp.Compare(b.Radius, a.Radius) })
 	l.index, l.layers = map[ecs.Entity]int{}, map[comp.Source]int{}
@@ -125,36 +107,4 @@ func newLandscape(w *ecs.World) *landscape {
 	}
 
 	return l
-}
-
-// layersInFlower counts the layers of the patch that offer nectar or pollen on the day of the snapshot.
-func (p *flowerPatch) layersInFlower(s *snapshot) int {
-	n := 0
-	for i := range p.Layers {
-		if s.inFlower(p.Layers[i].Index) {
-			n++
-		}
-	}
-	return n
-}
-
-// bounds is the part of the landscape the map shows [m].
-type bounds struct {
-	MinX, MaxX, MinY, MaxY float64
-}
-
-// bounds returns the rectangle around all flower patch circles, with a margin of 30 % of its larger side on every
-// side, so that the legend in the upper left corner covers little of the landscape (the example farm then looks
-// as in the NetLogo world of 3000 x 2100 m). Without flower patches: 0-1000 m.
-func (l *landscape) bounds() bounds {
-	if len(l.Patches) == 0 {
-		return bounds{0, 1000, 0, 1000}
-	}
-	b := bounds{math.Inf(1), math.Inf(-1), math.Inf(1), math.Inf(-1)}
-	for _, p := range l.Patches {
-		b.MinX, b.MaxX = min(b.MinX, p.X-p.Radius), max(b.MaxX, p.X+p.Radius)
-		b.MinY, b.MaxY = min(b.MinY, p.Y-p.Radius), max(b.MaxY, p.Y+p.Radius)
-	}
-	m := max(0.3*max(b.MaxX-b.MinX, b.MaxY-b.MinY), 1)
-	return bounds{b.MinX - m, b.MaxX + m, b.MinY - m, b.MaxY + m}
 }

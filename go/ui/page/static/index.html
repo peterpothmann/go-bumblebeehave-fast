@@ -9,48 +9,55 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <main>
-    <section class="map" aria-label="Map">
-      <canvas id="map" role="img" aria-label="Map of the flower patches and colonies"></canvas>
-      <details class="legend" open>
-        <summary>Legend</summary>
-        <ul id="legend"></ul>
-      </details>
-    </section>
+  <header>
+    <h1 id="program"></h1>
+    <p>Run <b id="title"></b></p>
+    <button id="end" type="button" title="Ends the run on the latest day, writes its output (-o) and stops the program. Closing the page does the same.">End run</button>
+    <p id="message" role="alert" hidden></p>
+  </header>
 
-    <section class="panel" aria-label="Run">
-      <header>
-        <h1 id="program"></h1>
-        <p id="title" class="muted"></p>
-      </header>
-      <p class="status">
-        <strong id="time"></strong>
-        <span id="run" class="muted"></span>
-      </p>
-      <p id="message" class="message" role="alert" hidden></p>
-      <div class="buttons">
-        <button id="play" type="button">Play</button>
-        <button id="step" type="button">Step</button>
-        <button id="slower" type="button">Slower</button>
-        <button id="faster" type="button">Faster</button>
-      </div>
-
-      <h2>End of the day</h2>
-      <table>
-        <tbody id="numbers"></tbody>
-      </table>
-
-      <footer>
-        <p class="muted">
-          <kbd>Space</kbd> play or pause · <kbd>→</kbd> one day, held down: run · <kbd>↑</kbd> <kbd>↓</kbd> speed.
-          The run pauses while this page is in the background.
-        </p>
-        <div id="ending">
-          <button id="end" type="button">End run</button>
-          <span class="muted">ends the run on this day and writes its output (<code>-o</code>). Closing the page does the same.</span>
-        </div>
-      </footer>
-    </section>
+  <main id="stage" aria-label="Map">
+    <canvas id="map" role="img" aria-label="Map of the flower patches and colonies"></canvas>
+    <div class="tools">
+      <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+      <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+      <button id="fit" type="button">Fit</button>
+    </div>
+    <details id="landscape" class="legend" open>
+      <summary>Landscape</summary>
+      <ul id="habitats"></ul>
+    </details>
+    <details id="bees" class="legend" open>
+      <summary>Bumblebees</summary>
+      <div id="species"></div>
+      <div id="symbols"></div>
+    </details>
   </main>
+
+  <aside aria-label="Numbers of the day">
+    <div id="tabs" role="tablist">
+      <button id="population" type="button" role="tab" aria-controls="panel">Population</button>
+      <button id="colonies" type="button" role="tab" aria-controls="panel">Colonies</button>
+    </div>
+    <div id="back" hidden><button type="button">← Overview</button></div>
+    <div id="panel" role="tabpanel" tabindex="-1"></div>
+  </aside>
+
+  <footer>
+    <div class="controls">
+      <button id="play" type="button" title="Space">Play</button>
+      <button id="previous" type="button" aria-label="One day back" title="←, held down: run back">◀</button>
+      <button id="next" type="button" aria-label="One day forward" title="→, held down: run">▶</button>
+      <button id="slower" type="button" aria-label="Slower" title="↓">−</button>
+      <span id="speed"></span>
+      <button id="faster" type="button" aria-label="Faster" title="↑">+</button>
+    </div>
+    <div class="time">
+      <p><strong id="when"></strong> <span id="hint"></span></p>
+      <svg id="timeline" role="slider" tabindex="0" aria-label="Day of the run"></svg>
+    </div>
+  </footer>
+
+  <div id="tip" hidden></div>
 </body>
 </html>

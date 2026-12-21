@@ -14,12 +14,15 @@ import (
 	"time"
 )
 
-// testRun is a run without a model that counts the days.
-type testRun struct{ tick int64 }
+// testRun is a run without a model that counts the days. It ends after end days and has a new landscape every 100 days.
+type testRun struct{ tick, end int }
 
-func (r *testRun) Landscape() Landscape { return Landscape{Title: "test"} }
-func (r *testRun) State() State         { return State{Tick: r.tick} }
-func (r *testRun) Step(days int)        { r.tick += int64(days) }
+func (r *testRun) Info() Info           { return Info{Title: "test", Days: r.end} }
+func (r *testRun) Landscape() Landscape { return Landscape{Number: 1 + r.tick/100} }
+func (r *testRun) Step()                { r.tick++ }
+func (r *testRun) Day() Day {
+	return Day{Tick: r.tick, Landscape: 1 + r.tick/100, Finished: r.tick == r.end, Colonies: []Colony{{ID: r.tick}}}
+}
 
 // showPage shows a testRun and calls page with its address in place of a web browser. It returns
 // the log when the run has ended.
@@ -28,7 +31,7 @@ func showPage(t *testing.T, wait time.Duration, page func(url string)) string {
 	var log strings.Builder
 	done := make(chan error, 1)
 	go func() {
-		done <- Show(&testRun{}, Config{Log: &log, ClosedPageWait: wait,
+		done <- Show(&testRun{end: 365}, Config{Log: &log, ClosedPageWait: wait,
 			Open: func(url string) error {
 				go page(url)
 				return nil
@@ -72,7 +75,8 @@ func TestShowRequests(t *testing.T) {
 
 		for _, f := range []struct{ path, contentType string }{
 			{"", "text/html"}, {"style.css", "text/css"}, {"app.js", "text/javascript"},
-			{"map.js", "text/javascript"}, {"server.js", "text/javascript"},
+			{"format.js", "text/javascript"}, {"server.js", "text/javascript"},
+			{"fonts/oswald.woff2", "font/woff2"},
 		} {
 			answer, err := http.Get(url + f.path)
 			if err != nil {
@@ -86,9 +90,10 @@ func TestShowRequests(t *testing.T) {
 		}
 
 		status, body := call("POST", url+"api/step?days=30", nil)
-		var state State
-		if err := json.Unmarshal([]byte(body), &state); status != 200 || err != nil || state.Tick != 30 {
-			t.Errorf("step: status %d, error %v, tick %d, want tick 30", status, err, state.Tick)
+		var days []Day
+		if err := json.Unmarshal([]byte(body), &days); status != 200 || err != nil || len(days) != 30 ||
+			days[0].Tick != 1 || days[29].Tick != 30 {
+			t.Errorf("step: status %d, error %v, %d days, want the days 1 to 30", status, err, len(days))
 		}
 
 		for _, c := range []struct {
@@ -100,24 +105,60 @@ func TestShowRequests(t *testing.T) {
 			{"no days", "POST", "api/step", nil, 400},
 			{"days 0", "POST", "api/step?days=0", nil, 400},
 			{"too many days", "POST", "api/step?days=366", nil, 400},
+			{"landscape", "GET", "api/landscape?number=1", nil, 200},
+			{"later landscape", "GET", "api/landscape?number=2", nil, 404},
+			{"no landscape number", "GET", "api/landscape", nil, 400},
 			{"step by GET", "GET", "api/step?days=1", nil, 404}, // falls to the files of the page
 			{"page of another site", "POST", "api/step?days=1",
 				func(r *http.Request) { r.Header.Set("Origin", "https://example.org") }, 403},
-			{"other name for this computer", "GET", "api/state",
+			{"other name for this computer", "GET", "api/run",
 				func(r *http.Request) { r.Host = "example.org" }, 403},
-			{"tunnel with another port", "GET", "api/state",
+			{"tunnel with another port", "GET", "api/run",
 				func(r *http.Request) { r.Host = "localhost:9999" }, 200},
 		} {
 			if status, body := call(c.method, url+c.path, c.change); status != c.want {
 				t.Errorf("%s: status %d (%s), want %d", c.name, status, body, c.want)
 			}
 		}
-		if _, body := call("GET", url+"api/state", nil); !strings.Contains(body, `"tick":30,`) {
-			t.Errorf("a refused request stepped the model: %s", body)
+		status, body = call("GET", url+"api/run", nil)
+		var all runAnswer
+		if err := json.Unmarshal([]byte(body), &all); status != 200 || err != nil || all.Info.Title != "test" ||
+			len(all.Days) != 31 { // the days 0 to 30: no refused request stepped the model
+			t.Errorf("run: status %d, error %v, title %q, %d days, want test, 31", status, err, all.Info.Title,
+				len(all.Days))
 		}
 	})
 	if !strings.Contains(log, "run ended: ended in the page") {
 		t.Errorf("log %q", log)
+	}
+}
+
+// TestRecord: the record keeps all days and landscapes, of old days only the totals, and stops at the end of the run.
+func TestRecord(t *testing.T) {
+	const end = keptDays + 100
+	r := newRecord(&testRun{end: end})
+	for _, c := range []struct{ days, want int }{{1, 1}, {250, 250}, {end, end - 251}, {1, 0}} {
+		if got := len(r.step(c.days)); got != c.want {
+			t.Errorf("step %d: %d days, want %d", c.days, got, c.want)
+		}
+	}
+	for i, d := range r.days {
+		if reduced := i < end-keptDays; d.Tick != i || d.Reduced != reduced || (len(d.Colonies) == 0) != reduced {
+			t.Fatalf("day %d: tick %d, reduced %v, %d colonies, want reduced %v", i, d.Tick, d.Reduced,
+				len(d.Colonies), reduced)
+		}
+		if l := r.landscapes[d.Landscape]; l.Number != d.Landscape {
+			t.Fatalf("day %d: landscape %d, want %d", i, l.Number, d.Landscape)
+		}
+	}
+	if len(r.days) != end+1 {
+		t.Errorf("%d days, want %d", len(r.days), end+1)
+	}
+
+	// a failed day gives the latest day again, with an error
+	r.add(Day{Tick: end, Landscape: 1, Error: "failed", Finished: true})
+	if len(r.days) != end+1 || r.days[end].Error != "failed" {
+		t.Errorf("after a failed day: %d days, error %q", len(r.days), r.days[end].Error)
 	}
 }
 
@@ -132,7 +173,7 @@ func TestShowClosedPage(t *testing.T) {
 				return
 			}
 			time.Sleep(2 * wait) // longer than the wait for a page: the open page keeps the run going
-			if status, body := call("GET", url+"api/state", nil); status != 200 {
+			if status, body := call("GET", url+"api/run", nil); status != 200 {
 				t.Errorf("page %d open: status %d (%s)", i, status, body)
 			}
 			answer.Body.Close()

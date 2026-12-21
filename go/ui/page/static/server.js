@@ -25,15 +25,16 @@ export class ServerRun {
     alive.addEventListener("error", lost);
   }
 
-  landscape() {
-    return request("GET", "api/landscape");
+  // load returns the run so far: {info, keptDays, days}.
+  load() {
+    return request("GET", "api/run");
   }
 
-  state() {
-    return request("GET", "api/state");
+  landscape(number) {
+    return request("GET", `api/landscape?number=${number}`);
   }
 
-  // step simulates days days (1 to 365) and returns the state at the end of the last one.
+  // step simulates days days (1 to 365), fewer at the end of the run, and returns them.
   step(days) {
     return request("POST", `api/step?days=${days}`);
   }

@@ -83,7 +83,7 @@ Details on run files, the converter, experiments, the daily output and the prove
 
 ## Watching a run
 
-With `--ui` a run opens as a page in the web browser: map with flower patches, colonies and badgers, and the numbers of bees, queens and colonies at the end of each day. It plays at a chosen speed or goes on day by day. The run, its output and provenance are the same as without the page. The page works on every platform without further packages.
+With `--ui` a run opens as a page in the web browser: a map with flower patches, colonies and badgers, charts of the population, and the details of every colony and flower patch. It plays at a chosen speed, goes on day by day and back in time. The run, its output and provenance are the same as without the page. The page works on every platform without further packages.
 
 ```shell
 cd go

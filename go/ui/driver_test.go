@@ -3,6 +3,8 @@ package ui
 import (
 	"reflect"
 	"testing"
+
+	"go-bumblebeehave-fast/ui/page"
 )
 
 // newTestSession returns the run of the example farm with seed as the page steps it.
@@ -21,11 +23,18 @@ func newTestSession(t *testing.T, seed int64) *session {
 	return s
 }
 
+// stepDays steps s by days days.
+func stepDays(s *session, days int) {
+	for range days {
+		s.Step()
+	}
+}
+
 // TestStepParts: stepping by parts stops after each part of the day in schedule order, the part count goes from 1 to
 // 19, and after the last part the day ends.
 func TestStepParts(t *testing.T) {
 	s := newTestSession(t, 1)
-	s.Step(100)
+	stepDays(s, 100)
 	var parts []string
 	for range 30 {
 		at := s.drv.run(toPart)
@@ -51,7 +60,7 @@ func TestStepParts(t *testing.T) {
 // and debugReader reads the bee, her task and the stimuli of her colony.
 func TestStepTurns(t *testing.T) {
 	s := newTestSession(t, 1)
-	s.Step(120) // spring: colonies with workers
+	stepDays(s, 120) // spring: colonies with workers
 	reader := newDebugReader(s.app.World)
 	last := 0.0
 	for i := 1; i <= 50; i++ {
@@ -86,15 +95,11 @@ func TestStepTurns(t *testing.T) {
 // TestSteppingSameRun: stepping by parts and turns gives the same run as stepping by days.
 func TestSteppingSameRun(t *testing.T) {
 	const days = 140
-	record := func(s *session, h *history) {
-		snap := s.model.read(int64(s.ticks.Ticks), s.land)
-		h.record(&snap)
-	}
-	var byDay, stepped history
+	var byDay, stepped []page.Day
 	s := newTestSession(t, 3)
 	for range days {
-		s.Step(1)
-		record(s, &byDay)
+		s.Step()
+		byDay = append(byDay, s.Day())
 	}
 
 	s = newTestSession(t, 3)
@@ -115,7 +120,8 @@ func TestSteppingSameRun(t *testing.T) {
 		if s.drv.inDay {
 			s.drv.run(toDayEnd)
 		}
-		record(s, &stepped)
+		s.read()
+		stepped = append(stepped, s.Day())
 	}
 	if s.ticks.Ticks != days || !reflect.DeepEqual(stepped, byDay) {
 		t.Errorf("stepping by parts and turns differs from stepping by days (tick %d)", s.ticks.Ticks)
@@ -126,23 +132,24 @@ func TestSteppingSameRun(t *testing.T) {
 // that day.
 func TestColonyNumbers(t *testing.T) {
 	s := newTestSession(t, 1)
-	histories := map[int64]*colonyHistory{}
-	for range 150 {
-		s.Step(1)
-		recordColonies(histories, &s.snap, s.snap.Tick)
+	first := map[int]int{} // colony number -> the first day with the colony
+	for day := 1; day <= 150; day++ {
+		s.Step()
+		seen := map[int]bool{}
+		for _, c := range s.snap.Colonies {
+			if seen[c.ID] {
+				t.Errorf("day %d: colony number %d twice", day, c.ID)
+			}
+			seen[c.ID] = true
+			if _, ok := first[c.ID]; !ok {
+				first[c.ID] = day
+			}
+			if c.Founded != first[c.ID] {
+				t.Errorf("colony %d: founded %d, first seen %d", c.ID, c.Founded, first[c.ID])
+			}
+		}
 	}
-	if len(s.snap.Colonies) == 0 {
+	if len(first) == 0 {
 		t.Fatal("no colonies after 150 days")
-	}
-	seen := map[int64]bool{}
-	for _, c := range s.snap.Colonies {
-		if seen[c.Who] {
-			t.Errorf("colony number %d twice", c.Who)
-		}
-		seen[c.Who] = true
-		h := histories[c.Who]
-		if h == nil || float64(h.Start) != c.Founded {
-			t.Errorf("colony %d: founded %v, history from %v", c.Who, c.Founded, h)
-		}
 	}
 }

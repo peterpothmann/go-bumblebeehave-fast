@@ -27,9 +27,11 @@ var static embed.FS
 // contentTypes are the media types of the page files by extension. They are fixed here because package mime asks the
 // Windows registry, where .js can have a type with which browsers refuse to run a script module.
 var contentTypes = map[string]string{
-	".html": "text/html; charset=utf-8",
-	".css":  "text/css; charset=utf-8",
-	".js":   "text/javascript; charset=utf-8",
+	".html":  "text/html; charset=utf-8",
+	".css":   "text/css; charset=utf-8",
+	".js":    "text/javascript; charset=utf-8",
+	".txt":   "text/plain; charset=utf-8",
+	".woff2": "font/woff2",
 }
 
 const (
@@ -63,7 +65,7 @@ func Show(run Run, cfg Config) error {
 	if cfg.ClosedPageWait == 0 {
 		cfg.ClosedPageWait = closedPageWait
 	}
-	ws := &webServer{run: run, wait: cfg.ClosedPageWait, ended: make(chan struct{})}
+	ws := &webServer{record: newRecord(run), wait: cfg.ClosedPageWait, ended: make(chan struct{})}
 	srv := &http.Server{Handler: ws.handler(), ReadHeaderTimeout: 10 * time.Second}
 	failed := make(chan error, 1)
 	go func() { failed <- srv.Serve(listener) }()
@@ -122,16 +124,16 @@ func OpenBrowser(url string) error {
 
 // webServer answers the requests of the page:
 //
-//	GET  /api/landscape     the landscape (Landscape)
-//	GET  /api/state         the model at the end of the latest day (State)
-//	POST /api/step?days=N   simulates N days, then as /api/state
-//	POST /api/end           ends the run
-//	GET  /api/alive         stays open as long as the page, sends the event "end" when the run has ended
+//	GET  /api/run                  the run so far (runAnswer)
+//	GET  /api/landscape?number=N   the landscape N (Landscape)
+//	POST /api/step?days=N          simulates N days, fewer at the end of the run, and returns them (a list of Day)
+//	POST /api/end                  ends the run
+//	GET  /api/alive                stays open as long as the page, sends the event "end" when the run has ended
 //
 // and serves the files of the page.
 type webServer struct {
-	mu  sync.Mutex // one request at a time uses the run, none after the end
-	run Run
+	mu     sync.Mutex // one request at a time uses the run, none after the end
+	record *record
 
 	pageMu sync.Mutex
 	pages  int         // open pages (/api/alive)
@@ -153,12 +155,10 @@ func (ws *webServer) end(reason string) {
 
 func (ws *webServer) handler() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /api/landscape", func(w http.ResponseWriter, _ *http.Request) {
-		ws.answer(w, func(r Run) any { return r.Landscape() })
+	mux.HandleFunc("GET /api/run", func(w http.ResponseWriter, _ *http.Request) {
+		ws.answer(w, func() any { return ws.record.all() })
 	})
-	mux.HandleFunc("GET /api/state", func(w http.ResponseWriter, _ *http.Request) {
-		ws.answer(w, func(r Run) any { return r.State() })
-	})
+	mux.HandleFunc("GET /api/landscape", ws.landscape)
 	mux.HandleFunc("POST /api/step", ws.step)
 	mux.HandleFunc("POST /api/end", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
@@ -209,14 +209,26 @@ func (ws *webServer) step(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, fmt.Sprintf("days must be a number from 1 to %d", maxStepDays), http.StatusBadRequest)
 		return
 	}
-	ws.answer(w, func(run Run) any {
-		run.Step(days)
-		return run.State()
+	ws.answer(w, func() any { return ws.record.step(days) })
+}
+
+// landscape answers with the landscape of the request. A day names a landscape only after the record has it.
+func (ws *webServer) landscape(w http.ResponseWriter, r *http.Request) {
+	number, err := strconv.Atoi(r.URL.Query().Get("number"))
+	if err != nil {
+		http.Error(w, "number must be the number of a landscape", http.StatusBadRequest)
+		return
+	}
+	ws.answer(w, func() any {
+		if l, ok := ws.record.landscapes[number]; ok {
+			return l
+		}
+		return nil
 	})
 }
 
-// answer writes the result of use as JSON, or an error after the end of the run.
-func (ws *webServer) answer(w http.ResponseWriter, use func(Run) any) {
+// answer writes the result of use as JSON, or an error if there is none or the run has ended.
+func (ws *webServer) answer(w http.ResponseWriter, use func() any) {
 	ws.mu.Lock()
 	defer ws.mu.Unlock()
 	select {
@@ -225,7 +237,12 @@ func (ws *webServer) answer(w http.ResponseWriter, use func(Run) any) {
 		return
 	default:
 	}
-	data, err := json.Marshal(use(ws.run))
+	result := use()
+	if result == nil {
+		http.Error(w, "not in this run", http.StatusNotFound)
+		return
+	}
+	data, err := json.Marshal(result)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
