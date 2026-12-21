@@ -1,0 +1,70 @@
+# Puts the pages of go/ui on GitHub Pages: https://peterpothmann.github.io/go-bumblebeehave-fast/
+#
+# The site has the same files at the same paths as the server of --ui (go/ui/page/server.go): go/ui/page/static at the
+# top, go/ui/explain under explain/. The page of a run needs the program, so index.html only leads to explain/.
+#
+# Runs on every pull request and every push to main. A pull request only checks that the site can be put together.
+# Only main publishes it.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. A running deployment is not cancelled.
+concurrency:
+  group: site-${{ github.head_ref || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put the site together
+        run: |
+          mkdir site
+          cp -r go/ui/page/static/. site/
+          cp -r go/ui/explain site/explain
+          cat > site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>GO-BumbleBEEHAVE-fast</title>
+            <meta http-equiv="refresh" content="0; url=explain/">
+          </head>
+          <body>
+            <p><a href="explain/">How the model works</a></p>
+          </body>
+          </html>
+          EOF
+          test -f site/style.css -a -f site/format.js -a -f site/pen.js -a -f site/explain/index.html
+          find site -type f | sort
+
+      - name: Upload site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

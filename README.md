@@ -95,6 +95,8 @@ The run ends on the day it has reached when you press `End run`, close the page 
 
 ![the page of --ui](docs/ui-screenshot.png)
 
+The page "How the model works" explains the processes of the model step by step. It opens from the page of `--ui` and is also online, without the program: <https://peterpothmann.github.io/go-bumblebeehave-fast/explain/>. The workflow [site.yml](.github/workflows/site.yml) publishes it from main.
+
 Details: [go/ui/README.md](go/ui/README.md).
 
 ## GO-BumbleBEEHAVE and GO-BumbleBEEHAVE-fast

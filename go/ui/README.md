@@ -23,7 +23,8 @@ go run . --ui -c compare/scenarios/step8_species.yaml -o output
   species to hide its colonies.
 - **How the model works:** the button opens a second page that explains the processes one by one, for a year and for a
   day, with the rules of the model and the names of the NetLogo procedures. It is a made-up story, not a run of the
-  model. `Back`, `Next` or `←`, `→` go to another step.
+  model. `Back`, `Next` or `←`, `→` go to another step. It is also online, without the program:
+  <https://peterpothmann.github.io/go-bumblebeehave-fast/explain/>.
 - **Going back:** drag the timeline, click a chart or press `←`. The last 730 days are kept with all data.
 
 | Key | Action |
