@@ -454,7 +454,7 @@ function listen() {
   }).observe(element("stage"));
   window.addEventListener("resize", show);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-    map.recolour();
+    map.pen.recolour();
     show();
   });
 }
@@ -517,13 +517,14 @@ function release() {
 }
 
 async function start() {
-  const { info, keptDays, days } = await run.load();
+  const { info, keptDays, days, explained } = await run.load();
   record = new Record(info, keptDays);
   await receive(days);
   screen.tick = record.latest;
   setText("program", info.program);
   setText("title", info.title);
   document.title = `${info.title} · ${info.program}`;
+  element("explain").hidden = !explained;
   show();
   listen();
   requestAnimationFrame(frame);

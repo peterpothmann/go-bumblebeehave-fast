@@ -25,7 +25,8 @@ export class ServerRun {
     alive.addEventListener("error", lost);
   }
 
-  // load returns the run so far: {info, keptDays, days}.
+  // load returns the run so far: {info, keptDays, days, explained}. explained: there is a page about the
+  // model at explain/.
   load() {
     return request("GET", "api/run");
   }

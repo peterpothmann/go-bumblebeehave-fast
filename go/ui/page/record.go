@@ -47,14 +47,3 @@ func (r *record) add(d Day) {
 		old.Reduced, old.Food, old.Colonies, old.Badgers = true, [][3]float64{}, []Colony{}, [][2]float64{}
 	}
 }
-
-// runAnswer is everything a page needs when it is opened.
-type runAnswer struct {
-	Info     Info  `json:"info"`
-	KeptDays int   `json:"keptDays"`
-	Days     []Day `json:"days"` // by tick
-}
-
-func (r *record) all() runAnswer {
-	return runAnswer{Info: r.info, KeptDays: keptDays, Days: r.days}
-}

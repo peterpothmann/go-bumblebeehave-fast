@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"net"
 	"net/http"
 	"os"
@@ -15,6 +16,7 @@ import (
 	"path"
 	"runtime"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 )
@@ -51,6 +53,9 @@ type Config struct {
 	Open func(url string) error
 	// ClosedPageWait is how long the run waits for a page after the last one was closed. 10 s if not set.
 	ClosedPageWait time.Duration
+	// Explain holds a page that explains the model, index.html and its files. It is served at /explain/ and may use the
+	// files of the page. nil without such a page.
+	Explain fs.FS
 }
 
 // Show shows run as a page in the web browser and steps it day by day, as the page asks for it. It returns when the
@@ -65,7 +70,8 @@ func Show(run Run, cfg Config) error {
 	if cfg.ClosedPageWait == 0 {
 		cfg.ClosedPageWait = closedPageWait
 	}
-	ws := &webServer{record: newRecord(run), wait: cfg.ClosedPageWait, ended: make(chan struct{})}
+	ws := &webServer{record: newRecord(run), explain: cfg.Explain, wait: cfg.ClosedPageWait,
+		ended: make(chan struct{})}
 	srv := &http.Server{Handler: ws.handler(), ReadHeaderTimeout: 10 * time.Second}
 	failed := make(chan error, 1)
 	go func() { failed <- srv.Serve(listener) }()
@@ -130,10 +136,12 @@ func OpenBrowser(url string) error {
 //	POST /api/end                  ends the run
 //	GET  /api/alive                stays open as long as the page, sends the event "end" when the run has ended
 //
-// and serves the files of the page.
+// and serves the files of the page and of the page that explains the model.
 type webServer struct {
 	mu     sync.Mutex // one request at a time uses the run, none after the end
 	record *record
+
+	explain fs.FS // Config.Explain
 
 	pageMu sync.Mutex
 	pages  int         // open pages (/api/alive)
@@ -156,7 +164,7 @@ func (ws *webServer) end(reason string) {
 func (ws *webServer) handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/run", func(w http.ResponseWriter, _ *http.Request) {
-		ws.answer(w, func() any { return ws.record.all() })
+		ws.answer(w, func() any { return ws.all() })
 	})
 	mux.HandleFunc("GET /api/landscape", ws.landscape)
 	mux.HandleFunc("POST /api/step", ws.step)
@@ -165,7 +173,14 @@ func (ws *webServer) handler() http.Handler {
 		ws.end("ended in the page")
 	})
 	mux.HandleFunc("GET /api/alive", ws.alive)
-	mux.HandleFunc("GET /", servePage)
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+		serveFile(w, r, static, "static"+r.URL.Path)
+	})
+	if ws.explain != nil {
+		mux.HandleFunc("GET /explain/", func(w http.ResponseWriter, r *http.Request) {
+			serveFile(w, r, ws.explain, strings.TrimPrefix(r.URL.Path, "/explain/"))
+		})
+	}
 	return localOnly(http.NewCrossOriginProtection().Handler(mux))
 }
 
@@ -186,13 +201,12 @@ func localOnly(next http.Handler) http.Handler {
 	})
 }
 
-// servePage serves the files of the page.
-func servePage(w http.ResponseWriter, r *http.Request) {
-	name := path.Clean(r.URL.Path)
-	if name == "/" {
-		name = "/index.html"
+// serveFile serves the file name of files. A name that ends with / or is empty stands for the index.html there.
+func serveFile(w http.ResponseWriter, r *http.Request, files fs.FS, name string) {
+	if name == "" || strings.HasSuffix(name, "/") {
+		name += "index.html"
 	}
-	data, err := static.ReadFile("static" + name)
+	data, err := fs.ReadFile(files, name) // refuses names with ..
 	if err != nil {
 		http.NotFound(w, r)
 		return
@@ -200,6 +214,18 @@ func servePage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", contentTypes[path.Ext(name)])
 	w.Header().Set("Cache-Control", "no-cache")
 	_, _ = w.Write(data)
+}
+
+// runAnswer is everything a page needs when it is opened.
+type runAnswer struct {
+	Info      Info  `json:"info"`
+	KeptDays  int   `json:"keptDays"`
+	Days      []Day `json:"days"`      // by tick
+	Explained bool  `json:"explained"` // there is a page that explains the model
+}
+
+func (ws *webServer) all() runAnswer {
+	return runAnswer{Info: ws.record.info, KeptDays: keptDays, Days: ws.record.days, Explained: ws.explain != nil}
 }
 
 // step simulates the days of the request.

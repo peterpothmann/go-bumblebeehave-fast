@@ -21,6 +21,9 @@ go run . --ui -c compare/scenarios/step8_species.yaml -o output
 - **Lines:** the patches that the bees of a colony know, the thicker, the more bees.
 - **Legends:** point at a habitat type to see its patches, at a bee species to see its season in the timeline. Click a
   species to hide its colonies.
+- **How the model works:** the button opens a second page that explains the processes one by one, for a year and for a
+  day, with the rules of the model and the names of the NetLogo procedures. It is a made-up story, not a run of the
+  model. `Back`, `Next` or `←`, `→` go to another step.
 - **Going back:** drag the timeline, click a chart or press `←`. The last 730 days are kept with all data.
 
 | Key | Action |
@@ -37,6 +40,7 @@ go run . --ui -c compare/scenarios/step8_species.yaml -o output
 | `page/static/` | the page: HTML, CSS, JavaScript, fonts (SIL Open Font License) |
 | `page/server.go`, `record.go` | the server on 127.0.0.1 and the days it keeps |
 | `page/run.go` | the interface `Run` and the data that a model gives to the page |
+| `explain/` | the page "How the model works". It uses `style.css`, `format.js` and `pen.js` of `page/static/` |
 | `session.go` | implements `page.Run` for GO-BumbleBEEHAVE-fast |
 | `driver.go` | steps the model by days, parts of a day or bee turns |
 | `live.go`, `landscape.go`, `debug.go` | read the model |

@@ -1,6 +1,7 @@
 // The map: flower patches, colonies and badgers on a canvas. Positions of the model are in metres, y upwards.
 
 import { number } from "./format.js";
+import { Pen } from "./pen.js";
 import { colonySize } from "./record.js";
 
 const minRadius = 3; // keeps tiny patches visible [px]
@@ -20,29 +21,12 @@ function colonyRadius(colony) {
 export class LandMap {
   constructor(canvas, handlers) {
     this.canvas = canvas;
-    this.ctx = canvas.getContext("2d");
+    this.pen = new Pen(canvas);
+    this.ctx = this.pen.ctx;
     this.handlers = handlers;
     this.camera = null; // {x, y} in the centre of the canvas [m] and scale [px/m]
     this.record = null;
-    this.colours = new Map(); // CSS colour -> colour for the canvas
     this.listen();
-  }
-
-  // colour resolves a CSS colour, which can be a variable, for the canvas.
-  colour(css) {
-    if (!this.colours.has(css)) {
-      const probe = document.createElement("i");
-      probe.style.color = css;
-      document.body.append(probe);
-      this.colours.set(css, getComputedStyle(probe).color);
-      probe.remove();
-    }
-    return this.colours.get(css);
-  }
-
-  // recolour forgets the colours, after a change between the light and the dark page.
-  recolour() {
-    this.colours.clear();
   }
 
   toX(x) {
@@ -99,49 +83,16 @@ export class LandMap {
     this.redraw();
   }
 
-  circle(x, y, radius) {
-    this.ctx.beginPath();
-    this.ctx.arc(x, y, radius, 0, 2 * Math.PI);
-  }
-
-  fillCircle(x, y, radius, colour, alpha = 1) {
-    this.circle(x, y, radius);
-    this.ctx.globalAlpha = alpha;
-    this.ctx.fillStyle = this.colour(colour);
-    this.ctx.fill();
-    this.ctx.globalAlpha = 1;
-  }
-
-  ring(x, y, radius, width, colour, alpha = 1) {
-    this.circle(x, y, radius);
-    this.ctx.globalAlpha = alpha;
-    this.ctx.lineWidth = width;
-    this.ctx.strokeStyle = this.colour(colour);
-    this.ctx.stroke();
-    this.ctx.globalAlpha = 1;
-  }
-
-  line(x0, y0, x1, y1, width, colour, alpha = 1) {
-    this.ctx.beginPath();
-    this.ctx.moveTo(x0, y0);
-    this.ctx.lineTo(x1, y1);
-    this.ctx.globalAlpha = alpha;
-    this.ctx.lineWidth = width;
-    this.ctx.strokeStyle = this.colour(colour);
-    this.ctx.stroke();
-    this.ctx.globalAlpha = 1;
-  }
-
   // plate writes text on a small plate around x, y.
   plate(text, x, y) {
     const box = this.plateBox(text, x, y);
     this.ctx.globalAlpha = 0.9;
-    this.ctx.fillStyle = this.colour("var(--surface)");
+    this.ctx.fillStyle = this.pen.colour("var(--surface)");
     this.ctx.fillRect(box.x0, box.y0, box.x1 - box.x0, box.y1 - box.y0);
     this.ctx.globalAlpha = 1;
     this.ctx.textAlign = "center";
     this.ctx.textBaseline = "middle";
-    this.ctx.fillStyle = this.colour("var(--ink)");
+    this.ctx.fillStyle = this.pen.colour("var(--ink)");
     this.ctx.fillText(text, x, y);
   }
 
@@ -151,30 +102,12 @@ export class LandMap {
     return { x0: x - half, x1: x + half, y0: y - 10, y1: y + 10 };
   }
 
-  // drawNest draws a clump of three wax pots.
-  drawNest(x, y, radius, colour) {
-    const pot = radius * 0.58;
-    this.ctx.beginPath();
-    for (let i = 0; i < 3; i++) {
-      const angle = (i * 2 * Math.PI) / 3 - Math.PI / 2; // 120° apart, the first on top
-      const cx = x + 0.5 * radius * Math.cos(angle);
-      const cy = y + 0.5 * radius * Math.sin(angle);
-      this.ctx.moveTo(cx + pot, cy);
-      this.ctx.arc(cx, cy, pot, 0, 2 * Math.PI);
-    }
-    this.ctx.lineWidth = 3;
-    this.ctx.strokeStyle = this.colour("var(--surface)");
-    this.ctx.stroke();
-    this.ctx.fillStyle = this.colour(colour);
-    this.ctx.fill();
-  }
-
   // drawRange draws the foraging range around a place.
   drawRange({ x, y }) {
     const radius = this.record.info.foragingRange * this.camera.scale;
-    this.fillCircle(this.toX(x), this.toY(y), radius, "var(--ink)", 0.05);
+    this.pen.fillCircle(this.toX(x), this.toY(y), radius, "var(--ink)", 0.05);
     this.ctx.setLineDash([6, 5]);
-    this.ring(this.toX(x), this.toY(y), radius, 1.5, "var(--ink)");
+    this.pen.ring(this.toX(x), this.toY(y), radius, 1.5, "var(--ink)");
     this.ctx.setLineDash([]);
     this.plate(`${number(this.record.info.foragingRange)} m`, this.toX(x), Math.max(this.toY(y) - radius, 14));
   }
@@ -196,7 +129,7 @@ export class LandMap {
       const width = 1.5 + (6 * bees) / most;
       const shift = side * (width / 2 + 1); // nectar and pollen side by side
       const [dx, dy] = [(-(y1 - y0) / length) * shift, ((x1 - x0) / length) * shift];
-      this.line(x0 + dx, y0 + dy, x1 + dx, y1 + dy, width, colour, 0.45 + (0.5 * bees) / most);
+      this.pen.line(x0 + dx, y0 + dy, x1 + dx, y1 + dy, width, colour, 0.45 + (0.5 * bees) / most);
     }
     return lines.slice(-5).reverse();
   }
@@ -232,39 +165,35 @@ export class LandMap {
       const radius = Math.max(patch.radius * this.camera.scale, minRadius);
       const alpha = isPale(patch) ? 0.3 : 1;
       const { colour } = habitats[patch.habitat];
-      this.fillCircle(x, y, radius, colour, 0.45 * alpha);
+      this.pen.fillCircle(x, y, radius, colour, 0.45 * alpha);
       if (inFlower[i] > 0) {
-        this.fillCircle(x, y, radius, "var(--flower)", (0.25 + (0.6 * inFlower[i]) / patch.flowers.length) * alpha);
+        this.pen.fillCircle(x, y, radius, "var(--flower)", (0.25 + (0.6 * inFlower[i]) / patch.flowers.length) * alpha);
       }
-      this.ring(x, y, radius, 2.5, colour, alpha);
+      this.pen.ring(x, y, radius, 2.5, colour, alpha);
       if (i === marked) {
-        this.ring(x, y, radius + 3, 2.5, "var(--ink)");
+        this.pen.ring(x, y, radius + 3, 2.5, "var(--ink)");
       }
     });
   }
 
   drawBadger(x, y) {
-    this.ring(x, y, this.record.info.badgerRange * this.camera.scale, 1.5, "var(--ink)", 0.5);
-    this.fillCircle(x, y, 7, "#26282c");
-    this.line(x, y - 6, x, y + 6, 3, "#ffffff");
-    this.ring(x, y, 7, 1.5, "#ffffff");
+    this.pen.ring(x, y, this.record.info.badgerRange * this.camera.scale, 1.5, "var(--ink)", 0.5);
+    this.pen.badger(x, y);
   }
 
   drawColony(colony, tick, { marked, dimmed }) {
     const [x, y, radius] = [this.toX(colony.x), this.toY(colony.y), colonyRadius(colony)];
     const alpha = dimmed ? 0.45 : 1;
     if (colony.cuckooQueen) {
-      this.ring(x, y, radius + 4, 2.5, "var(--cuckoo)", alpha);
+      this.pen.ring(x, y, radius + 4, 2.5, "var(--cuckoo)", alpha);
     }
     if (tick - colony.founded < newColonyDays) {
-      this.ring(x, y, radius + 8, 2, "var(--nectar)", alpha);
+      this.pen.ring(x, y, radius + 8, 2, "var(--nectar)", alpha);
     }
     if (marked) {
-      this.ring(x, y, radius + 6, 3, "var(--ink)");
+      this.pen.ring(x, y, radius + 6, 3, "var(--ink)");
     }
-    this.ctx.globalAlpha = alpha;
-    this.drawNest(x, y, radius, this.record.colour(colony.species));
-    this.ctx.globalAlpha = 1;
+    this.pen.nest(x, y, radius, this.record.colour(colony.species), alpha);
   }
 
   // drawScaleBar draws a bar with a round length at the lower right.
@@ -281,20 +210,19 @@ export class LandMap {
     this.ctx.lineTo(right, y);
     this.ctx.lineTo(right, y - 5);
     this.ctx.lineWidth = 2;
-    this.ctx.strokeStyle = this.colour("var(--ink)");
+    this.ctx.strokeStyle = this.pen.colour("var(--ink)");
     this.ctx.stroke();
     this.ctx.font = font;
     this.ctx.textAlign = "right";
     this.ctx.textBaseline = "alphabetic";
-    this.ctx.fillStyle = this.colour("var(--ink)");
+    this.ctx.fillStyle = this.pen.colour("var(--ink)");
     this.ctx.fillText(metres >= 1000 ? `${metres / 1000} km` : `${metres} m`, right, y - 9);
   }
 
   // draw shows the day screen.tick of the record. screen also holds the selected and the hovered target, the hidden
   // species and the habitat type to point out.
   draw(record, screen) {
-    const { clientWidth: width, clientHeight: height } = this.canvas;
-    if (width === 0 || height === 0) {
+    if (this.canvas.clientWidth === 0 || this.canvas.clientHeight === 0) {
       return;
     }
     this.record = record;
@@ -303,14 +231,7 @@ export class LandMap {
     if (!this.camera) {
       this.fit();
     }
-    const ratio = window.devicePixelRatio || 1;
-    const [w, h] = [Math.round(width * ratio), Math.round(height * ratio)];
-    if (this.canvas.width !== w || this.canvas.height !== h) {
-      [this.canvas.width, this.canvas.height] = [w, h];
-    }
-    this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    this.ctx.fillStyle = this.colour("var(--ground)");
-    this.ctx.fillRect(0, 0, width, height);
+    this.pen.start("var(--ground)");
 
     const day = record.day(screen.tick);
     const { hover, selected } = screen;
