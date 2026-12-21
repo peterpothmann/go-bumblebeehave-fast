@@ -1,4 +1,4 @@
-package ui
+package page
 
 import (
 	"context"
@@ -17,16 +17,12 @@ import (
 	"strconv"
 	"sync"
 	"time"
-
-	"go-bumblebeehave-fast/obs"
-
-	"github.com/mlange-42/ark-tools/app"
 )
 
-// pageFiles are the files of the page.
+// static holds the files of the page.
 //
-//go:embed page
-var pageFiles embed.FS
+//go:embed static
+var static embed.FS
 
 // contentTypes are the media types of the page files by extension. They are fixed here because package mime asks the
 // Windows registry, where .js can have a type with which browsers refuse to run a script module.
@@ -47,8 +43,7 @@ const (
 
 // Config holds the settings of the page.
 type Config struct {
-	Title string    // the run, e.g. the name of the run file
-	Log   io.Writer // gets the address of the page and why the run ended
+	Log io.Writer // gets the address of the page and why the run ended
 
 	// Open opens the address in a web browser. OpenBrowser, or a test.
 	Open func(url string) error
@@ -56,28 +51,19 @@ type Config struct {
 	ClosedPageWait time.Duration
 }
 
-// Watch shows the run a as a page in the web browser and steps it day by day, as the page asks for it. a must be
-// set up with all systems of the run but not initialized: Watch adds sys.Hooks, calls Initialize, Update once per
-// day and Finalize, like a.Run, so the run gives the same results and output as without the page. counters must be a
-// system of a.
-//
-// It returns when the user ends the run in the page, closes the page or presses Ctrl+C. The run then ends at the day
-// it has reached. A failed day (panic) is returned as error.
+// Show shows run as a page in the web browser and steps it day by day, as the page asks for it. It returns when the
+// user ends the run in the page, closes the page or presses Ctrl+C. The run then stays at the day it has reached.
 //
 // The server of the page listens on 127.0.0.1 only and answers no page of another origin.
-func Watch(a *app.App, counters *obs.Counters, cfg Config) error {
-	ses, err := newSession(a, counters, cfg.Title)
-	if err != nil {
-		return err
-	}
+func Show(run Run, cfg Config) error {
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
-		return errors.Join(err, ses.close())
+		return err
 	}
 	if cfg.ClosedPageWait == 0 {
 		cfg.ClosedPageWait = closedPageWait
 	}
-	ws := &webServer{ses: ses, wait: cfg.ClosedPageWait, ended: make(chan struct{})}
+	ws := &webServer{run: run, wait: cfg.ClosedPageWait, ended: make(chan struct{})}
 	srv := &http.Server{Handler: ws.handler(), ReadHeaderTimeout: 10 * time.Second}
 	failed := make(chan error, 1)
 	go func() { failed <- srv.Serve(listener) }()
@@ -110,7 +96,7 @@ func Watch(a *app.App, counters *obs.Counters, cfg Config) error {
 	ws.end("server failed") // no effect after a normal end
 	ws.mu.Lock()            // waits for a step that still runs, later ones see the end
 	defer ws.mu.Unlock()
-	return errors.Join(err, ses.close())
+	return err
 }
 
 // OpenBrowser opens url in the web browser of the user.
@@ -136,16 +122,16 @@ func OpenBrowser(url string) error {
 
 // webServer answers the requests of the page:
 //
-//	GET  /api/landscape     the landscape (pageLandscape)
-//	GET  /api/state         the model at the end of the latest day (pageState)
+//	GET  /api/landscape     the landscape (Landscape)
+//	GET  /api/state         the model at the end of the latest day (State)
 //	POST /api/step?days=N   simulates N days, then as /api/state
 //	POST /api/end           ends the run
 //	GET  /api/alive         stays open as long as the page, sends the event "end" when the run has ended
 //
 // and serves the files of the page.
 type webServer struct {
-	mu  sync.Mutex // one request at a time uses the session, none after the end
-	ses *session
+	mu  sync.Mutex // one request at a time uses the run, none after the end
+	run Run
 
 	pageMu sync.Mutex
 	pages  int         // open pages (/api/alive)
@@ -168,10 +154,10 @@ func (ws *webServer) end(reason string) {
 func (ws *webServer) handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/landscape", func(w http.ResponseWriter, _ *http.Request) {
-		ws.answer(w, func(s *session) any { return s.landscape() })
+		ws.answer(w, func(r Run) any { return r.Landscape() })
 	})
 	mux.HandleFunc("GET /api/state", func(w http.ResponseWriter, _ *http.Request) {
-		ws.answer(w, func(s *session) any { return s.state() })
+		ws.answer(w, func(r Run) any { return r.State() })
 	})
 	mux.HandleFunc("POST /api/step", ws.step)
 	mux.HandleFunc("POST /api/end", func(w http.ResponseWriter, _ *http.Request) {
@@ -206,7 +192,7 @@ func servePage(w http.ResponseWriter, r *http.Request) {
 	if name == "/" {
 		name = "/index.html"
 	}
-	data, err := pageFiles.ReadFile("page" + name)
+	data, err := static.ReadFile("static" + name)
 	if err != nil {
 		http.NotFound(w, r)
 		return
@@ -223,14 +209,14 @@ func (ws *webServer) step(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, fmt.Sprintf("days must be a number from 1 to %d", maxStepDays), http.StatusBadRequest)
 		return
 	}
-	ws.answer(w, func(s *session) any {
-		s.step(days)
-		return s.state()
+	ws.answer(w, func(run Run) any {
+		run.Step(days)
+		return run.State()
 	})
 }
 
 // answer writes the result of use as JSON, or an error after the end of the run.
-func (ws *webServer) answer(w http.ResponseWriter, use func(*session) any) {
+func (ws *webServer) answer(w http.ResponseWriter, use func(Run) any) {
 	ws.mu.Lock()
 	defer ws.mu.Unlock()
 	select {
@@ -239,7 +225,7 @@ func (ws *webServer) answer(w http.ResponseWriter, use func(*session) any) {
 		return
 	default:
 	}
-	data, err := json.Marshal(use(ws.ses))
+	data, err := json.Marshal(use(ws.run))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return

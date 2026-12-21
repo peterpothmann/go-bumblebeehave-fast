@@ -9,14 +9,16 @@ import (
 	"go-bumblebeehave-fast/globals"
 	"go-bumblebeehave-fast/obs"
 	"go-bumblebeehave-fast/params"
+	"go-bumblebeehave-fast/ui/page"
 
 	"github.com/mlange-42/ark-tools/app"
 	"github.com/mlange-42/ark/ecs"
 )
 
-// session is the run that the page shows. It steps the model by days and describes it as pageLandscape and
-// pageState, which the page gets as JSON. It knows nothing of the connection to the page. It is not safe for
-// concurrent use.
+// programName is the heading of the page.
+const programName = "GO-BumbleBEEHAVE-fast"
+
+// session is the run that the page shows (page.Run).
 type session struct {
 	title  string
 	app    *app.App
@@ -54,9 +56,9 @@ func newSession(a *app.App, counters *obs.Counters, title string) (s *session, e
 	return s, nil
 }
 
-// step simulates up to days days, fewer if the run ends before. It reads the model after each day, because
+// Step simulates up to days days, fewer if the run ends before. It reads the model after each day, because
 // modelState numbers the colonies in the order it first sees them.
-func (s *session) step(days int) {
+func (s *session) Step(days int) {
 	for range days {
 		if s.finished {
 			return
@@ -88,138 +90,62 @@ func (s *session) close() error {
 	return s.err
 }
 
-// pageLandscape is what the page shows of a landscape. It stays the same until the next crop rotation.
-type pageLandscape struct {
-	Number      int           `json:"number"` // pageState.Landscape
-	Title       string        `json:"title"`  // the run, e.g. the name of the run file
-	Bounds      pageBounds    `json:"bounds"`
-	Patches     []pagePatch   `json:"patches"` // large ones first
-	Habitats    []pageHabitat `json:"habitats"`
-	Species     []pageSpecies `json:"species"`     // the species that found colonies, by name
-	BadgerRange float64       `json:"badgerRange"` // [m]
-}
-
-// pageBounds is the part of the landscape the map shows [m].
-type pageBounds struct {
-	MinX float64 `json:"minX"`
-	MaxX float64 `json:"maxX"`
-	MinY float64 `json:"minY"`
-	MaxY float64 `json:"maxY"`
-}
-
-// pagePatch is a flower patch on the map.
-type pagePatch struct {
-	X      float64 `json:"x"`      // centre [m]
-	Y      float64 `json:"y"`      // [m]
-	Radius float64 `json:"radius"` // [m]
-	Colour string  `json:"colour"` // habitat colour, #rrggbb
-	Layers int     `json:"layers"` // number of flower species
-}
-
-// pageHabitat is a habitat type in the legend.
-type pageHabitat struct {
-	Name    string `json:"name"`
-	Colour  string `json:"colour"` // #rrggbb
-	Patches int    `json:"patches"`
-}
-
-// pageSpecies is a bee species with the colour of its colonies.
-type pageSpecies struct {
-	Name   string `json:"name"`
-	Colour string `json:"colour"` // #rrggbb
-}
-
-// pageState is what the page shows of the model at the end of a day.
-type pageState struct {
-	Tick      int64  `json:"tick"`
-	Day       int64  `json:"day"`       // day of the year, 1 to 365, 0 before the first day
-	Year      int64  `json:"year"`      // from 1, 0 before the first day
-	Landscape int    `json:"landscape"` // pageLandscape.Number
-	Finished  bool   `json:"finished"`
-	Error     string `json:"error,omitempty"` // a failed day
-
-	InFlower []int         `json:"inFlower"` // flower species in flower, by the index in pageLandscape.Patches
-	Colonies []pageColony  `json:"colonies"`
-	Badgers  [][2]float64  `json:"badgers"` // [m]
-	Bees     pageBeeCounts `json:"bees"`
-}
-
-// pageColony is a colony on the map.
-type pageColony struct {
-	X           float64 `json:"x"`           // [m]
-	Y           float64 `json:"y"`           // [m]
-	Founded     float64 `json:"founded"`     // tick of the foundation
-	Species     string  `json:"species"`     // pageSpecies.Name
-	Size        float64 `json:"size"`        // bees in the colony, brood included
-	CuckooQueen bool    `json:"cuckooQueen"` // an adult cuckoo bumblebee queen is in the nest
-}
-
-// pageBeeCounts are the numbers of bees in the landscape (beeCounts).
-type pageBeeCounts struct {
-	Hibernating     float64 `json:"hibernating"`
-	Searching       float64 `json:"searching"`
-	CuckooSearching float64 `json:"cuckooSearching"`
-	Cuckoos         float64 `json:"cuckoos"`
-	Eggs            float64 `json:"eggs"`
-	Larvae          float64 `json:"larvae"`
-	Pupae           float64 `json:"pupae"`
-	Workers         float64 `json:"workers"`
-	Males           float64 `json:"males"`
-	Queens          float64 `json:"queens"`
-}
-
-// landscape describes the current landscape for the page.
-func (s *session) landscape() pageLandscape {
-	p := pageLandscape{
+// Landscape describes the current landscape for the page.
+func (s *session) Landscape() page.Landscape {
+	l := page.Landscape{
 		Number:      s.landNo,
+		Program:     programName,
 		Title:       s.title,
-		Bounds:      pageBounds(s.bounds),
-		Patches:     []pagePatch{}, // an empty list in JSON, not null
-		Habitats:    []pageHabitat{},
+		Bounds:      page.Bounds(s.bounds),
+		Patches:     []page.Patch{}, // an empty list in JSON, not null
+		Habitats:    []page.Habitat{},
 		BadgerRange: s.land.BadgerRange,
 	}
 	for i := range s.land.Patches {
 		f := &s.land.Patches[i]
-		p.Patches = append(p.Patches, pagePatch{f.X, f.Y, f.Radius, hexColour(f.Colour), len(f.Layers)})
+		l.Patches = append(l.Patches, page.Patch{X: f.X, Y: f.Y, Radius: f.Radius, Colour: hexColour(f.Colour),
+			Layers: len(f.Layers)})
 	}
 	for _, h := range s.land.Habitats {
-		p.Habitats = append(p.Habitats, pageHabitat{prettyName(h.Name), hexColour(h.Colour), h.Patches})
+		l.Habitats = append(l.Habitats, page.Habitat{Name: prettyName(h.Name), Colour: hexColour(h.Colour),
+			Patches: h.Patches})
 	}
-	p.Species = []pageSpecies{}
+	l.Species = []page.Species{}
 	for _, name := range slices.Sorted(maps.Keys(s.speciesColour)) {
-		p.Species = append(p.Species, pageSpecies{prettyName(name), hexColour(s.speciesColour[name])})
+		l.Species = append(l.Species, page.Species{Name: prettyName(name),
+			Colour: hexColour(s.speciesColour[name])})
 	}
-	return p
+	return l
 }
 
-// state describes the model at the end of the day the run has reached.
-func (s *session) state() pageState {
+// State describes the model at the end of the day the run has reached.
+func (s *session) State() page.State {
 	b := s.snap.Bees
-	p := pageState{
+	st := page.State{
 		Tick:      s.snap.Tick,
 		Day:       tickDay(s.snap.Tick),
 		Year:      tickYear(s.snap.Tick),
 		Landscape: s.landNo,
 		Finished:  s.finished,
 		InFlower:  []int{},
-		Colonies:  []pageColony{},
+		Colonies:  []page.Colony{},
 		Badgers:   [][2]float64{},
-		Bees: pageBeeCounts{b.Hibernating, b.Searching, b.CuckooSearching, b.Cuckoos, b.Eggs, b.Larvae, b.Pupae,
-			b.Workers, b.Males, b.Queens},
+		Bees:      page.BeeCounts(b),
 	}
 	if s.err != nil {
-		p.Error = s.err.Error()
+		st.Error = s.err.Error()
 	}
 	for i := range s.land.Patches {
-		p.InFlower = append(p.InFlower, s.land.Patches[i].layersInFlower(&s.snap))
+		st.InFlower = append(st.InFlower, s.land.Patches[i].layersInFlower(&s.snap))
 	}
 	for i := range s.snap.Colonies {
 		c := &s.snap.Colonies[i]
-		p.Colonies = append(p.Colonies,
-			pageColony{c.X, c.Y, c.Founded, prettyName(c.Species), c.Size(), c.CuckooQueen})
+		st.Colonies = append(st.Colonies,
+			page.Colony{X: c.X, Y: c.Y, Founded: c.Founded, Species: prettyName(c.Species),
+				Size: c.Size(), CuckooQueen: c.CuckooQueen})
 	}
-	p.Badgers = append(p.Badgers, s.snap.Badgers...)
-	return p
+	st.Badgers = append(st.Badgers, s.snap.Badgers...)
+	return st
 }
 
 // hexColour writes c as #rrggbb.

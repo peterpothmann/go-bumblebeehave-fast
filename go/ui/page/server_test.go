@@ -1,25 +1,34 @@
-package ui
+package page
 
 import (
 	"bufio"
 	"encoding/json"
 	"fmt"
+	"go/parser"
+	"go/token"
 	"io"
 	"net/http"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 )
 
-// watchPage runs the example farm with Watch and calls page with its address in place of a web browser. It returns
+// testRun is a run without a model that counts the days.
+type testRun struct{ tick int64 }
+
+func (r *testRun) Landscape() Landscape { return Landscape{Title: "test"} }
+func (r *testRun) State() State         { return State{Tick: r.tick} }
+func (r *testRun) Step(days int)        { r.tick += int64(days) }
+
+// showPage shows a testRun and calls page with its address in place of a web browser. It returns
 // the log when the run has ended.
-func watchPage(t *testing.T, wait time.Duration, page func(url string)) string {
+func showPage(t *testing.T, wait time.Duration, page func(url string)) string {
 	t.Helper()
-	a, counters := exampleFarm(t, 1, nil)
 	var log strings.Builder
 	done := make(chan error, 1)
 	go func() {
-		done <- Watch(a, counters, Config{Title: "example_farm", Log: &log, ClosedPageWait: wait,
+		done <- Show(&testRun{}, Config{Log: &log, ClosedPageWait: wait,
 			Open: func(url string) error {
 				go page(url)
 				return nil
@@ -57,8 +66,8 @@ func call(method, url string, change func(*http.Request)) (int, string) {
 	return answer.StatusCode, string(body)
 }
 
-func TestWatchRequests(t *testing.T) {
-	log := watchPage(t, time.Minute, func(url string) {
+func TestShowRequests(t *testing.T) {
+	log := showPage(t, time.Minute, func(url string) {
 		defer call("POST", url+"api/end", nil) // also after a failure, so that the run ends
 
 		for _, f := range []struct{ path, contentType string }{
@@ -77,7 +86,7 @@ func TestWatchRequests(t *testing.T) {
 		}
 
 		status, body := call("POST", url+"api/step?days=30", nil)
-		var state pageState
+		var state State
 		if err := json.Unmarshal([]byte(body), &state); status != 200 || err != nil || state.Tick != 30 {
 			t.Errorf("step: status %d, error %v, tick %d, want tick 30", status, err, state.Tick)
 		}
@@ -112,10 +121,10 @@ func TestWatchRequests(t *testing.T) {
 	}
 }
 
-// TestWatchClosedPage: the run goes on while a page reloads and ends when the last page is closed.
-func TestWatchClosedPage(t *testing.T) {
+// TestShowClosedPage: the run goes on while a page reloads and ends when the last page is closed.
+func TestShowClosedPage(t *testing.T) {
 	const wait = 300 * time.Millisecond
-	log := watchPage(t, wait, func(url string) {
+	log := showPage(t, wait, func(url string) {
 		for i := range 2 {
 			answer, err := http.Get(url + "api/alive")
 			if err != nil {
@@ -134,10 +143,10 @@ func TestWatchClosedPage(t *testing.T) {
 	}
 }
 
-// TestWatchTellsEnd: an open page gets the event "end" with the reason.
-func TestWatchTellsEnd(t *testing.T) {
+// TestShowTellsEnd: an open page gets the event "end" with the reason.
+func TestShowTellsEnd(t *testing.T) {
 	event := make(chan string, 1)
-	watchPage(t, time.Minute, func(url string) {
+	showPage(t, time.Minute, func(url string) {
 		answer, err := http.Get(url + "api/alive")
 		if err != nil {
 			event <- err.Error()
@@ -160,5 +169,26 @@ func TestWatchTellsEnd(t *testing.T) {
 	})
 	if got := <-event; got != "data: ended in the page" {
 		t.Errorf("event %q", got)
+	}
+}
+
+// TestImports: the package imports only the standard library, so it can show the run of any model.
+func TestImports(t *testing.T) {
+	files, err := filepath.Glob("*.go")
+	if err != nil || len(files) == 0 {
+		t.Fatalf("%d files, error %v", len(files), err)
+	}
+	for _, name := range files {
+		f, err := parser.ParseFile(token.NewFileSet(), name, nil, parser.ImportsOnly)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, i := range f.Imports {
+			path := strings.Trim(i.Path.Value, `"`)
+			first, _, _ := strings.Cut(path, "/")
+			if strings.ContainsAny(first, ".-") { // a domain or the module of the model
+				t.Errorf("%s imports %s", name, path)
+			}
+		}
 	}
 }

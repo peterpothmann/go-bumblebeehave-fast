@@ -1,4 +1,4 @@
-// The run in the program go-bumblebeehave-fast, which serves this page (ui/web.go describes the requests).
+// The run in the model program, which serves this page (server.go describes the requests, run.go the data).
 
 async function request(method, path) {
   let answer;

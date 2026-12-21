@@ -153,7 +153,8 @@ GO_BUMBLEBEEHAVE_FAST_PGO=$PWD/default.pgo go test -run '^TestWritePGOProfile$' 
 | `go/event` | custom Ark events for the observers of the output |
 | `go/examplefiles` | NetLogo example input files, copied verbatim for the import tests |
 | `go/internal/check` | checks of the model state that the tests run every day |
-| `go/ui` | page of `--ui` |
+| `go/ui` | connects the model to the page of `--ui` |
+| `go/ui/page` | the page of `--ui` and its server, without knowledge of the model |
 | `tools/netlogo2go` | converter of NetLogo input files into run files |
 | `netlogo` | the annotated NetLogo model and its input files |
 | `trans` | findings on the NetLogo code |
