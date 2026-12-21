@@ -24,9 +24,9 @@ export class Scenery {
   }
 
   // start clears the picture and sets the places: the ground (part of the height), the nest from left to right (parts of
-  // the width) with the room below it [px], and in the nest the rows of brood. A row holds brood from the egg to the age
-  // days. start returns false if the picture is not visible.
-  start({ ground, left, right, below, rows, days }) {
+  // the width) with the room below it [px], its way to the surface at hole (part of the width), and in the nest the rows
+  // of brood. A row holds brood from the egg to the age days. start returns false if the picture is not visible.
+  start({ ground, left, right, below, hole, rows, days }) {
     if (!this.pen.start("var(--sky)")) {
       return false;
     }
@@ -34,7 +34,7 @@ export class Scenery {
     Object.assign(this, { width, height, small: width < 600 });
     this.ground = Math.round(height * ground);
     this.nest = { left: left * width, right: right * width, top: this.ground + 24, bottom: height - below };
-    this.hole = { x: mix(this.nest.left, this.nest.right, 0.1), y: this.ground };
+    this.hole = { x: hole * width, y: this.ground };
     const margin = this.small ? 8 : 26;
     const row = Math.min(((this.nest.bottom - this.nest.top) * 0.5) / rows, rows === 1 ? 92 : 68);
     this.days = days;

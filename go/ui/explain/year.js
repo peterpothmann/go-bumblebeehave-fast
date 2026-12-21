@@ -50,12 +50,14 @@ const neighbourFoundation = sleepers[neighbour].day + sleepers[neighbour].search
 const survival = (weight) => 0.64 / (1 + Math.exp(-22 * (weight - 0.32))); // winterMortalityProb
 
 // The flower patches: the place (part of the width) and the days in flower, for the plants willow, hawthorn and bramble in
-// the hedgerow, buttercup in the grassland, bluebell and bramble in the woodland (_SYSTEM_Flowerspecies.csv).
+// the hedgerow, buttercup in the grassland, bluebell and bramble in the woodland (_SYSTEM_Flowerspecies.csv). A nest site
+// is always a flower patch: our queen nests in the hedgerow, the neighbours in the woodland.
 const patches = [
   { habitat: "Hedgerow", x: 0.3, from: 59, to: 272 },
   { habitat: "Grassland", x: 0.55, from: 120, to: 303 },
-  { habitat: "Woodland", x: 0.78, from: 90, to: 272 },
+  { habitat: "Woodland", x: 0.9, from: 90, to: 272 },
 ];
+const [ourPatch, , neighbourPatch] = patches;
 
 const steps = [
   {
@@ -70,9 +72,9 @@ const steps = [
   },
   {
     title: "Nest search", from: 99.5, to: foundation, seconds: 14, show: 0.9, procedure: "NestSitesSearchingProc",
-    text: "Day after day a queen searches a place for her nest, until she finds one or dies. From here on we follow one queen.",
+    text: "Day after day a queen searches a flower patch for her nest, until she finds one or dies. From here on we follow one queen.",
     facts: [["She finds a nest site", "20 % per day"], ["If not, she dies", "up to 19 % per day"],
-      ["Nest sites", "woodland, grassland, hedgerow and scrub, large areas more often"]],
+      ["Nest sites", "flower patches of woodland, grassland, hedgerow and scrub, large patches more often"]],
   },
   {
     title: "Foundation", from: foundation, to: firstWorkers, seconds: 18, show: 0.7, procedure: "CreateColoniesProc",
@@ -185,7 +187,7 @@ export class Year extends Story {
   draw() {
     const { scenery: s, time } = this;
     this.drawCalendar();
-    if (!s.start({ ground: 0.3, left: 0.03, right: 0.86, below: 74, rows: 2, days: ages.queen.adult })) {
+    if (!s.start({ ground: 0.3, left: 0.03, right: 0.86, below: 74, hole: ourPatch.x, rows: 2, days: ages.queen.adult })) {
       return;
     }
     for (const patch of patches) {
@@ -277,17 +279,17 @@ export class Year extends Story {
         s.bee(at.x, at.y, this.sizeOf(weight), "queen");
       } else if (i !== neighbour) {
         const alpha = 1 - (time - end) / 4;
-        at.x = Math.min(at.x, s.width - 70);
+        at.x = Math.min(at.x, s.width * 0.72); // between the grassland and the woodland
         s.cross(at.x, at.y, alpha);
         s.label("died in the search", at.x, at.y + 22, { size: 14, alpha });
       }
     });
   }
 
-  // drawSearch draws the days of search of our queen, each at another place.
+  // drawSearch draws the days of search of our queen, each at another place. On the last day she finds her flower patch.
   drawSearch() {
     const { scenery: s, time, position } = this;
-    const spots = [0.86, 0.66, 0.42, 0.64, 0.24].map((x) => ({ x: x * s.width, y: s.ground - 14 }));
+    const spots = [0.76, 0.68, 0.43, 0.7, ourPatch.x].map((x) => ({ x: x * s.width, y: s.ground - 14 }));
     const size = this.sizeOf(1);
     const bed = this.bed(our);
     const air = { x: bed.x, y: s.ground * 0.6 };
@@ -301,8 +303,8 @@ export class Year extends Story {
       const decided = time > searches[day] + 0.5;
       const found = day === searches.length - 1;
       if (decided) {
-        at.x = found ? mix(at.x, s.hole.x, between(time, 104.6, 105)) : at.x + 8 * Math.sin(position * 5);
-        s.label(found ? "nest site found" : "no nest site", at.x, at.y - 32, { size: 16, weight: 600 });
+        at.x += found ? 0 : 8 * Math.sin(position * 5);
+        s.label(found ? `nest site found: ${ourPatch.habitat.toLowerCase()}` : "no nest site", at.x, at.y - 32, { size: 16, weight: 600 });
       }
       this.drawSearchDays(day, decided);
     }
@@ -340,9 +342,12 @@ export class Year extends Story {
     });
   }
 
+  // neighbourNest returns the nest of the neighbours below their flower patch: x is the way to the surface, middle the
+  // middle of the nest.
   get neighbourNest() {
     const { width, ground } = this.scenery;
-    return { x: width * 0.932, left: width * 0.885, right: width * 0.98, top: ground + 24, bottom: ground + 108 };
+    const [left, right] = [width * 0.875, width * 0.98];
+    return { x: width * neighbourPatch.x, middle: (left + right) / 2, left, right, top: ground + 24, bottom: ground + 108 };
   }
 
   // drawNeighbour draws the nest of another colony and the badger that digs it up.
@@ -355,16 +360,16 @@ export class Year extends Story {
     }
     const dead = time >= badgerDay + 0.6;
     s.chamber(nest, nest.x, alpha);
-    s.pen.nest(nest.x, nest.bottom - 28, s.small ? 9 : 15, dead ? "var(--soft)" : "var(--wax)", alpha);
+    s.pen.nest(nest.middle, nest.bottom - 28, s.small ? 9 : 15, dead ? "var(--soft)" : "var(--wax)", alpha);
     for (let i = 0; !dead && time > neighbourFoundation + ages.worker.adult && i < 7; i++) {
-      const x = nest.x + (nest.right - nest.x - 10) * Math.sin(i * 2.4 + position * 0.4);
+      const x = nest.middle + (nest.right - nest.middle - 10) * Math.sin(i * 2.4 + position * 0.4);
       s.bee(x, nest.top + 14 + (i % 4) * 9, s.small ? 3 : 5, "worker", alpha);
     }
     if (dead) {
-      s.cross(nest.x, nest.bottom - 34, alpha, s.small ? 9 : 16);
+      s.cross(nest.middle, nest.bottom - 34, alpha, s.small ? 9 : 16);
     }
     if (this.index >= 2) {
-      s.label(dead ? "dug up" : "neighbours", s.small ? s.width - 4 : nest.x, nest.bottom + 13,
+      s.label(dead ? "dug up" : "neighbours", s.small ? s.width - 4 : nest.middle, nest.bottom + 13,
         { align: s.small ? "right" : "center", size: 14, weight: 600, alpha });
     }
     if (time >= badgerStep && time < switchPoint) {
